@@ -278,6 +278,11 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 - `src/` – source code (`cabalign.cpp` layer, `controller.h` controller input, `cabinet.h` wireframe geometry)
 - `CHANGELOG.md` – changes per version
 - `docs/` – the illustrations in this README; `python docs/make_svgs.py docs` regenerates them
+- `docs/3d/` – the cabinet wireframe as 3D files (GLB and OBJ, one named object per part), for illustrations or
+  your own modeling. `-lines` files hold plain edges, `-tubes` files are renderable tubes `CabLineCm` thick.
+  Units are meters, origin is the middle of the lockbar's front top edge, x right, y up, z toward the player.
+  `python tools/export_wireframe.py` re-exports them from your `CabAlign.ini`. These files are an export only:
+  CabAlign does not read them back.
 
 ## Building
 `build.bat` expects [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `..\llvm-mingw` and the

@@ -1,0 +1,35 @@
+newmtl Lockbar
+Kd 1.0000 0.8824 0.1569
+Ke 1.0000 0.8824 0.1569
+Ka 0 0 0
+Ks 0 0 0
+illum 1
+
+newmtl Rail
+Kd 0.3529 0.7843 1.0000
+Ke 0.3529 0.7843 1.0000
+Ka 0 0 0
+Ks 0 0 0
+illum 1
+
+newmtl Body
+Kd 0.7451 0.7451 0.7451
+Ke 0.7451 0.7451 0.7451
+Ka 0 0 0
+Ks 0 0 0
+illum 1
+
+newmtl Button
+Kd 0.3529 1.0000 0.4314
+Ke 0.3529 1.0000 0.4314
+Ka 0 0 0
+Ks 0 0 0
+illum 1
+
+newmtl Controller
+Kd 0.5882 0.4314 0.9020
+Ke 0.5882 0.4314 0.9020
+Ka 0 0 0
+Ks 0 0 0
+illum 1
+

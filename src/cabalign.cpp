@@ -153,7 +153,9 @@ struct Config
    int key = VK_F9;             // keyboard key (virtual key code), 0 = off
    int alignKey = VK_F8;        // align only (never stores), 0 = off
    int joyId = -1;              // winmm joystick index (0..15), -1 = off
-   int joyButton = 0;           // 1-based button number as shown by Windows
+   int joyButton = 0;           // 1-based button number as shown by Windows: like Key (short = align, long = store)
+   int joyAlignButton = 0;      // like AlignKey (F8), 0 = off
+   int joyCheckButton = 0;      // like CheckKey (F7: short = check windows, long = wireframe to the controller), 0 = off
    float longPress = 3.f;       // seconds held for "store reference"
    float settle = 1.0f;         // seconds to wait after the press before sampling
    float sample = 1.5f;         // seconds of sampling
@@ -222,6 +224,8 @@ static void LoadConfig()
    g_cfg.key = (int)strtol(IniString(ini, "Key", "0x78").c_str(), nullptr, 0);
    g_cfg.joyId = GetPrivateProfileIntA("CabAlign", "JoystickId", -1, ini.c_str());
    g_cfg.joyButton = GetPrivateProfileIntA("CabAlign", "JoystickButton", 0, ini.c_str());
+   g_cfg.joyAlignButton = GetPrivateProfileIntA("CabAlign", "JoystickAlignButton", 0, ini.c_str());
+   g_cfg.joyCheckButton = GetPrivateProfileIntA("CabAlign", "JoystickCheckButton", 0, ini.c_str());
    g_cfg.longPress = IniFloat(ini, "LongPressSeconds", 3.f);
    g_cfg.settle = IniFloat(ini, "SettleSeconds", 1.f);
    g_cfg.sample = IniFloat(ini, "SampleSeconds", 1.5f);
@@ -683,7 +687,7 @@ static bool g_btnDown = false;
 static double g_btnDownTime = 0;
 static bool g_longFired = false;
 static int g_joyPollCounter = 0;
-static bool g_joyLast = false;
+static DWORD g_joyButtons = 0; // buttons of the configured joystick, polled every few frames
 static double g_sessionStart = 0;
 static bool g_autoDone = false;
 static bool g_sessionAligned = false;
@@ -704,29 +708,30 @@ static double Now()
 }
 
 static bool g_alignRequest = false;
+static void PollJoystick()
+{
+   if (g_cfg.joyId < 0 || ++g_joyPollCounter < 3)
+      return;
+   g_joyPollCounter = 0;
+   JOYINFOEX ji = {};
+   ji.dwSize = sizeof(ji);
+   ji.dwFlags = JOY_RETURNBUTTONS;
+   g_joyButtons = joyGetPosEx((UINT)g_cfg.joyId, &ji) == JOYERR_NOERROR ? ji.dwButtons : 0;
+}
+
+// 1-based button number as shown by Windows, 0 = off
+static bool JoyDown(int button) { return g_cfg.joyId >= 0 && button > 0 && button <= 32 && (g_joyButtons & (1u << (button - 1))) != 0; }
+
+static bool KeyDown(int vk) { return vk > 0 && (GetAsyncKeyState(vk) & 0x8000) != 0; }
+
 static bool ButtonPressed()
 {
-   bool down = false;
-   if (g_cfg.key > 0)
-      down |= (GetAsyncKeyState(g_cfg.key) & 0x8000) != 0;
    static bool alignWasDown = false;
-   const bool alignDown = g_cfg.alignKey > 0 && (GetAsyncKeyState(g_cfg.alignKey) & 0x8000) != 0;
+   const bool alignDown = KeyDown(g_cfg.alignKey) || JoyDown(g_cfg.joyAlignButton);
    if (alignDown && !alignWasDown)
       g_alignRequest = true;
    alignWasDown = alignDown;
-   if (g_cfg.joyId >= 0 && g_cfg.joyButton > 0)
-   {
-      if (++g_joyPollCounter >= 3)
-      {
-         g_joyPollCounter = 0;
-         JOYINFOEX ji = {};
-         ji.dwSize = sizeof(ji);
-         ji.dwFlags = JOY_RETURNBUTTONS;
-         g_joyLast = joyGetPosEx((UINT)g_cfg.joyId, &ji) == JOYERR_NOERROR && (ji.dwButtons & (1u << (g_cfg.joyButton - 1)));
-      }
-      down |= g_joyLast;
-   }
-   return down;
+   return KeyDown(g_cfg.key) || JoyDown(g_cfg.joyButton);
 }
 
 static void StartMeasurement(bool reference, bool automatic)
@@ -1162,6 +1167,7 @@ static void TickTable(double now)
 static void Tick(XrSession session, XrTime displayTime)
 {
    const double now = Now();
+   PollJoystick();
    EnsureMeasureSpace(session);
    DetectResume(displayTime, now);
    if (g_resumeRequest.exchange(false))
@@ -2055,9 +2061,7 @@ static void TickCheckKey(XrSession session, XrTime time, double now)
 {
    TickPendingReset(time, now);
    TickNudge(now);
-   if (g_cfg.checkKey <= 0)
-      return;
-   const bool down = (GetAsyncKeyState(g_cfg.checkKey) & 0x8000) != 0;
+   const bool down = KeyDown(g_cfg.checkKey) || JoyDown(g_cfg.joyCheckButton);
    if (down && !g_checkKeyDown)
    {
       g_checkDownAt = now;
@@ -3076,7 +3080,7 @@ static XrResult XRAPI_CALL Layer_xrCreateApiLayerInstance(const XrInstanceCreate
       return false;
    };
    std::vector<const char*> wanted;
-   if (g_cfg.checkKey > 0 && isAvailable(XR_FB_PASSTHROUGH_EXTENSION_NAME) && isAvailable(XR_FB_TRIANGLE_MESH_EXTENSION_NAME))
+   if ((g_cfg.checkKey > 0 || g_cfg.joyCheckButton > 0) && isAvailable(XR_FB_PASSTHROUGH_EXTENSION_NAME) && isAvailable(XR_FB_TRIANGLE_MESH_EXTENSION_NAME))
    {
       wanted.push_back(XR_FB_PASSTHROUGH_EXTENSION_NAME);
       wanted.push_back(XR_FB_TRIANGLE_MESH_EXTENSION_NAME);
@@ -3129,7 +3133,8 @@ static XrResult XRAPI_CALL Layer_xrCreateApiLayerInstance(const XrInstanceCreate
    GetFn(*instance, "xrWaitSwapchainImage", next_xrWaitSwapchainImage);
    GetFn(*instance, "xrReleaseSwapchainImage", next_xrReleaseSwapchainImage);
 
-   Log("Instance created; key=0x%X align key=0x%X joystick=%d button=%d", g_cfg.key, g_cfg.alignKey, g_cfg.joyId, g_cfg.joyButton);
+   Log("Instance created; keys 0x%X / align 0x%X / check 0x%X; joystick %d buttons %d / align %d / check %d", g_cfg.key, g_cfg.alignKey, g_cfg.checkKey,
+      g_cfg.joyId, g_cfg.joyButton, g_cfg.joyAlignButton, g_cfg.joyCheckButton);
    return r;
 }
 

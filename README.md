@@ -111,7 +111,7 @@ Setup is done. From now on the controller is the reference for every table.
   controller isn't in view, the headset asks "Bitte zum Controller am Automaten sehen" (please look at the
   controller on the machine): look at it briefly.
 - **F8** realigns at any time. It never saves anything, so it is safe to give to guests. Map it to a cabinet button
-  via `JoystickId` / `JoystickButton` if you like.
+  with `JoystickAlignButton` if you like (see [Keys](#keys)).
 - **Menu and launcher** (F12) appear at a fixed place above the lockbar instead of wherever you happen to look.
   Placement: see [Launcher and menu](#launcher-and-menu-always-in-the-same-place).
 - **Don't recenter in VPX** during play. If you did, restart VPX; the room position is compensated on start.
@@ -169,7 +169,17 @@ table settings ("Table Y/Z Offset") are not needed for this.
 | F6 short / hold 3 s | save / forget the launcher viewpoint (see below) |
 
 All keys can be changed in `CabAlign.ini` (`AlignKey`, `CheckKey`, `Key`, `UiKey`; Windows virtual-key codes).
-A joystick button (e.g. Pinscape) can trigger alignment via `JoystickId` / `JoystickButton`.
+**Joystick buttons** (e.g. Pinscape or any cabinet button seen by Windows as a game controller) can take over the
+keys. Set `JoystickId` (0..15, the number Windows gives the controller) and the 1-based button numbers as shown in
+Windows' "Game Controllers" dialog (0 = off):
+
+| Entry | Acts like |
+|---|---|
+| `JoystickAlignButton` | F8: align |
+| `JoystickCheckButton` | F7: short = check windows on/off, hold 3 s = wireframe to the controller |
+| `JoystickButton` | F9: short = align, hold 3 s = save the position |
+
+The keyboard keys keep working alongside.
 A long low tone indicates an error; the reason is in `CabAlign.log`.
 
 ## Cabinet wireframe

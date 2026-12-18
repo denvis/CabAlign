@@ -329,6 +329,7 @@ namespace CabAlignConfig
          ClientSize = new Size(980, 700);
          MinimumSize = new Size(820, 560);
          StartPosition = FormStartPosition.CenterScreen;
+         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
          foreach (var s in Defs.All) byKey[s.Key] = s;
 
          tabs.TabPages.Add(BuildSetupTab());
@@ -358,7 +359,8 @@ namespace CabAlignConfig
       TabPage BuildSetupTab()
       {
          var page = new TabPage("Setup") { Padding = new Padding(12), AutoScroll = true };
-         var t = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6 };
+         var t = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 7 };
+         t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
          t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
          t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
          t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -366,6 +368,9 @@ namespace CabAlignConfig
          t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
          t.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
+         var logo = typeof(MainForm).Assembly.GetManifestResourceStream("CabAlign.logo.png");
+         if (logo != null)
+            t.Controls.Add(new PictureBox { Image = Image.FromStream(logo), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(330, 110), Margin = new Padding(0, 0, 0, 6) });
          t.Controls.Add(Heading("OpenXR layer"));
          layerState = new Label { AutoSize = true, Margin = new Padding(3, 4, 3, 8), MaximumSize = new Size(900, 0) };
          var lb = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 0, 0, 10) };

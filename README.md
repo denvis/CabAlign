@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="CabAlign" width="640"></p>
+
 # CabAlign – Cabinet alignment for VPX (Quest 3)
 
 [![CabAlign in action: the wireframe snaps onto the real cabinet, then the table is aligned to it](docs/demo.gif)](docs/demo.mp4)

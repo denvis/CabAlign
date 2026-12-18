@@ -1,108 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520" role="img" aria-label="CabAlign keys for fine adjustment">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540" role="img" aria-label="CabAlign keys for fine adjustment">
 <title>CabAlign keys for fine adjustment</title>
-<rect width="1040" height="520" rx="12" fill="#ffffff"/>
-<text x="30.0" y="42.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Fine adjustment with the keyboard (F7 on)</text>
-<text x="30.0" y="66.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="normal">Ctrl + key moves the wireframe, Ctrl + Alt + key moves only the loaded table. Add Shift for 10× steps.</text>
-<rect x="144" y="300" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="144" y="344" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="176.0" y="332.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">↑</text>
-<text x="176.0" y="374.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">away</text>
-<rect x="70" y="392" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="70" y="436" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="102.0" y="424.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">←</text>
-<text x="102.0" y="466.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">left</text>
-<rect x="144" y="392" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="144" y="436" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="176.0" y="424.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">↓</text>
-<text x="176.0" y="466.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">toward you</text>
-<rect x="218" y="392" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="218" y="436" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="250.0" y="424.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">→</text>
-<text x="250.0" y="466.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">right</text>
-<text x="176.0" y="278.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Move sideways / forward-back</text>
-<text x="450.0" y="108.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Height, turn, width</text>
-<rect x="340" y="130" width="70" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="340" y="174" width="70" height="8" rx="4" fill="#d0d7de"/>
-<text x="375.0" y="162.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">Ins</text>
-<text x="375.0" y="204.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">wider</text>
-<rect x="418" y="130" width="70" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="418" y="174" width="70" height="8" rx="4" fill="#d0d7de"/>
-<text x="453.0" y="162.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">Home</text>
-<text x="453.0" y="204.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">turn left</text>
-<rect x="496" y="130" width="70" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="496" y="174" width="70" height="8" rx="4" fill="#d0d7de"/>
-<text x="531.0" y="162.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">PgUp</text>
-<text x="531.0" y="204.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">up</text>
-<rect x="340" y="222" width="70" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="340" y="266" width="70" height="8" rx="4" fill="#d0d7de"/>
-<text x="375.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">Del</text>
-<text x="375.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">narrower</text>
-<rect x="418" y="222" width="70" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="418" y="266" width="70" height="8" rx="4" fill="#d0d7de"/>
-<text x="453.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">End</text>
-<text x="453.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">turn right</text>
-<rect x="496" y="222" width="70" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="496" y="266" width="70" height="8" rx="4" fill="#d0d7de"/>
-<text x="531.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">PgDn</text>
-<text x="531.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">down</text>
-<text x="750.0" y="108.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Turn and tilt (letters)</text>
-<rect x="640" y="130" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="640" y="174" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="672.0" y="162.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">U</text>
-<text x="672.0" y="204.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">turn left</text>
-<rect x="716" y="130" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="716" y="174" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="748.0" y="162.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">I</text>
-<text x="748.0" y="204.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">back down</text>
-<rect x="792" y="130" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="792" y="174" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="824.0" y="162.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">O</text>
-<text x="824.0" y="204.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">turn right</text>
-<rect x="660" y="222" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="660" y="266" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="692.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">J</text>
-<text x="692.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">left down</text>
-<rect x="736" y="222" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="736" y="266" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="768.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">K</text>
-<text x="768.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">back up</text>
-<rect x="812" y="222" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="812" y="266" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="844.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">L</text>
-<text x="844.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">right down</text>
-<text x="340.0" y="346.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Modifiers</text>
-<rect x="340" y="360" width="90" height="52" rx="8" fill="#ddf4ff" stroke="#afb8c1" stroke-width="2"/>
-<rect x="340" y="404" width="90" height="8" rx="4" fill="#d0d7de"/>
-<text x="385.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#0b5cad" text-anchor="middle" font-weight="bold">Ctrl</text>
-<text x="385.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">wireframe</text>
-<rect x="440" y="360" width="90" height="52" rx="8" fill="#fff1e5" stroke="#afb8c1" stroke-width="2"/>
-<rect x="440" y="404" width="90" height="8" rx="4" fill="#d0d7de"/>
-<text x="485.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#8a4600" text-anchor="middle" font-weight="bold">Alt</text>
-<text x="485.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">+ Ctrl: table only</text>
-<rect x="540" y="360" width="100" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="540" y="404" width="100" height="8" rx="4" fill="#d0d7de"/>
-<text x="590.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">Shift</text>
-<text x="590.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">10× steps</text>
-<text x="340.0" y="470.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">1 step = 1 mm or 0.1°, with Shift 1 cm or 1°. Saved when you let go.</text>
-<text x="340.0" y="490.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">Table only (Ctrl+Alt): arrows, PgUp/PgDn, Home/End and U/O; saved per table.</text>
-<text x="700.0" y="346.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="start" font-weight="bold">Function keys</text>
-<rect x="700" y="360" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="700" y="404" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="732.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">F6</text>
-<text x="732.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">menu</text>
-<text x="732.0" y="450.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">place</text>
-<rect x="780" y="360" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="780" y="404" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="812.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">F7</text>
-<text x="812.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">windows</text>
-<text x="812.0" y="450.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">hold: reset</text>
-<rect x="860" y="360" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="860" y="404" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="892.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">F8</text>
-<text x="892.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">align</text>
-<rect x="940" y="360" width="64" height="52" rx="8" fill="#f6f8fa" stroke="#afb8c1" stroke-width="2"/>
-<rect x="940" y="404" width="64" height="8" rx="4" fill="#d0d7de"/>
-<text x="972.0" y="392.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="bold">F9</text>
-<text x="972.0" y="434.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">hold:</text>
-<text x="972.0" y="450.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#59636e" text-anchor="middle" font-weight="normal">save</text>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2636"/><stop offset="1" stop-color="#0d1420"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c9d2dc"/>
+<stop offset="0.55" stop-color="#8d99a6"/><stop offset="1" stop-color="#e9eef3"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26344a"/><stop offset="1" stop-color="#151f2e"/></linearGradient>
+<linearGradient id="key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a384d"/><stop offset="1" stop-color="#1a2433"/></linearGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1040" height="540" rx="14" fill="url(#bg)"/>
+<text x="32.0" y="46.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" fill="url(#chrome)" text-anchor="start" font-weight="bold">Fine adjustment with the keyboard (F7 on)</text>
+<rect x="32" y="56" width="64" height="3" rx="1.5" fill="#33d6e8"/>
+<text x="32.0" y="82.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#93a4b8" text-anchor="start" font-weight="normal">Ctrl + key moves the wireframe, Ctrl + Alt + key moves only the loaded table. Add Shift for 10× steps.</text>
+<text x="176.0" y="288.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="middle" font-weight="bold">Move sideways / forward-back</text>
+<rect x="144" y="314" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="144" y="310" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="150" y="314" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="176.0" y="343.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">↑</text>
+<text x="176.0" y="386.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">away</text>
+<rect x="70" y="408" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="70" y="404" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="76" y="408" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="102.0" y="437.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">←</text>
+<text x="102.0" y="480.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">left</text>
+<rect x="144" y="408" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="144" y="404" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="150" y="408" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="176.0" y="437.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">↓</text>
+<text x="176.0" y="480.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">toward you</text>
+<rect x="218" y="408" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="218" y="404" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="224" y="408" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="250.0" y="437.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">→</text>
+<text x="250.0" y="480.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">right</text>
+<text x="453.0" y="118.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="middle" font-weight="bold">Height, turn, width</text>
+<rect x="340" y="144" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="340" y="140" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="346" y="144" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="375.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Ins</text>
+<text x="375.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">wider</text>
+<rect x="418" y="144" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="418" y="140" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="424" y="144" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="453.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Home</text>
+<text x="453.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn left</text>
+<rect x="496" y="144" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="496" y="140" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="502" y="144" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="531.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">PgUp</text>
+<text x="531.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">up</text>
+<rect x="340" y="238" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="340" y="234" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="346" y="238" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="375.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Del</text>
+<text x="375.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">narrower</text>
+<rect x="418" y="238" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="418" y="234" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="424" y="238" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="453.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">End</text>
+<text x="453.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn right</text>
+<rect x="496" y="238" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="496" y="234" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="502" y="238" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="531.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">PgDn</text>
+<text x="531.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">down</text>
+<text x="758.0" y="118.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="middle" font-weight="bold">Turn and tilt (letters)</text>
+<rect x="640" y="144" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="640" y="140" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="646" y="144" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="672.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">U</text>
+<text x="672.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn left</text>
+<rect x="716" y="144" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="716" y="140" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="722" y="144" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="748.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">I</text>
+<text x="748.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">back down</text>
+<rect x="792" y="144" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="792" y="140" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="798" y="144" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="824.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">O</text>
+<text x="824.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn right</text>
+<rect x="660" y="238" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="660" y="234" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="666" y="238" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="692.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">J</text>
+<text x="692.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">left down</text>
+<rect x="736" y="238" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="736" y="234" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="742" y="238" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="768.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">K</text>
+<text x="768.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">back up</text>
+<rect x="812" y="238" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="812" y="234" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="818" y="238" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="844.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">L</text>
+<text x="844.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">right down</text>
+<text x="340.0" y="358.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="start" font-weight="bold">Modifiers</text>
+<rect x="340" y="376" width="90" height="52" rx="9" fill="#0a0f17"/>
+<rect x="340" y="372" width="90" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
+<rect x="346" y="376" width="78" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="385.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#33d6e8" text-anchor="middle" font-weight="bold">Ctrl</text>
+<text x="385.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">wireframe</text>
+<rect x="440" y="376" width="90" height="52" rx="9" fill="#0a0f17"/>
+<rect x="440" y="372" width="90" height="52" rx="9" fill="url(#key)" stroke="#ffb454" stroke-width="1.6"/>
+<rect x="446" y="376" width="78" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="485.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#ffb454" text-anchor="middle" font-weight="bold">Alt</text>
+<text x="485.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">+ Ctrl: table only</text>
+<rect x="540" y="376" width="100" height="52" rx="9" fill="#0a0f17"/>
+<rect x="540" y="372" width="100" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="546" y="376" width="88" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="590.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Shift</text>
+<text x="590.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">10× steps</text>
+<text x="340.0" y="488.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="start" font-weight="normal">1 step = 1 mm or 0.1°, with Shift 1 cm or 1°. Saved when you let go.</text>
+<text x="340.0" y="508.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="start" font-weight="normal">Table only (Ctrl+Alt): arrows, PgUp/PgDn, Home/End and U/O; saved per table.</text>
+<text x="700.0" y="358.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="start" font-weight="bold">Function keys</text>
+<rect x="700" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="700" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="706" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="732.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">F6</text>
+<text x="732.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">menu</text>
+<text x="732.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">position</text>
+<rect x="780" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="780" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
+<rect x="786" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="812.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#33d6e8" text-anchor="middle" font-weight="bold">F7</text>
+<text x="812.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">windows</text>
+<text x="812.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">hold: place</text>
+<rect x="860" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="860" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
+<rect x="866" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="892.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#33d6e8" text-anchor="middle" font-weight="bold">F8</text>
+<text x="892.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">align</text>
+<rect x="940" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="940" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="946" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="972.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">F9</text>
+<text x="972.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">hold:</text>
+<text x="972.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">save</text>
 </svg>

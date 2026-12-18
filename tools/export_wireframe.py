@@ -13,6 +13,8 @@ That is glTF's own convention (y-up); Blender's glTF and OBJ importers convert i
 Written files, each with one named object per part (Lockbar, FrontPanel, RailLeft, ...):
 - cabinet-wireframe-lines.glb / .obj   plain line segments (edges), best for editing
 - cabinet-wireframe-tubes.glb / .obj   lines as thin tubes (CabLineCm thick), renderable for illustrations
+
+Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 """
 import configparser
 import json

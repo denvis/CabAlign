@@ -1,3 +1,4 @@
+// CabAlign - Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 // Wireframe of the real cabinet front. Pure geometry (no OpenXR), so it can be tested on its own.
 // Coordinates are the learned lockbar frame in meters: origin = middle of the lockbar's top front edge,
 // x = to the right, y = up, z = towards the player.

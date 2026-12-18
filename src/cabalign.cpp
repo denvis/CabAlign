@@ -11,7 +11,9 @@
 // 2. "Align" (F8, or automatically at start): the controller is measured again (M1) and D = A0 * inverse(M1),
 //    so the cabinet appears to VPX exactly where it was at reference time. VPX settings are never touched.
 //
-// Build: see build.bat (llvm-mingw clang++). License: MIT.
+// Build: see build.bat (llvm-mingw clang++).
+//
+// Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>

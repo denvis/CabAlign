@@ -6,6 +6,8 @@
 
 *Click the animation for the full-quality video (MP4, 17 s).*
 
+By **Dennis Panzner** ([denvis](https://github.com/denvis)) · [MIT License](LICENSE)
+
 CabAlign is an OpenXR API layer. It sits between VPX and the Meta runtime and shifts/rotates the VR world so
 that the virtual table lines up with your real cabinet. VPX's own settings are never changed.
 
@@ -25,6 +27,7 @@ a wireframe of your real cabinet; every table is then placed so that its lockbar
   9. [Player change, controller moved, battery](#9-player-change-controller-moved-battery)
   10. [Troubleshooting](#10-troubleshooting)
 - [Reference](#reference): config tool, keys, wireframe, launcher, info panel, files, building
+- [License](#license)
 
 # User guide
 
@@ -326,6 +329,7 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 - `build.bat` – rebuild
 - `src/` – source code (`cabalign.cpp` layer, `controller.h` controller input, `cabinet.h` wireframe geometry)
 - `CHANGELOG.md` – changes per version
+- `LICENSE` – MIT License
 - `docs/` – the illustrations in this README; `python docs/make_svgs.py` regenerates them from the wireframe mesh
 - `tools/` – `export_wireframe.py` / `import_wireframe.py`, see [Editing the wireframe in 3D](#editing-the-wireframe-in-3d)
 - `docs/3d/` – the cabinet wireframe as 3D files (GLB and OBJ, one named object per part), for illustrations or
@@ -345,3 +349,15 @@ The layer is enabled via a registry entry:
 `HKCU\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit`, value name = full path to `CabAlign.json`
 (e.g. `G:\VPXTools\CabAlign\CabAlign.json`), type DWORD.
 Value 0 means active, 1 means disabled. Deleting the entry removes the layer completely.
+
+# License
+CabAlign is written by **Dennis Panzner** ([denvis](https://github.com/denvis)) and released under the
+[MIT License](LICENSE): you may use, change and pass it on, also commercially, as long as the copyright notice
+and the license text stay with it. It comes without any warranty.
+
+Third-party parts:
+- [OpenXR SDK](https://github.com/KhronosGroup/OpenXR-SDK) headers, © The Khronos Group Inc., Apache-2.0 OR MIT
+  (used to build the DLL, not included in this repository).
+- The C++ runtime of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) is linked into `CabAlign.dll`
+  (LLVM's Apache-2.0 with LLVM Exception and mingw-w64's runtime licenses; neither asks for anything when it is
+  part of a compiled program).

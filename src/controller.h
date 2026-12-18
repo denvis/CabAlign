@@ -1,3 +1,4 @@
+// CabAlign - Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 // The controller input of CabAlign: the left Touch controller fixed on the cabinet (the reference), the right one for
 // grabbing the wireframe or the table. ControllerTest=1 additionally logs how reliably and steadily the left one is tracked.
 // VPX attaches its own action sets (only possible once per session), so ours is added to VPX's calls.

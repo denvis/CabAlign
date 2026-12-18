@@ -19,6 +19,8 @@ Parts that are missing in the file keep their ini values. Rotating a part has no
 
 Blender: export glTF with "+Y Up" (the default). The -lines files consist of loose edges only; tick
 Include > Data > Mesh > "Loose Edges" in the glTF exporter, or use OBJ. Tube files work either way.
+
+Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 """
 import json
 import math

@@ -4,6 +4,8 @@ The wireframe and the side view are drawn from the real wireframe mesh: the same
 (tools/export_wireframe.py mirrors src/cabinet.h), with the default dimensions of src/cabinet.h.
 
     python docs/make_svgs.py [output folder]      (default: docs)
+
+Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 """
 import math
 import os

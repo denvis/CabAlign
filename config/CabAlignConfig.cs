@@ -2,6 +2,8 @@
 // Edits CabAlign.ini next to the exe (only the keys you change; comments stay), registers the layer and shows
 // the log. Build: config\build_config.bat (uses the C# compiler that ships with Windows, .NET Framework 4).
 //
+// Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
+//
 // Command line: [--ini <path>]  use another ini
 //               [--shot <folder>] save a PNG of every tab and exit (for the documentation)
 //               [--apply Key=Value;Key=Value] set values, save and exit (scripting / tests)
@@ -20,6 +22,9 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("CabAlign Config")]
 [assembly: System.Reflection.AssemblyProduct("CabAlign")]
+[assembly: System.Reflection.AssemblyDescription("Settings and setup for CabAlign, the VPX cabinet alignment layer")]
+[assembly: System.Reflection.AssemblyCompany("Dennis Panzner (denvis)")]
+[assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Dennis Panzner (denvis), MIT License")]
 [assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
 
 namespace CabAlignConfig
@@ -368,9 +373,19 @@ namespace CabAlignConfig
          t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
          t.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
+         var about = new LinkLabel { Text = "CabAlign by Dennis Panzner (denvis) - MIT License - github.com/denvis/CabAlign", AutoSize = true, Margin = new Padding(3, 0, 3, 8) };
+         about.LinkArea = new LinkArea(about.Text.IndexOf("github.com"), "github.com/denvis/CabAlign".Length);
+         about.LinkClicked += (a, e) => Open("https://github.com/denvis/CabAlign");
          var logo = typeof(MainForm).Assembly.GetManifestResourceStream("CabAlign.logo.png");
          if (logo != null)
-            t.Controls.Add(new PictureBox { Image = Image.FromStream(logo), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(330, 110), Margin = new Padding(0, 0, 0, 6) });
+         {
+            var head = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false, Margin = new Padding(0) };
+            head.Controls.Add(new PictureBox { Image = Image.FromStream(logo), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(330, 110), Margin = new Padding(0, 0, 0, 2) });
+            head.Controls.Add(about);
+            t.Controls.Add(head);
+         }
+         else
+            t.Controls.Add(about);
          t.Controls.Add(Heading("OpenXR layer"));
          layerState = new Label { AutoSize = true, Margin = new Padding(3, 4, 3, 8), MaximumSize = new Size(900, 0) };
          var lb = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 0, 0, 10) };

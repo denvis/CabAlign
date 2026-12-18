@@ -17,3 +17,4 @@ CabAlign.dat
 *.swp
 Thumbs.db
 desktop.ini
+dist/

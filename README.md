@@ -36,8 +36,9 @@ CabAlign is controlled with a keyboard (or a joystick button) connected to the c
 - A tape measure.
 
 ## 2. Installing the layer
-1. Put the folder with `CabAlign.dll`, `CabAlign.json` and `CabAlign.ini` somewhere permanent, e.g.
-   `G:\VPXTools\CabAlign`. The DLL must sit next to the JSON file. To build the DLL yourself, see
+1. Download `CabAlign-<version>.zip` from the [Releases](https://github.com/denvis/CabAlign/releases) page and
+   unzip it somewhere permanent, e.g. `G:\VPXTools\CabAlign`. It contains `CabAlign.dll`, `CabAlign.json`,
+   `CabAlign.ini` and this README. The DLL must sit next to the JSON file. To build the DLL yourself, see
    [Building](#building).
 2. Register the layer. In PowerShell (adjust the path):
    ```powershell

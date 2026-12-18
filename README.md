@@ -248,6 +248,31 @@ All in `CabAlign.ini` (cm, effective on the next VPX start). Reference point is 
 `CabLineCm` is the line thickness, `CabWindowCm` the window size around the buttons (0 = off),
 `CabinetModel=0` disables the model.
 
+### Editing the wireframe in 3D
+Instead of measuring, you can adjust the wireframe in a 3D program (e.g. Blender) and read it back into the ini:
+
+1. `python tools/export_wireframe.py` writes `docs/3d/cabinet-wireframe-lines.glb` / `.obj` from your ini.
+2. Import one into Blender (or any 3D tool). **Move and resize the named parts** (Lockbar, FrontPanel,
+   StartButton, Plunger, FlipperLeft, FlipperRight, RailLeft, RailRight, Controller). Keep their names; Blender
+   suffixes like `.001` are fine. New shapes are not possible, because CabAlign builds the wireframe from the
+   ini dimensions.
+3. Export again: OBJ, or glTF binary with "+Y Up" (default). For a `-lines` GLB tick
+   Include > Data > Mesh > **Loose Edges**, otherwise the edges are left out.
+4. Check what would change, then write it:
+   ```powershell
+   python tools/import_wireframe.py my-cabinet.glb
+   ```
+   ```powershell
+   python tools/import_wireframe.py my-cabinet.glb --write
+   ```
+   `--write` updates `CabAlign.ini` in place (a backup is saved as `CabAlign.ini.bak`). Restart VPX.
+
+Each part is measured by its bounding box, relative to the lockbar's front top edge: width and depth from the
+lockbar, `CabLockbarHeightCm` from the gap to the front panel's top, button positions from their centers, rail
+length and slope from the rails' box. Left and right flippers (and rails) share one value; if they differ, the
+average is used and a note is printed. Rotations are ignored. Moving the whole wireframe to fit your cabinet is
+still done in VR with Ctrl + keys.
+
 ## Launcher and menu always in the same place
 VPX normally places the launcher and the menu (F12) wherever you are looking when you open them.
 
@@ -278,11 +303,12 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 - `src/` – source code (`cabalign.cpp` layer, `controller.h` controller input, `cabinet.h` wireframe geometry)
 - `CHANGELOG.md` – changes per version
 - `docs/` – the illustrations in this README; `python docs/make_svgs.py docs` regenerates them
+- `tools/` – `export_wireframe.py` / `import_wireframe.py`, see [Editing the wireframe in 3D](#editing-the-wireframe-in-3d)
 - `docs/3d/` – the cabinet wireframe as 3D files (GLB and OBJ, one named object per part), for illustrations or
   your own modeling. `-lines` files hold plain edges, `-tubes` files are renderable tubes `CabLineCm` thick.
   Units are meters, origin is the middle of the lockbar's front top edge, x right, y up, z toward the player.
-  `python tools/export_wireframe.py` re-exports them from your `CabAlign.ini`. These files are an export only:
-  CabAlign does not read them back.
+  `python tools/export_wireframe.py` re-exports them from your `CabAlign.ini`. CabAlign itself never reads
+  them; see [Editing the wireframe in 3D](#editing-the-wireframe-in-3d) to bring changes back.
 
 ## Building
 `build.bat` expects [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `..\llvm-mingw` and the

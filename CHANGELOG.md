@@ -4,6 +4,25 @@ All notable changes to CabAlign are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- `CabAlignConfig.exe`, a settings window that ships with CabAlign and needs nothing installed:
+  - registers, disables or removes the OpenXR layer and checks that the files are in place,
+  - all settings of `CabAlign.ini` on tabs, each with a short explanation; saving writes only the values you
+    changed and keeps the comments,
+  - joystick selection (Pinscape recognized by name) and a Detect button for the cabinet buttons,
+  - the cabinet dimensions with a live side and front view,
+  - the end of `CabAlign.log`.
+- CabAlign logo in the README and in the config tool (banner, window and file icon).
+- `LICENSE` (MIT) and a License section in the README with notes on third-party parts.
+- Author, copyright and version in the file properties of `CabAlign.dll` and `CabAlignConfig.exe`.
+
+### Changed
+- The log's first line names the version: `---- CabAlign 1.1.0 loaded into ...`.
+- README illustrations redone in the logo style and drawn from the real wireframe mesh.
+- The release zip contains `CabAlignConfig.exe`, `LICENSE` and `CHANGELOG.md`.
+
 ## [1.0.0] - 2026-12-18
 
 First public release. CabAlign is an OpenXR API layer that lines up Visual Pinball X tables in VR with a real
@@ -42,4 +61,5 @@ cabinet on Meta Quest 3 (via Link), using the left Touch controller mounted on t
   is kept (converted to an absolute position if it belonged to a dropped reference). Do the first setup from
   step 3 of the README (F7 3 s, then F8) if CabAlign asks for it.
 
+[1.1.0]: https://github.com/denvis/CabAlign/releases/tag/v1.1.0
 [1.0.0]: https://github.com/denvis/CabAlign/releases/tag/v1.0.0

@@ -43,7 +43,8 @@ CabAlign is controlled with a keyboard (or a joystick button) connected to the c
 ## 2. Installing the layer
 1. Download `CabAlign-<version>.zip` from the [Releases](https://github.com/denvis/CabAlign/releases) page and
    unzip it somewhere permanent, e.g. `G:\VPXTools\CabAlign`. It contains `CabAlign.dll`, `CabAlign.json`,
-   `CabAlign.ini` and this README. The DLL must sit next to the JSON file. To build the DLL yourself, see
+   `CabAlign.ini`, `CabAlignConfig.exe`, this README, the changelog and the license. The DLL must sit next to
+   the JSON file. To build the DLL yourself, see
    [Building](#building).
 2. Register the layer: start `CabAlignConfig.exe` (see [Config tool](#config-tool)) and click
    **Register and enable** on the Setup tab. Or in PowerShell (adjust the path):
@@ -53,7 +54,7 @@ CabAlign is controlled with a keyboard (or a joystick button) connected to the c
    ```
    Value `0` = active, `1` = disabled. Deleting the value removes the layer completely.
 3. Start VPX once in VR, then quit. `CabAlign.log` must now exist and contain a line like
-   `---- CabAlign loaded into ...VPinballX...`. If not, the layer is not registered correctly.
+   `---- CabAlign 1.1.0 loaded into ...VPinballX...`. If not, the layer is not registered correctly.
 
 CabAlign only becomes active in programs whose name starts with `VPinballX` (`Process=` in the ini), other
 OpenXR apps are not affected.
@@ -343,6 +344,9 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 [OpenXR SDK](https://github.com/KhronosGroup/OpenXR-SDK) headers in `..\openxr-sdk\include`. It produces
 `CabAlign.dll` next to `CabAlign.json`. `config\build_config.bat` builds `CabAlignConfig.exe` with the C#
 compiler that ships with Windows.
+
+`python tools/make_release.py` builds both and packs `dist\CabAlign-v<version>.zip` for a GitHub release, with a
+neutral `CabAlign.ini`. The version lives in `src/version.h`.
 
 ## Enabling and disabling
 The layer is enabled via a registry entry:

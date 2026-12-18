@@ -16,6 +16,7 @@
 // Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 
 #define WIN32_LEAN_AND_MEAN
+#include "version.h"
 #include <windows.h>
 #include <mmsystem.h>
 
@@ -3172,7 +3173,7 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID)
       g_active = exeName.rfind(g_cfg.process, 0) == 0;
       if (g_active)
       {
-         Log("---- CabAlign loaded into %s", exe);
+         Log("---- CabAlign " CABALIGN_VERSION_STR " loaded into %s", exe);
          LoadState();
       }
    }

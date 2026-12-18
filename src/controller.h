@@ -306,24 +306,24 @@ static void GzTick(XrSession session, double now, XrTime time)
 
    // stick press: free / only sideways / only up-down / only forward-back / only turning (axes of the cabinet)
    static int axis = 0;
-   static const wchar_t* kAxisName[] = { L"FREI", L"nur SEITLICH (x)", L"nur HÖHE (y)", L"nur VOR/ZURÜCK (z)", L"nur DREHEN" };
+   static const wchar_t* kAxisName[] = { L"FREE", L"SIDEWAYS only (x)", L"HEIGHT only (y)", L"FORWARD/BACK only (z)", L"ROTATE only" };
    if (g_checkOn && pressed(g_gzClick))
    {
       axis = (axis + 1) % 5;
       Log("Grab axis: %d", axis);
       wchar_t b[80];
-      swprintf(b, 80, L"Greifen: %ls", kAxisName[axis]);
+      swprintf(b, 80, L"Grab: %ls", kAxisName[axis]);
       Notice(kCyan, 3, b);
    }
    if (g_checkOn && pressed(g_gzB))
    {
       fine = !fine;
-      Notice(kCyan, 3, fine ? L"Greifen: FEIN (1:5)" : L"Greifen: GROB (1:1)");
+      Notice(kCyan, 3, fine ? L"Grab: FINE (1:5)" : L"Grab: COARSE (1:1)");
    }
    if (g_checkOn && grab == Grab::None && pressed(g_gzA))
    {
       if (!undo.valid)
-         Notice(kYellow, 3, L"Nichts zum Rückgängigmachen.");
+         Notice(kYellow, 3, L"Nothing to undo.");
       else if (undo.what == Grab::Model)
       {
          g_cfg.lbAdjRightCm = undo.adj[0];
@@ -333,7 +333,7 @@ static void GzTick(XrSession session, double now, XrTime time)
          g_cfg.cabWidthCm = undo.width;
          SaveAdjust();
          undo.valid = false;
-         Notice(kCyan, 3, L"Drahtmodell: letzter Schritt zurückgenommen.");
+         Notice(kCyan, 3, L"Wireframe: last step undone.");
       }
       else
       {
@@ -342,7 +342,7 @@ static void GzTick(XrSession session, double now, XrTime time)
          RefitNow();
          std::lock_guard lock(g_mutex);
          SaveState();
-         Notice(kCyan, 3, L"Tisch: letzter Schritt zurückgenommen.");
+         Notice(kCyan, 3, L"Table: last step undone.");
       }
    }
 
@@ -441,12 +441,12 @@ static void GzTick(XrSession session, double now, XrTime time)
       lastNote = now;
       wchar_t b[200];
       if (grab == Grab::Model)
-         swprintf(b, 200, L"Drahtmodell: rechts %.1f, hoch %.1f, zum Spieler %.1f cm, Drehung %.1f\u00b0, Breite %.1f cm", g_cfg.lbAdjRightCm,
+         swprintf(b, 200, L"Wireframe: right %.1f, up %.1f, toward player %.1f cm, rotation %.1f\u00b0, width %.1f cm", g_cfg.lbAdjRightCm,
             g_cfg.lbAdjUpCm, g_cfg.lbAdjTowardCm, g_cfg.lbAdjYawDeg, g_cfg.cabWidthCm);
       else
       {
          const TableOffset& o = g_tableOff[g_table];
-         swprintf(b, 200, L"Tisch: rechts %.1f, hoch %.1f, zum Spieler %.1f cm, Drehung %.1f\u00b0", o.right, o.up, o.toward, o.yaw);
+         swprintf(b, 200, L"Table: right %.1f, up %.1f, toward player %.1f cm, rotation %.1f\u00b0", o.right, o.up, o.toward, o.yaw);
       }
       Notice(kCyan, 1, b);
    }
@@ -560,13 +560,13 @@ static void CtTick(XrSession session, XrTime time, double now)
       if (tracked)
       {
          Log("Controller test: TRACKED again%s", lostSince > 0 ? "" : " (first time)");
-         Notice(kCyan, 3.0, L"Controller-Test: linker Controller wird erkannt.");
+         Notice(kCyan, 3.0, L"Controller test: left controller is tracked.");
       }
       else
       {
          lostSince = now;
          Log("Controller test: LOST (active %d)", isActive ? 1 : 0);
-         Notice(kYellow, 3.0, L"Controller-Test: linker Controller verloren.");
+         Notice(kYellow, 3.0, L"Controller test: left controller lost.");
       }
       wasTracked = tracked;
    }
@@ -599,7 +599,7 @@ static void CtTick(XrSession session, XrTime time, double now)
          haveRest = true;
          rest = { samples.front().q, mean };
          Log("Controller test: resting pose taken");
-         Notice(kGreen, 6.0, L"Controller-Test: Ruhelage gemerkt. Jetzt liegen lassen.");
+         Notice(kGreen, 6.0, L"Controller test: rest position stored. Leave it there now.");
       }
       float driftMm = -1, driftDeg = -1;
       if (haveRest)

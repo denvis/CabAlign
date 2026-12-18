@@ -1,5 +1,9 @@
 # CabAlign – Cabinet alignment for VPX (Quest 3)
 
+[![CabAlign in action: the wireframe snaps onto the real cabinet, then the table is aligned to it](docs/demo.gif)](docs/demo.mp4)
+
+*Click the animation for the full-quality video (MP4, 17 s).*
+
 CabAlign is an OpenXR API layer. It sits between VPX and the Meta runtime and shifts/rotates the VR world so
 that the virtual table lines up with your real cabinet. VPX's own settings are never changed.
 
@@ -22,8 +26,7 @@ a wireframe of your real cabinet; every table is then placed so that its lockbar
 
 # User guide
 
-CabAlign is controlled with a keyboard (or a joystick button) connected to the cabinet PC. The messages shown in
-the headset are in German; the English meaning is given below where it matters.
+CabAlign is controlled with a keyboard (or a joystick button) connected to the cabinet PC.
 
 ## 1. What you need
 - Meta Quest 3 with its **left Touch controller**, connected to the PC via Quest Link (cable or Air Link).
@@ -88,7 +91,7 @@ Do this once, and again whenever the controller has been moved.
 1. **Start VPX and load any table.**
 2. **Stand centered in front of the cabinet** in your normal playing position.
 3. **Look at the mounted controller and hold F7 for 3 seconds.** The headset shows
-   "Drahtmodell am Controller gesetzt" (wireframe placed at the controller). The colored wireframe and the check
+   "Wireframe placed at the controller. Now press F8." The colored wireframe and the check
    windows appear. The wireframe is oriented along your view direction, so look straight ahead at the cabinet.
 4. **Fit the wireframe onto the real cabinet.** Look through the passthrough windows: you see the real lockbar and
    buttons, the yellow/green lines should lie exactly on their edges.
@@ -101,15 +104,15 @@ Do this once, and again whenever the controller has been moved.
      buttons for the width.
    Everything is saved automatically when you release a key or the grip.
 5. **Press F8.** The table jumps so that its lockbar sits on the wireframe. Two tones and
-   "Tisch an der Lockbar ausgerichtet" (table aligned to the lockbar) confirm it.
+   "Table aligned to the lockbar." confirm it.
 6. **Press F7 briefly** to hide the wireframe and windows.
 
 Setup is done. From now on the controller is the reference for every table.
 
 ## 7. Playing
 - **Starting a table:** CabAlign aligns it automatically as soon as it sees the controller (two tones). If the
-  controller isn't in view, the headset asks "Bitte zum Controller am Automaten sehen" (please look at the
-  controller on the machine): look at it briefly.
+  controller isn't in view, the headset asks "Please look at the controller on the
+  cabinet.": look at it briefly.
 - **F8** realigns at any time. It never saves anything, so it is safe to give to guests. Map it to a cabinet button
   with `JoystickAlignButton` if you like (see [Keys](#keys)).
 - **Menu and launcher** (F12) appear at a fixed place above the lockbar instead of wherever you happen to look.
@@ -132,7 +135,7 @@ table settings ("Table Y/Z Offset") are not needed for this.
 ## 9. Player change, controller moved, battery
 - **Headset taken off and put back on:** CabAlign looks for the controller again and realigns
   (`RealignOnResume=1`). Look at the controller for a moment.
-- **Controller asleep:** the headset shows "Controller schläft: kurz antippen" (controller asleep: tap it briefly).
+- **Controller asleep:** the headset shows "Controller asleep: tap it briefly."
   Tap it; CabAlign carries on by itself.
 - **Controller moved or remounted:** put it back on its marks if possible. Otherwise repeat
   [First setup](#6-first-setup-in-vr) from step 2. Your fine adjustments and per-table offsets are kept.
@@ -145,11 +148,11 @@ table settings ("Table Y/Z Offset") are not needed for this.
 | Problem | Cause / solution |
 |---|---|
 | Nothing happens, no wireframe on F7 | Layer not registered or disabled: check the registry value (step 2) and that `CabAlign.log` is written. |
-| "Ausrichten nicht möglich. Liegt der linke Controller an seinem Platz?" | Controller not tracked or moved by more than 15 cm in height. Look at it, tap it, check its mount. |
-| "Noch keine Position: …" | No controller position saved yet. Do the [first setup](#6-first-setup-in-vr). |
+| "Alignment not possible. Is the left controller in its place?" | Controller not tracked or moved by more than 15 cm in height. Look at it, tap it, check its mount. |
+| "No position yet: …" | No controller position saved yet. Do the [first setup](#6-first-setup-in-vr). |
 | Old setup with QR codes or hands | Their saved positions are dropped automatically on the next start; the wireframe stays where it was. Do the [first setup](#6-first-setup-in-vr) from step 3. |
-| "Reset nicht möglich: nach vorn zum Automaten schauen." | F7 3 s needs you to look toward the cabinet. Stand in front of it and look at the controller. |
-| "Reset abgebrochen: Controller wurde nicht erkannt." | The controller didn't wake up. Tap it, check the battery, try again. |
+| "Reset not possible: look forward at the cabinet." | F7 3 s needs you to look toward the cabinet. Stand in front of it and look at the controller. |
+| "Reset cancelled: controller was not tracked." | The controller didn't wake up. Tap it, check the battery, try again. |
 | Only yellow frames, no see-through | Passthrough over Link is off: enable it in the Meta Quest Link app (step 3). |
 | Table is rotated or shifted after a while | The controller has moved. Check it and redo the setup. |
 | Table sits correctly but slightly too high/low/far | Per-table offset, see [step 8](#8-tables-that-dont-fit-exactly). |

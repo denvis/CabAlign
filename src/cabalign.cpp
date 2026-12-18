@@ -745,7 +745,7 @@ static void StartMeasurement(bool reference, bool automatic)
    if (!automatic)
    {
       Log("Measurement started (%s)", reference ? "REFERENCE" : "align");
-      DbgEvent(kCyan, reference ? L"Referenz-Messung l\u00e4uft - still halten" : L"Ausrichten l\u00e4uft - still halten");
+      DbgEvent(kCyan, reference ? L"Reference measurement running - hold still" : L"Aligning - hold still");
       PlaySoundAsync(Sound::Start);
    }
 }
@@ -788,7 +788,7 @@ static void StoreUiViewpoint(XrTime time)
    if (!(loc.locationFlags & XR_SPACE_LOCATION_POSITION_TRACKED_BIT))
    {
       Log("FAILED: head position not tracked (headset not worn?) - UI viewpoint not stored");
-      DbgEvent(kRed, L"F6: Kopfposition nicht erfasst - Headset aufsetzen und aufs Cabinet schauen");
+      DbgEvent(kRed, L"F6: head position not tracked - put the headset on and look at the cabinet");
       PlaySoundAsync(Sound::Error);
       return;
    }
@@ -802,7 +802,7 @@ static void StoreUiViewpoint(XrTime time)
       if (dist > 1.5f)
       {
          Log("FAILED: you are %.2f m away from the cabinet - UI viewpoint not stored (stand at the playing position)", dist);
-         DbgEvent(kRed, L"F6 abgelehnt: du bist %.1f m vom Cabinet entfernt. An der Spielposition dr\u00fccken.", dist);
+         DbgEvent(kRed, L"F6 refused: you are %.1f m away from the cabinet. Press it at your playing position.", dist);
          PlaySoundAsync(Sound::Error);
          return;
       }
@@ -813,7 +813,7 @@ static void StoreUiViewpoint(XrTime time)
    g_uiHeadValid = true;
    g_uiAnchorRoom.valid = false;
    SaveState();
-   DbgEvent(kGreen, L"Men\u00fc-Standpunkt gespeichert. Men\u00fc einmal schlie\u00dfen und neu \u00f6ffnen.");
+   DbgEvent(kGreen, L"Menu position saved. Close the menu once and open it again.");
    Log("UI viewpoint stored: yaw %.1f deg pos (%.3f %.3f %.3f). Reopen the launcher/menu to see it there.", quatYaw(g_uiHead.q) * RAD2DEG, g_uiHead.p.x,
       g_uiHead.p.y, g_uiHead.p.z);
    PlaySoundAsync(Sound::Reference);
@@ -837,7 +837,7 @@ static void TickUiKey(XrTime time, double now)
       g_uiHeadValid = false;
       SaveState();
       Log("UI viewpoint cleared - the panel follows the head again");
-      DbgEvent(kYellow, L"Men\u00fc-Standpunkt gel\u00f6scht - Men\u00fc folgt wieder dem Blick");
+      DbgEvent(kYellow, L"Menu position cleared - the menu follows your view again");
       PlaySoundAsync(Sound::Error);
    }
    else if (!down && g_uiBtnDown)
@@ -903,10 +903,10 @@ static bool CanAdoptController() { return g_cfg.fitLockbar && g_rlb.valid && !g_
 static std::wstring SetupHint()
 {
    if (!g_cfg.fitLockbar)
-      return L"Noch keine Position: Tisch von Hand ausrichten, Controller ansehen, F9 3 s halten.";
+      return L"No position yet: align the table by hand, look at the controller, hold F9 for 3 s.";
    if (g_rlb.valid)
-      return L"Controller ansehen und F8 dr\u00fccken.";
-   return L"Noch keine Position: Controller ansehen und F7 3 s halten (Drahtmodell setzen), dann F8.";
+      return L"Look at the controller and press F8.";
+   return L"No position yet: look at the controller and hold F7 for 3 s (place the wireframe), then press F8.";
 }
 
 static void FinishMeasurement()
@@ -954,8 +954,8 @@ static void FinishMeasurement()
       if (!ok)
       {
          Log("FAILED: no reference stored");
-         DbgEvent(kRed, L"FEHLER: keine Referenz gespeichert");
-         Notice(kRed, 8, L"Position NICHT gespeichert. Controller ansehen und erneut F9 3 Sekunden halten.");
+         DbgEvent(kRed, L"ERROR: no reference saved");
+         Notice(kRed, 8, L"Position NOT saved. Look at the controller and hold F9 for 3 seconds again.");
          PlaySoundAsync(Sound::Error);
          return;
       }
@@ -971,17 +971,17 @@ static void FinishMeasurement()
       g_store = { true, g_ref.A0, {} }; // the room placement is bound at the next start (the VPX ini is stale now)
       if (!g_table.empty())
          g_tables[g_table] = g_store;
-      DbgEvent(kGreen, L"REFERENZ gespeichert (Controller)");
+      DbgEvent(kGreen, L"REFERENCE saved (controller)");
       Log("REFERENCE stored: cabinet yaw %.2f deg pos (%.3f %.3f %.3f)", quatYaw(g_ref.A0.q) * RAD2DEG, g_ref.A0.p.x, g_ref.A0.p.y, g_ref.A0.p.z);
       g_autoDone = true;
       g_sessionAligned = true;
-      Notice(kGreen, 6, L"Position gespeichert. Sie wird ab jetzt automatisch angewendet.");
+      Notice(kGreen, 6, L"Position saved. It is applied automatically from now on.");
       if (g_uiHeadValid)
       {
          // the menu viewpoint belongs to the previous cabinet frame
          g_uiHeadValid = false;
          Log("UI viewpoint cleared because a new reference was stored - store it again with the UI key");
-         DbgEvent(kYellow, L"Men\u00fc-Standpunkt zur\u00fcckgesetzt (neue Referenz) - an der Spielposition F6 kurz dr\u00fccken");
+         DbgEvent(kYellow, L"Menu position reset (new reference) - tap F6 at your playing position");
       }
       SaveState();
       PlaySoundAsync(Sound::Reference);
@@ -999,8 +999,8 @@ static void FinishMeasurement()
          return; // silent, retried later
       Log("  %s", why.c_str());
       DbgEvent(kRed, L"  %ls", Widen(why).c_str());
-      DbgEvent(kRed, L"FEHLER: Ausrichten nicht m\u00f6glich");
-      Notice(kRed, 8, g_ref.valid ? L"Ausrichten nicht m\u00f6glich. Liegt der linke Controller an seinem Platz?" : SetupHint());
+      DbgEvent(kRed, L"ERROR: alignment not possible");
+      Notice(kRed, 8, g_ref.valid ? L"Alignment not possible. Is the left controller in its place?" : SetupHint());
       Log("FAILED: alignment not possible");
       PlaySoundAsync(Sound::Error);
       return;
@@ -1054,8 +1054,8 @@ static void FinishMeasurement()
    PlaySoundAsync(Sound::Aligned);
    g_sessionAligned = true;
    g_autoDone = true;
-   Notice(kGreen, 3, fitted ? L"Tisch an der Lockbar ausgerichtet." : L"Tisch ausgerichtet.");
-   DbgEvent(kGreen, L"AUSGERICHTET%ls: Drehung %.2f\u00b0, Versatz %.1f cm", g_phaseIsAuto ? L" (automatisch)" : L"", dyaw, len(dp) * 100.f);
+   Notice(kGreen, 3, fitted ? L"Table aligned to the lockbar." : L"Table aligned.");
+   DbgEvent(kGreen, L"ALIGNED%ls: rotation %.2f\u00b0, offset %.1f cm", g_phaseIsAuto ? L" (automatic)" : L"", dyaw, len(dp) * 100.f);
 }
 
 static bool g_checkOn = false;
@@ -1084,7 +1084,7 @@ static void RestartAutoAlign(double now)
    if (!g_cfg.realignOnResume || !g_cfg.autoAlign || !g_ref.valid)
       return;
    Log("Headset put back on: looking for the controller again");
-   DbgEvent(kCyan, L"Headset wieder auf - bitte zum Controller am Automaten sehen");
+   DbgEvent(kCyan, L"Headset back on - please look at the controller on the cabinet");
    if (g_phase != Phase::Idle && g_phaseIsAuto)
       g_phase = Phase::Idle;
    g_autoDone = false;
@@ -1160,7 +1160,7 @@ static void TickTable(double now)
       if (!g_ref.valid)
          Notice(kYellow, 60, SetupHint());
       else if (!g_tables.count(g_table) && !g_cfg.fitLockbar)
-         Notice(kYellow, 20, L"F\u00fcr diesen Tisch ist noch keine Position gespeichert, die letzte wird verwendet.\nEmpfehlung: Sitzt der Tisch richtig, F9 3 Sekunden halten.");
+         Notice(kYellow, 20, L"No position saved for this table yet, using the last one.\nTip: if the table sits right, hold F9 for 3 seconds.");
    }
 }
 
@@ -1184,7 +1184,7 @@ static void Tick(XrSession session, XrTime displayTime)
       else if (now - waitingSince > 6.0 && now - waitingSince < 60.0 && now - lastAsk > 2.0)
       {
          lastAsk = now;
-         Notice(kCyan, 2.5, L"Bitte zum Controller am Automaten sehen.");
+         Notice(kCyan, 2.5, L"Please look at the controller on the cabinet.");
       }
    }
    if (g_cfg.uiAnchor)
@@ -1248,7 +1248,7 @@ static void Tick(XrSession session, XrTime displayTime)
       lastBuzz = now;
       CtBuzz(session);
       if (!g_phaseIsAuto)
-         Notice(kYellow, 2, L"Controller schl\u00e4ft: kurz antippen.");
+         Notice(kYellow, 2, L"Controller asleep: tap it briefly.");
    }
    // a manual measurement waits up to 30 s for a sleeping controller
    const double elapsed = now - g_phaseStart;
@@ -1385,10 +1385,10 @@ static std::wstring NextStep()
    if (SetupIncomplete())
       return SetupHint();
    if (!g_sessionAligned)
-      return L"Zum Controller am Automaten sehen - es wird automatisch ausgerichtet (oder F8 dr\u00fccken).";
+      return L"Look at the controller on the cabinet - alignment runs automatically (or press F8).";
    if (g_cfg.uiAnchor && !g_uiHeadValid && !(g_cfg.uiOnModel && g_rlb.valid))
-      return L"Optional: an deiner Spielposition aufs Cabinet schauen und F6 kurz dr\u00fccken (Men\u00fc-Standpunkt).";
-   return L"Alles eingerichtet. Diese Tafel abschalten: Debug=0 in CabAlign.ini.";
+      return L"Optional: at your playing position, look at the cabinet and tap F6 (menu position).";
+   return L"All set. To hide this panel: Debug=0 in CabAlign.ini.";
 }
 
 static void PanelBuild(std::vector<DbgLine>& out)
@@ -1402,27 +1402,27 @@ static void PanelBuild(std::vector<DbgLine>& out)
    if (g_cfg.debug <= 0)
       return;
    wchar_t b[400];
-   swprintf(b, 400, L"Controller-Position: %ls    Drahtmodell: %ls    |    in dieser Sitzung ausgerichtet: %ls", g_ref.valid ? L"ja" : L"NEIN",
-      g_rlb.valid ? L"ja" : L"NEIN", g_sessionAligned ? L"ja" : L"nein");
+   swprintf(b, 400, L"Controller position: %ls    Wireframe: %ls    |    aligned this session: %ls", g_ref.valid ? L"yes" : L"NO",
+      g_rlb.valid ? L"yes" : L"NO", g_sessionAligned ? L"yes" : L"no");
    out.push_back({ b, SetupIncomplete() ? kYellow : kWhite });
    const bool seen = now - g_ctSeenAt < 1.0;
-   out.push_back({ seen ? L"Linker Controller: erkannt" : L"Linker Controller: nicht erkannt (ansehen oder kurz antippen)", seen ? kGreen : kRed });
+   out.push_back({ seen ? L"Left controller: tracked" : L"Left controller: not tracked (look at it or tap it)", seen ? kGreen : kRed });
    if (!g_learnStatus.empty())
       out.push_back({ g_learnStatus, kCyan });
    if (g_checkOn)
       out.push_back({ g_checkStatus, kYellow });
    if (g_phase != Phase::Idle && !g_phaseIsAuto)
    {
-      swprintf(b, 400, L"Messung l\u00e4uft (%ls) ... still halten", g_phaseIsReference ? L"Referenz" : L"Ausrichten");
+      swprintf(b, 400, L"Measuring (%ls) ... hold still", g_phaseIsReference ? L"reference" : L"alignment");
       out.push_back({ b, kCyan });
    }
    out.push_back({ L"", kWhite });
-   out.push_back({ L"N\u00e4chster Schritt:  " + NextStep(), kYellow });
+   out.push_back({ L"Next step:  " + NextStep(), kYellow });
    std::lock_guard lock(g_dbgMutex);
    if (!g_dbgEvents.empty())
    {
       out.push_back({ L"", kWhite });
-      out.push_back({ L"Letzte Meldungen:", kGrey });
+      out.push_back({ L"Recent messages:", kGrey });
       for (auto it = g_dbgEvents.rbegin(); it != g_dbgEvents.rend(); ++it)
          out.push_back(*it);
    }
@@ -1823,7 +1823,7 @@ static void LockbarFromController(XrTime time)
    if (!haveHead || !CtLocate(time, c))
    {
       Log("Lockbar reset waiting: controller %s", haveHead ? "not tracked" : "or head not tracked");
-      Notice(kYellow, 30, L"Controller schläft: kurz bewegen, hinlegen und ansehen. Der Reset folgt von selbst.");
+      Notice(kYellow, 30, L"Controller asleep: move it briefly, put it back and look at it. The reset follows by itself.");
       PlaySoundAsync(Sound::Error);
       g_resetUntil = Now() + 30.0;
       return;
@@ -1842,7 +1842,7 @@ static void LockbarFromController(XrTime time)
    }
    if (len(f) < 0.1f)
    {
-      Notice(kRed, 6, L"Reset nicht möglich: nach vorn zum Automaten schauen.");
+      Notice(kRed, 6, L"Reset not possible: look forward at the cabinet.");
       return;
    }
    f = scale(f, 1.f / len(f));
@@ -1856,9 +1856,9 @@ static void LockbarFromController(XrTime time)
    SaveState();
    Log("Lockbar reset from the controller: front edge middle (%.3f %.3f %.3f) yaw %.2f deg, width %.1f cm, %s", L.p.x, L.p.y, L.p.z,
       quatYaw(L.q) * RAD2DEG, widthCm, ref ? "relative to the controller reference" : "no controller reference yet");
-   Notice(kGreen, 6, ref ? L"Drahtmodell am Controller neu gesetzt."
-                         : g_cfg.fitLockbar ? L"Drahtmodell am Controller gesetzt. Jetzt F8 dr\u00fccken."
-                                            : L"Drahtmodell am Controller gesetzt. Tisch ausrichten, dann F9 3 s.");
+   Notice(kGreen, 6, ref ? L"Wireframe placed at the controller again."
+                         : g_cfg.fitLockbar ? L"Wireframe placed at the controller. Now press F8."
+                                            : L"Wireframe placed at the controller. Align the table, then hold F9 for 3 s.");
    PlaySoundAsync(Sound::Reference);
 }
 
@@ -1971,7 +1971,7 @@ static bool TickTableNudge(double now)
       RefitNow();
       const TableOffset& o = g_tableOff[g_table];
       wchar_t b[160];
-      swprintf(b, 160, L"Tisch: rechts %.1f, hoch %.1f, zum Spieler %.1f cm, Drehung %.1f\u00b0", o.right, o.up, o.toward, o.yaw);
+      swprintf(b, 160, L"Table: right %.1f, up %.1f, toward player %.1f cm, rotation %.1f\u00b0", o.right, o.up, o.toward, o.yaw);
       Notice(kCyan, 3, b);
    }
    if (s_dirty && !held)
@@ -2042,7 +2042,7 @@ static void TickPendingReset(XrTime time, double now)
    {
       g_resetUntil = 0;
       Log("Lockbar reset given up: controller did not wake up");
-      Notice(kRed, 6, L"Reset abgebrochen: Controller wurde nicht erkannt.");
+      Notice(kRed, 6, L"Reset cancelled: controller was not tracked.");
       return;
    }
    Pose c;
@@ -2073,7 +2073,7 @@ static void TickCheckKey(XrSession session, XrTime time, double now)
       if (held >= 1.0)
       {
          wchar_t b[220];
-         swprintf(b, 220, L"Drahtmodell an den Controller setzen in %.1f s - mittig vor dem Automaten stehen und zum Controller sehen",
+         swprintf(b, 220, L"Placing the wireframe at the controller in %.1f s - stand centered in front of the cabinet and look at the controller",
             std::max(0.0, g_cfg.learnSeconds - held));
          g_learnStatus = b;
       }
@@ -2089,7 +2089,7 @@ static void TickCheckKey(XrSession session, XrTime time, double now)
    if (!down && g_checkKeyDown)
    {
       if (!g_checkLearnDone && !g_learnStatus.empty())
-         DbgEvent(kGrey, L"Drahtmodell setzen abgebrochen");
+         DbgEvent(kGrey, L"Placing the wireframe cancelled");
       g_learnStatus.clear();
    }
    if (!down && g_checkKeyDown && !g_checkLearnDone && now - g_checkDownAt < 1.0)
@@ -2107,7 +2107,7 @@ static void TickCheckKey(XrSession session, XrTime time, double now)
             g_pt = XR_NULL_HANDLE;
          }
          if (!g_ptExtEnabled)
-            DbgEvent(kRed, L"Kontrollfenster nicht m\u00f6glich: Passthrough wird von der Laufzeit nicht angeboten");
+            DbgEvent(kRed, L"Check windows not possible: the runtime does not offer passthrough");
       }
    }
    g_checkKeyDown = down;
@@ -2217,7 +2217,7 @@ static bool PassthroughEnsure(XrSession session)
    if (XR_FAILED(r))
    {
       Log("Check windows: xrCreatePassthroughFB failed (%d) - is 'Passthrough over Meta Quest Link' enabled in the Meta Quest Link app (Settings > Beta)?", (int)r);
-      DbgEvent(kRed, L"Passthrough nicht verf\u00fcgbar: in der Meta-Quest-Link-App unter Einstellungen > Beta 'Passthrough \u00fcber Meta Quest Link' einschalten");
+      DbgEvent(kRed, L"Passthrough not available: in the Meta Quest Link app turn on Settings > Beta 'Passthrough over Meta Quest Link'");
       g_pt = XR_NULL_HANDLE;
       return false;
    }
@@ -2328,16 +2328,16 @@ static int CheckTick(XrSession session, XrTime time, XrCompositionLayerPassthrou
       }
       wchar_t b[260];
       if (real)
-         swprintf(b, 260, L"Drahtmodell am Controller (F7 aus, F7 %.0f s = neu setzen). Strg + Tasten: Drahtmodell, Strg+Alt + Tasten: nur dieser Tisch",
+         swprintf(b, 260, L"Wireframe at the controller (F7 off, F7 %.0f s = place again). Ctrl + keys: wireframe, Ctrl+Alt + keys: this table only",
             g_cfg.learnSeconds);
       else if (g_cfg.checkAnchor != 0 && g_rlb.valid)
-         swprintf(b, 260, L"Drahtmodell gehört zu einer fehlenden Controller-Position - Fenster an der VPX-Lockbar. Neu setzen: F7 %.0f s halten",
+         swprintf(b, 260, L"Wireframe belongs to a missing controller position - windows at the VPX lockbar. Place again: hold F7 for %.0f s",
             g_cfg.learnSeconds);
       else if (g_cfg.checkAnchor != 0)
-         swprintf(b, 260, L"Drahtmodell noch nicht gesetzt - Fenster an der VPX-Lockbar. Setzen: zum Controller sehen, F7 %.0f s halten",
+         swprintf(b, 260, L"Wireframe not placed yet - windows at the VPX lockbar. To place it: look at the controller, hold F7 for %.0f s",
             g_cfg.learnSeconds);
       else
-         swprintf(b, 260, L"Fenster an der VPX-Lockbar (F7 aus) - Lockbar %.1f cm, Tisch-Offset Y %.1f / Z %.1f cm", widthCm, g_vlb.ty, g_vlb.tz);
+         swprintf(b, 260, L"Windows at the VPX lockbar (F7 off) - lockbar %.1f cm, table offset Y %.1f / Z %.1f cm", widthCm, g_vlb.ty, g_vlb.tz);
       g_checkStatus = b;
    }
    const Pose iD = inverse(Dcopy());
@@ -2767,7 +2767,7 @@ static XrResult XRAPI_CALL Hook_xrLocateSpace(XrSpace space, XrSpace baseSpace, 
             if (dist > g_cfg.uiMaxDistance)
             {
                valid = false;
-               DbgEvent(kYellow, L"Men\u00fc-Standpunkt ignoriert: %.2f m entfernt (Grenze %.2f m)", dist, g_cfg.uiMaxDistance);
+               DbgEvent(kYellow, L"Menu position ignored: %.2f m away (limit %.2f m)", dist, g_cfg.uiMaxDistance);
                Log("UI anchor skipped: you are %.2f m away from the stored viewpoint (limit %.2f m). Align the table or store it again with the UI key.",
                   dist, g_cfg.uiMaxDistance);
             }

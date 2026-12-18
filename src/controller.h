@@ -1,5 +1,5 @@
-// Diagnostic only (ControllerTest=1): follow the left Touch controller lying on the cabinet and log how reliably
-// and how steadily the runtime tracks it. Nothing is aligned with it.
+// The controller input of CabAlign: the left Touch controller fixed on the cabinet (the reference), the right one for
+// grabbing the wireframe or the table. ControllerTest=1 additionally logs how reliably and steadily the left one is tracked.
 // VPX attaches its own action sets (only possible once per session), so ours is added to VPX's calls.
 // Included by cabalign.cpp after its state and helper functions.
 #pragma once
@@ -29,7 +29,7 @@ static bool CtCreateActions()
 {
    if (g_ctPose != XR_NULL_HANDLE)
       return true;
-   if (g_ctFailed || !CtWanted())
+   if (g_ctFailed)
       return false;
    g_ctFailed = true;
    PFN_xrCreateActionSet createSet = nullptr;
@@ -228,7 +228,7 @@ static bool CtLocate(XrTime time, Pose& out)
    return true;
 }
 
-// the controller pose as a "left" and a "right" point, level, so it can be used like the two markers
+// the controller pose as a "left" and a "right" point, level (their average spread also catches a turning controller)
 static void CtSamples(XrTime time, std::vector<Vec3>& left, std::vector<Vec3>& right)
 {
    Pose c;
@@ -299,7 +299,7 @@ static void GzTick(XrSession session, double now, XrTime time)
    (void)lastFrame;
 
    const float grip = fval(g_gzGrip), trig = fval(g_gzTrig);
-   const bool tableOk = UseController() && g_cfg.fitLockbar && !g_table.empty() && g_ref[1].valid;
+   const bool tableOk = g_cfg.fitLockbar && !g_table.empty() && g_ref.valid;
    Grab want = !g_checkOn ? Grab::None : grip > 0.7f ? Grab::Model : (trig > 0.7f && tableOk) ? Grab::Table : Grab::None;
    if (grab != Grab::None && want != grab && (grab == Grab::Model ? grip > 0.4f : trig > 0.4f))
       want = grab; // hysteresis: keep the grab until clearly released
@@ -415,7 +415,7 @@ static void GzTick(XrSession session, double now, XrTime time)
       const Pose barApp = compose(Dcopy(), compose(delta, bar0Raw));
       Pose base {};
       if (g_rlb.src >= 0)
-         base = g_ref[g_rlb.src].A0;
+         base = g_ref.A0;
       const Pose learned = compose(base, g_rlb.rel);
       const Vec3 local = qrot(inverse(learned).q, sub(barApp.p, learned.p));
       g_cfg.lbAdjRightCm = local.x * 100.f;
@@ -483,6 +483,8 @@ static void CtTick(XrSession session, XrTime time, double now)
       static bool prevOk = false;
       Pose c;
       const bool ok = CtLocate(time, c);
+      if (ok)
+         g_ctSeenAt = now;
       if (ok && prevOk && len(sub(c.p, prev.p)) < 0.001f)
       {
          g_ctLast = c;
@@ -517,29 +519,8 @@ static void CtTick(XrSession session, XrTime time, double now)
       return;
    }
 
-   // ask the runtime to track hands and controllers at the same time (retried until it accepts, once per session)
-   {
-      static XrSpace doneFor = XR_NULL_HANDLE;
-      static double nextTry = 0;
-      static int tries = 0;
-      PFN_xrResumeSimultaneousHandsAndControllersTrackingMETA resume = nullptr;
-      if (doneFor != g_ctSpace && now >= nextTry && tries < 20 && CtFn("xrResumeSimultaneousHandsAndControllersTrackingMETA", resume))
-      {
-         XrSimultaneousHandsAndControllersTrackingResumeInfoMETA ri { XR_TYPE_SIMULTANEOUS_HANDS_AND_CONTROLLERS_TRACKING_RESUME_INFO_META };
-         const XrResult r = resume(session, &ri);
-         Log("Controller test: simultaneous hands and controllers requested (%d)", (int)r);
-         nextTry = now + 3.0;
-         tries++;
-         if (XR_SUCCEEDED(r))
-         {
-            doneFor = g_ctSpace;
-            tries = 0;
-         }
-      }
-   }
-
    static std::vector<Pose> samples; // fully tracked frames of the current interval
-   static int frames = 0, active = 0, hands = 0;
+   static int frames = 0, active = 0;
    static double since = 0, lostSince = 0;
    static bool wasTracked = false, haveRest = false;
    static Pose rest; // first calm pose of this session: later ones are compared with it
@@ -549,7 +530,7 @@ static void CtTick(XrSession session, XrTime time, double now)
       restSpace = g_ctSpace;
       haveRest = wasTracked = false;
       samples.clear();
-      frames = active = hands = 0;
+      frames = active = 0;
       since = now;
    }
 
@@ -573,14 +554,6 @@ static void CtTick(XrSession session, XrTime time, double now)
    active += isActive;
    if (tracked)
       samples.push_back(fromXr(loc.pose));
-   if (g_handExtEnabled && !g_handsFailed)
-   {
-      EnsureHandTrackers(session);
-      Vec3 tip;
-      bool pointing;
-      if (g_hands[0] != XR_NULL_HANDLE && (LocateHandPose(0, time, tip, pointing) || LocateHandPose(1, time, tip, pointing)))
-         hands++;
-   }
 
    if (tracked != wasTracked)
    {
@@ -599,29 +572,14 @@ static void CtTick(XrSession session, XrTime time, double now)
    }
 
    static int detFrames = 0;
-   static float palmDist = -1; // distance of the reported pose from the left palm: a few cm = it is the hand
    detFrames += detached;
-   if (tracked && g_handExtEnabled && g_hands[0] != XR_NULL_HANDLE)
-   {
-      XrHandJointLocationEXT joints[XR_HAND_JOINT_COUNT_EXT];
-      XrHandJointLocationsEXT locs { XR_TYPE_HAND_JOINT_LOCATIONS_EXT };
-      locs.jointCount = XR_HAND_JOINT_COUNT_EXT;
-      locs.jointLocations = joints;
-      XrHandJointsLocateInfoEXT li { XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT };
-      li.baseSpace = g_measureSpace;
-      li.time = time;
-      if (XR_SUCCEEDED(next_xrLocateHandJointsEXT(g_hands[0], &li, &locs)) && locs.isActive)
-         palmDist = len(sub(fromXr(joints[XR_HAND_JOINT_PALM_EXT].pose).p, fromXr(loc.pose).p));
-   }
 
    if (now - since < 2.0)
       return;
-   Log("Controller test: source %s (%d frames put down), distance to left palm %.0f cm", detFrames > 0 ? "PUT DOWN controller" : "left hand path",
-      detFrames, palmDist < 0 ? -1.f : palmDist * 100.f);
+   Log("Controller test: source %s (%d frames put down)", detFrames > 0 ? "PUT DOWN controller" : "left hand path", detFrames);
    detFrames = 0;
-   palmDist = -1;
    if (samples.empty())
-      Log("Controller test: %d frames, active %d, tracked 0, hands seen %d", frames, active, hands);
+      Log("Controller test: %d frames, active %d, tracked 0", frames, active);
    else
    {
       Vec3 mean {};
@@ -650,10 +608,10 @@ static void CtTick(XrSession session, XrTime time, double now)
          driftMm = len(sub(mean, rest.p)) * 1000.f;
          driftDeg = 2.f * std::acos(std::min(1.f, std::fabs(d.w))) * RAD2DEG;
       }
-      Log("Controller test: %d frames, active %d, tracked %zu, pos %.3f %.3f %.3f, jitter %.1f mm %.2f deg, vs resting pose %.1f mm %.2f deg, hands seen %d",
-         frames, active, samples.size(), mean.x, mean.y, mean.z, jitter * 1000.f, turn, driftMm, driftDeg, hands);
+      Log("Controller test: %d frames, active %d, tracked %zu, pos %.3f %.3f %.3f, jitter %.1f mm %.2f deg, vs resting pose %.1f mm %.2f deg",
+         frames, active, samples.size(), mean.x, mean.y, mean.z, jitter * 1000.f, turn, driftMm, driftDeg);
    }
    samples.clear();
-   frames = active = hands = 0;
+   frames = active = 0;
    since = now;
 }

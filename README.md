@@ -42,9 +42,8 @@ the headset are in German; the English meaning is given below where it matters.
    New-ItemProperty -Force -Path "HKCU:\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit" -Name "G:\VPXTools\CabAlign\CabAlign.json" -PropertyType DWord -Value 0
    ```
    Value `0` = active, `1` = disabled. Deleting the value removes the layer completely.
-3. In `CabAlign.ini` make sure `Mode=controller` is set.
-4. Start VPX once in VR, then quit. `CabAlign.log` must now exist and contain a line like
-   `---- HandAlign loaded into ...VPinballX...`. If not, the layer is not registered correctly.
+3. Start VPX once in VR, then quit. `CabAlign.log` must now exist and contain a line like
+   `---- CabAlign loaded into ...VPinballX...`. If not, the layer is not registered correctly.
 
 CabAlign only becomes active in programs whose name starts with `VPinballX` (`Process=` in the ini), other
 OpenXR apps are not affected.
@@ -68,6 +67,8 @@ The left controller is the only reference CabAlign uses. Everything depends on i
 - The right controller stays free in your hand during setup (for grabbing the wireframe).
 
 ## 5. Measuring the cabinet
+![Cabinet wireframe with the parts and their CabAlign.ini entries](docs/wireframe.svg)
+
 CabAlign draws a wireframe of your real cabinet. For it to match, enter the dimensions in `CabAlign.ini`
 (centimeters, decimal point). **Reference point is the center of the front top edge of the lockbar.**
 Measure at least:
@@ -75,6 +76,8 @@ Measure at least:
 - `CabLockbarDepthCm`, `CabLockbarHeightCm` – lockbar depth and height of its front face
 - `CabControllerBackCm`, `CabControllerUpCm` – where the controller sits relative to the reference point
 - flipper buttons, start button, plunger (`CabFlipper...`, `CabStart...`, `CabPlunger...`)
+
+![Side view: what each dimension measures](docs/side-view.svg)
 
 All entries are listed under [Cabinet dimensions](#cabinet-dimensions). Changes take effect on the next start of
 VPX. The values don't have to be perfect: the final fit is done visually in step 6.
@@ -143,7 +146,8 @@ table settings ("Table Y/Z Offset") are not needed for this.
 |---|---|
 | Nothing happens, no wireframe on F7 | Layer not registered or disabled: check the registry value (step 2) and that `CabAlign.log` is written. |
 | "Ausrichten nicht möglich. Liegt der linke Controller an seinem Platz?" | Controller not tracked or moved by more than 15 cm in height. Look at it, tap it, check its mount. |
-| "Noch keine Controller-Position …" | No controller reference saved yet. Do the [first setup](#6-first-setup-in-vr). |
+| "Noch keine Position: …" | No controller position saved yet. Do the [first setup](#6-first-setup-in-vr). |
+| Old setup with QR codes or hands | Their saved positions are dropped automatically on the next start; the wireframe stays where it was. Do the [first setup](#6-first-setup-in-vr) from step 3. |
 | "Reset nicht möglich: nach vorn zum Automaten schauen." | F7 3 s needs you to look toward the cabinet. Stand in front of it and look at the controller. |
 | "Reset abgebrochen: Controller wurde nicht erkannt." | The controller didn't wake up. Tap it, check the battery, try again. |
 | Only yellow frames, no see-through | Passthrough over Link is off: enable it in the Meta Quest Link app (step 3). |
@@ -173,6 +177,8 @@ Together with the check windows (F7), colored lines appear that trace your **rea
 (with center mark), blue the side rails, gray the front panel, green the flipper buttons, start button and
 plunger. Small passthrough windows with a yellow crosshair sit on the lockbar and around each button, so you can
 compare the real cabinet with the model.
+
+![Keys for the fine adjustment](docs/keys.svg)
 
 **Fine adjustment with the keyboard:** while the windows are on, move the wireframe with **Ctrl** plus a key until
 the lines sit on the real edges. Each press is 1 mm (or 0.1 degrees); with **Shift** added, 1 cm (1 degree).
@@ -255,7 +261,8 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 - `CabAlign.log` – log; not under version control. `ControllerTest=1` additionally logs the controller pose.
 - `CabAlign.json` – OpenXR API layer manifest
 - `build.bat` – rebuild
-- `src/` – source code
+- `src/` – source code (`cabalign.cpp` layer, `controller.h` controller input, `cabinet.h` wireframe geometry)
+- `docs/` – the illustrations in this README; `python docs/make_svgs.py docs` regenerates them
 
 ## Building
 `build.bat` expects [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `..\llvm-mingw` and the

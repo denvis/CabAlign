@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="1200" height="730" role="img" aria-label="CabAlign side view with dimensions">
+<title>CabAlign side view with dimensions</title>
+<rect width="1200" height="730" rx="12" fill="#ffffff"/>
+<text x="30.0" y="42.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Side view: what the dimensions in CabAlign.ini mean</text>
+<text x="30.0" y="66.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="normal">All values in cm, measured from the reference point (red). Numbers refer to the list on the right.</text>
+<polygon points="200.0,250.0 298.0,250.0 298.0,292.0 200.0,292.0" fill="#fff6d6" stroke="#e0a800" stroke-width="4" stroke-linejoin="round"/>
+<line x1="214.0" y1="292.0" x2="214.0" y2="642.0" stroke="#8a8f98" stroke-width="4" stroke-linecap="round"/>
+<line x1="298.0" y1="250.0" x2="702.7" y2="137.8" stroke="#2f7fd8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="368.0" cy="362.0" r="28.0" fill="#e3f5ea" stroke="#1f9d55" stroke-width="3"/>
+<rect x="200.0" y="362.0" width="14.0" height="56.0" rx="4" fill="#e3f5ea" stroke="#1f9d55" stroke-width="3"/>
+<ellipse cx="340.0" cy="194.0" rx="33.6" ry="15.4" fill="#efeafc" stroke="#6b4fbb" stroke-width="3"/>
+<circle cx="340.0" cy="194.0" r="4" fill="#6b4fbb"/>
+<circle cx="200" cy="250" r="7" fill="#d64545" stroke="#ffffff" stroke-width="2"/>
+<path d="M 40 160 q 25 -18 50 0 q -25 18 -50 0 z" fill="none" stroke="#1f2328" stroke-width="2.5"/><circle cx="65" cy="160" r="6" fill="#1f2328"/>
+<text x="65.0" y="195.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="middle" font-weight="normal">player</text>
+<text x="692.7" y="125.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="end" font-weight="normal">to the backbox</text>
+<text x="224.0" y="638.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">front panel</text>
+<text x="340.0" y="170.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6b4fbb" text-anchor="middle" font-weight="normal">controller</text>
+<line x1="200.0" y1="230.4" x2="298.0" y2="230.4" stroke="#a37a00" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="200.0" y1="224.4" x2="200.0" y2="236.4" stroke="#a37a00" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="298.0" y1="224.4" x2="298.0" y2="236.4" stroke="#a37a00" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="249.0" cy="213.6" r="12" fill="#ffffff" stroke="#a37a00" stroke-width="2.5"/>
+<text x="249.0" y="218.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#a37a00" text-anchor="middle" font-weight="bold">1</text>
+<line x1="179.0" y1="250.0" x2="179.0" y2="292.0" stroke="#a37a00" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="185.0" y1="250.0" x2="173.0" y2="250.0" stroke="#a37a00" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="185.0" y1="292.0" x2="173.0" y2="292.0" stroke="#a37a00" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="155.2" cy="271.0" r="12" fill="#ffffff" stroke="#a37a00" stroke-width="2.5"/>
+<text x="155.2" y="276.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#a37a00" text-anchor="middle" font-weight="bold">2</text>
+<line x1="179.0" y1="292.0" x2="179.0" y2="642.0" stroke="#5b6068" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="185.0" y1="292.0" x2="173.0" y2="292.0" stroke="#5b6068" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="185.0" y1="642.0" x2="173.0" y2="642.0" stroke="#5b6068" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="155.2" cy="467.0" r="12" fill="#ffffff" stroke="#5b6068" stroke-width="2.5"/>
+<text x="155.2" y="472.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6068" text-anchor="middle" font-weight="bold">3</text>
+<line x1="200.0" y1="663.0" x2="214.0" y2="663.0" stroke="#5b6068" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="200.0" y1="657.0" x2="200.0" y2="669.0" stroke="#5b6068" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="214.0" y1="657.0" x2="214.0" y2="669.0" stroke="#5b6068" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="236.4" cy="663.0" r="12" fill="#ffffff" stroke="#5b6068" stroke-width="2.5"/>
+<text x="236.4" y="668.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6068" text-anchor="middle" font-weight="bold">4</text>
+<line x1="200.0" y1="292.0" x2="200.0" y2="672.8" stroke="#5b6068" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="200.0" y1="152.0" x2="340.0" y2="152.0" stroke="#6b4fbb" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="200.0" y1="146.0" x2="200.0" y2="158.0" stroke="#6b4fbb" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="340.0" y1="146.0" x2="340.0" y2="158.0" stroke="#6b4fbb" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="270.0" cy="133.8" r="12" fill="#ffffff" stroke="#6b4fbb" stroke-width="2.5"/>
+<text x="270.0" y="138.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6b4fbb" text-anchor="middle" font-weight="bold">5</text>
+<line x1="200.0" y1="250.0" x2="200.0" y2="145.0" stroke="#6b4fbb" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="340.0" y1="194.0" x2="340.0" y2="145.0" stroke="#6b4fbb" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="340.0" y1="194.0" x2="401.6" y2="194.0" stroke="#6b4fbb" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="298.0" y1="250.0" x2="401.6" y2="250.0" stroke="#6b4fbb" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="393.2" y1="250.0" x2="393.2" y2="194.0" stroke="#6b4fbb" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="387.2" y1="250.0" x2="399.2" y2="250.0" stroke="#6b4fbb" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="387.2" y1="194.0" x2="399.2" y2="194.0" stroke="#6b4fbb" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="415.6" cy="180.0" r="12" fill="#ffffff" stroke="#6b4fbb" stroke-width="2.5"/>
+<text x="415.6" y="185.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6b4fbb" text-anchor="middle" font-weight="bold">6</text>
+<line x1="298.0" y1="250.0" x2="528.0" y2="250.0" stroke="#2f7fd8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M 498.0 250.0 A 200 200 0 0 0 490.7 196.6" fill="none" stroke="#2f7fd8" stroke-width="1.6"/>
+<circle cx="520.0" cy="226.0" r="12" fill="#ffffff" stroke="#2f7fd8" stroke-width="2.5"/>
+<text x="520.0" y="231.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#2f7fd8" text-anchor="middle" font-weight="bold">7</text>
+<line x1="289.8" y1="220.3" x2="694.5" y2="108.1" stroke="#2f7fd8" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="288.2" y1="214.5" x2="291.4" y2="226.1" stroke="#2f7fd8" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="692.9" y1="102.3" x2="696.1" y2="113.9" stroke="#2f7fd8" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="552.1" cy="138.2" r="12" fill="#ffffff" stroke="#2f7fd8" stroke-width="2.5"/>
+<text x="552.1" y="143.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#2f7fd8" text-anchor="middle" font-weight="bold">8</text>
+<line x1="200.0" y1="418.0" x2="368.0" y2="418.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="200.0" y1="412.0" x2="200.0" y2="424.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="368.0" y1="412.0" x2="368.0" y2="424.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="312.0" cy="437.6" r="12" fill="#ffffff" stroke="#1f9d55" stroke-width="2.5"/>
+<text x="312.0" y="442.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f9d55" text-anchor="middle" font-weight="bold">9</text>
+<line x1="368.0" y1="362.0" x2="368.0" y2="426.4" stroke="#1f9d55" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="298.0" y1="250.0" x2="432.4" y2="250.0" stroke="#1f9d55" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="368.0" y1="362.0" x2="432.4" y2="362.0" stroke="#1f9d55" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="424.0" y1="250.0" x2="424.0" y2="362.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="430.0" y1="250.0" x2="418.0" y2="250.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="430.0" y1="362.0" x2="418.0" y2="362.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="446.4" cy="306.0" r="12" fill="#ffffff" stroke="#1f9d55" stroke-width="2.5"/>
+<text x="446.4" y="311.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f9d55" text-anchor="middle" font-weight="bold">10</text>
+<line x1="200.0" y1="390.0" x2="107.6" y2="390.0" stroke="#1f9d55" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="170.6" y1="250.0" x2="107.6" y2="250.0" stroke="#1f9d55" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="116.0" y1="250.0" x2="116.0" y2="390.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="122.0" y1="250.0" x2="110.0" y2="250.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="122.0" y1="390.0" x2="110.0" y2="390.0" stroke="#1f9d55" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="92.2" cy="320.0" r="12" fill="#ffffff" stroke="#1f9d55" stroke-width="2.5"/>
+<text x="92.2" y="325.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f9d55" text-anchor="middle" font-weight="bold">11</text>
+<text x="760.0" y="102.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="start" font-weight="bold">Dimensions</text>
+<circle cx="772.0" cy="130.0" r="12" fill="#ffffff" stroke="#a37a00" stroke-width="2.5"/>
+<text x="772.0" y="135.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#a37a00" text-anchor="middle" font-weight="bold">1</text>
+<text x="794.0" y="128.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#a37a00" text-anchor="start" font-weight="bold">CabLockbarDepthCm</text>
+<text x="794.0" y="145.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">lockbar, front edge to back edge</text>
+<circle cx="772.0" cy="172.0" r="12" fill="#ffffff" stroke="#a37a00" stroke-width="2.5"/>
+<text x="772.0" y="177.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#a37a00" text-anchor="middle" font-weight="bold">2</text>
+<text x="794.0" y="170.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#a37a00" text-anchor="start" font-weight="bold">CabLockbarHeightCm</text>
+<text x="794.0" y="187.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">height of the lockbar's front face</text>
+<circle cx="772.0" cy="214.0" r="12" fill="#ffffff" stroke="#5b6068" stroke-width="2.5"/>
+<text x="772.0" y="219.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6068" text-anchor="middle" font-weight="bold">3</text>
+<text x="794.0" y="212.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6068" text-anchor="start" font-weight="bold">CabFrontHeightCm</text>
+<text x="794.0" y="229.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">front panel below the lockbar</text>
+<circle cx="772.0" cy="256.0" r="12" fill="#ffffff" stroke="#5b6068" stroke-width="2.5"/>
+<text x="772.0" y="261.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6068" text-anchor="middle" font-weight="bold">4</text>
+<text x="794.0" y="254.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6068" text-anchor="start" font-weight="bold">CabFrontSetbackCm</text>
+<text x="794.0" y="271.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">front panel behind the lockbar's front edge</text>
+<circle cx="772.0" cy="298.0" r="12" fill="#ffffff" stroke="#6b4fbb" stroke-width="2.5"/>
+<text x="772.0" y="303.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6b4fbb" text-anchor="middle" font-weight="bold">5</text>
+<text x="794.0" y="296.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b4fbb" text-anchor="start" font-weight="bold">CabControllerBackCm</text>
+<text x="794.0" y="313.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">controller behind the lockbar's front edge</text>
+<circle cx="772.0" cy="340.0" r="12" fill="#ffffff" stroke="#6b4fbb" stroke-width="2.5"/>
+<text x="772.0" y="345.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6b4fbb" text-anchor="middle" font-weight="bold">6</text>
+<text x="794.0" y="338.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b4fbb" text-anchor="start" font-weight="bold">CabControllerUpCm</text>
+<text x="794.0" y="355.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">controller above the lockbar's top</text>
+<circle cx="772.0" cy="382.0" r="12" fill="#ffffff" stroke="#2f7fd8" stroke-width="2.5"/>
+<text x="772.0" y="387.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#2f7fd8" text-anchor="middle" font-weight="bold">7</text>
+<text x="794.0" y="380.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#2f7fd8" text-anchor="start" font-weight="bold">CabRailAngleDeg</text>
+<text x="794.0" y="397.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">slope of the side rails (degrees)</text>
+<circle cx="772.0" cy="424.0" r="12" fill="#ffffff" stroke="#2f7fd8" stroke-width="2.5"/>
+<text x="772.0" y="429.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#2f7fd8" text-anchor="middle" font-weight="bold">8</text>
+<text x="794.0" y="422.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#2f7fd8" text-anchor="start" font-weight="bold">CabRailLengthCm</text>
+<text x="794.0" y="439.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">side rails, measured along the rail</text>
+<circle cx="772.0" cy="466.0" r="12" fill="#ffffff" stroke="#1f9d55" stroke-width="2.5"/>
+<text x="772.0" y="471.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f9d55" text-anchor="middle" font-weight="bold">9</text>
+<text x="794.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f9d55" text-anchor="start" font-weight="bold">CabFlipperBackCm</text>
+<text x="794.0" y="481.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">flipper button center behind the front edge</text>
+<circle cx="772.0" cy="508.0" r="12" fill="#ffffff" stroke="#1f9d55" stroke-width="2.5"/>
+<text x="772.0" y="513.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f9d55" text-anchor="middle" font-weight="bold">10</text>
+<text x="794.0" y="506.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f9d55" text-anchor="start" font-weight="bold">CabFlipperDownCm</text>
+<text x="794.0" y="523.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">flipper button center below the lockbar top</text>
+<circle cx="772.0" cy="550.0" r="12" fill="#ffffff" stroke="#1f9d55" stroke-width="2.5"/>
+<text x="772.0" y="555.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f9d55" text-anchor="middle" font-weight="bold">11</text>
+<text x="794.0" y="548.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f9d55" text-anchor="start" font-weight="bold">CabStartDownCm, CabPlungerDownCm</text>
+<text x="794.0" y="565.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">start button / plunger below the lockbar top</text>
+<text x="30.0" y="710.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">Seen from the side. Sideways positions: CabStartRightCm / CabPlungerRightCm from the middle (left = negative), CabWidthCm for the width.</text>
+</svg>

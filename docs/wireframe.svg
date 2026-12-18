@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-label="CabAlign cabinet wireframe">
+<title>CabAlign cabinet wireframe</title>
+<rect width="1200" height="680" rx="12" fill="#ffffff"/>
+<line x1="378.6" y1="355.5" x2="378.6" y2="636.0" stroke="#c9ced6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="402.4" y1="316.9" x2="701.6" y2="152.4" stroke="#c9ced6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="861.4" y1="355.5" x2="861.4" y2="636.0" stroke="#c9ced6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="885.2" y1="316.9" x2="1184.4" y2="152.4" stroke="#c9ced6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="378.6" y1="636.0" x2="861.4" y2="636.0" stroke="#c9ced6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<polygon points="382.0,353.6 864.8,353.6 864.8,566.1 382.0,566.1" fill="none" stroke="#8a8f98" stroke-width="3" stroke-linejoin="round"/>
+<line x1="402.4" y1="316.9" x2="500.7" y2="194.7" stroke="#2f7fd8" stroke-width="3" stroke-linecap="round"/>
+<line x1="419.4" y1="316.9" x2="517.7" y2="194.7" stroke="#2f7fd8" stroke-width="3" stroke-linecap="round"/>
+<line x1="885.2" y1="316.9" x2="983.5" y2="194.7" stroke="#2f7fd8" stroke-width="3" stroke-linecap="round"/>
+<line x1="868.2" y1="316.9" x2="966.5" y2="194.7" stroke="#2f7fd8" stroke-width="3" stroke-linecap="round"/>
+<polygon points="378.6,330.0 861.4,330.0 885.2,316.9 402.4,316.9" fill="none" stroke="#e0a800" stroke-width="4" stroke-linejoin="round"/>
+<line x1="620.0" y1="330.0" x2="643.8" y2="316.9" stroke="#e0a800" stroke-width="3" stroke-linecap="round"/>
+<line x1="378.6" y1="330.0" x2="378.6" y2="355.5" stroke="#e0a800" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="861.4" y1="330.0" x2="861.4" y2="355.5" stroke="#e0a800" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polygon points="453.4,413.1 453.2,410.5 452.6,407.9 451.5,405.4 450.2,403.1 448.4,401.1 446.4,399.4 444.1,398.0 441.7,397.0 439.1,396.3 436.4,396.1 433.7,396.3 431.1,397.0 428.7,398.0 426.4,399.4 424.4,401.1 422.6,403.1 421.3,405.4 420.2,407.9 419.6,410.5 419.4,413.1 419.6,415.8 420.2,418.4 421.3,420.8 422.6,423.1 424.4,425.2 426.4,426.9 428.7,428.3 431.1,429.3 433.7,429.9 436.4,430.1 439.1,429.9 441.7,429.3 444.1,428.3 446.4,426.9 448.4,425.2 450.2,423.1 451.5,420.8 452.6,418.4 453.2,415.8" fill="none" stroke="#1f9d55" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="827.4,413.1 827.2,410.5 826.6,407.9 825.5,405.4 824.2,403.1 822.4,401.1 820.4,399.4 818.1,398.0 815.7,397.0 813.1,396.3 810.4,396.1 807.7,396.3 805.1,397.0 802.7,398.0 800.4,399.4 798.4,401.1 796.6,403.1 795.3,405.4 794.2,407.9 793.6,410.5 793.4,413.1 793.6,415.8 794.2,418.4 795.3,420.8 796.6,423.1 798.4,425.2 800.4,426.9 802.7,428.3 805.1,429.3 807.7,429.9 810.4,430.1 813.1,429.9 815.7,429.3 818.1,428.3 820.4,426.9 822.4,425.2 824.2,423.1 825.5,420.8 826.6,418.4 827.2,415.8" fill="none" stroke="#1f9d55" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="412.6,379.3 412.7,376.6 412.9,373.9 413.3,371.2 413.9,368.6 414.6,366.2 415.4,364.0 416.3,362.1 417.3,360.5 418.3,359.4 419.4,358.6 420.5,358.2 421.5,358.2 422.5,358.7 423.4,359.6 424.2,360.9 424.9,362.5 425.5,364.5 425.9,366.7 426.1,369.2 426.2,371.8 426.1,374.5 425.9,377.3 425.5,379.9 424.9,382.5 424.2,384.9 423.4,387.1 422.5,389.0 421.5,390.6 420.5,391.8 419.4,392.6 418.3,392.9 417.3,392.9 416.3,392.4 415.4,391.5 414.6,390.2 413.9,388.6 413.3,386.6 412.9,384.4 412.7,381.9" fill="none" stroke="#1f9d55" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="895.4,379.3 895.5,376.6 895.7,373.9 896.1,371.2 896.7,368.6 897.4,366.2 898.2,364.0 899.1,362.1 900.1,360.5 901.1,359.4 902.2,358.6 903.3,358.2 904.3,358.2 905.3,358.7 906.2,359.6 907.0,360.9 907.7,362.5 908.3,364.5 908.7,366.7 908.9,369.2 909.0,371.8 908.9,374.5 908.7,377.3 908.3,379.9 907.7,382.5 907.0,384.9 906.2,387.1 905.3,389.0 904.3,390.6 903.3,391.8 902.2,392.6 901.1,392.9 900.1,392.9 899.1,392.4 898.2,391.5 897.4,390.2 896.7,388.6 896.1,386.6 895.7,384.4 895.5,381.9" fill="none" stroke="#1f9d55" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="654.0" cy="277.3" rx="30" ry="14" fill="#efeafc" stroke="#6b4fbb" stroke-width="3"/>
+<ellipse cx="650.0" cy="273.3" rx="16" ry="6" fill="none" stroke="#6b4fbb" stroke-width="2"/>
+<line x1="654.0" y1="311.3" x2="654.0" y2="277.3" stroke="#6b4fbb" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="620.0" cy="330.0" r="7" fill="#d64545" stroke="#ffffff" stroke-width="2"/>
+<text x="30.0" y="42.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Cabinet wireframe (F7)</text>
+<text x="30.0" y="66.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#59636e" text-anchor="start" font-weight="normal">Drawn by CabAlign on top of your real cabinet. Dimensions from CabAlign.ini.</text>
+<line x1="441.5" y1="323.5" x2="330.0" y2="195.0" stroke="#a37a00" stroke-width="1.5" stroke-linecap="round"/>
+<text x="326.0" y="200.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#a37a00" text-anchor="end" font-weight="bold">Lockbar (yellow)</text>
+<text x="326.0" y="217.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="normal">CabWidthCm, CabLockbarDepthCm</text>
+<line x1="620.0" y1="330.0" x2="330.0" y2="285.0" stroke="#d64545" stroke-width="1.5" stroke-linecap="round"/>
+<text x="326.0" y="290.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#d64545" text-anchor="end" font-weight="bold">Reference point</text>
+<text x="326.0" y="307.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="normal">middle of the lockbar's front top edge</text>
+<line x1="419.4" y1="413.1" x2="330.0" y2="425.0" stroke="#1f9d55" stroke-width="1.5" stroke-linecap="round"/>
+<text x="326.0" y="430.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f9d55" text-anchor="end" font-weight="bold">Start button</text>
+<text x="326.0" y="447.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="normal">CabStartRightCm, CabStartDownCm</text>
+<line x1="682.0" y1="271.3" x2="860.0" y2="105.0" stroke="#6b4fbb" stroke-width="1.5" stroke-linecap="round"/>
+<text x="864.0" y="110.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#6b4fbb" text-anchor="start" font-weight="bold">Left controller (fixed)</text>
+<text x="864.0" y="127.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabControllerBackCm, CabControllerUpCm</text>
+<line x1="461.4" y1="243.6" x2="330.0" y2="100.0" stroke="#2f7fd8" stroke-width="1.5" stroke-linecap="round"/>
+<text x="326.0" y="105.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#2f7fd8" text-anchor="end" font-weight="bold">Side rails (blue)</text>
+<text x="326.0" y="122.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="normal">CabRailLengthCm, CabRailAngleDeg,</text>
+<text x="326.0" y="139.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="end" font-weight="normal">CabRailWidthCm</text>
+<line x1="902.2" y1="375.6" x2="940.0" y2="325.0" stroke="#1f9d55" stroke-width="1.5" stroke-linecap="round"/>
+<text x="944.0" y="330.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f9d55" text-anchor="start" font-weight="bold">Flipper buttons (sides)</text>
+<text x="944.0" y="347.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabFlipperBackCm,</text>
+<text x="944.0" y="364.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabFlipperDownCm</text>
+<line x1="827.4" y1="413.1" x2="940.0" y2="435.0" stroke="#1f9d55" stroke-width="1.5" stroke-linecap="round"/>
+<text x="944.0" y="440.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1f9d55" text-anchor="start" font-weight="bold">Plunger</text>
+<text x="944.0" y="457.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabPlungerRightCm,</text>
+<text x="944.0" y="474.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabPlungerDownCm</text>
+<line x1="864.8" y1="523.6" x2="940.0" y2="535.0" stroke="#5b6068" stroke-width="1.5" stroke-linecap="round"/>
+<text x="944.0" y="540.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6068" text-anchor="start" font-weight="bold">Front panel (grey)</text>
+<text x="944.0" y="557.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabFrontHeightCm,</text>
+<text x="944.0" y="574.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#59636e" text-anchor="start" font-weight="normal">CabFrontSetbackCm</text>
+<text x="30.0" y="650.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#59636e" text-anchor="start" font-weight="normal">Passthrough windows (CabWindowCm) sit around each button and on the lockbar, so the real parts show through.</text>
+</svg>

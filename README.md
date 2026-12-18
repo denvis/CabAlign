@@ -22,7 +22,7 @@ a wireframe of your real cabinet; every table is then placed so that its lockbar
   8. [Tables that don't fit exactly](#8-tables-that-dont-fit-exactly)
   9. [Player change, controller moved, battery](#9-player-change-controller-moved-battery)
   10. [Troubleshooting](#10-troubleshooting)
-- [Reference](#reference): keys, wireframe, launcher, info panel, files, building
+- [Reference](#reference): config tool, keys, wireframe, launcher, info panel, files, building
 
 # User guide
 
@@ -40,7 +40,8 @@ CabAlign is controlled with a keyboard (or a joystick button) connected to the c
    unzip it somewhere permanent, e.g. `G:\VPXTools\CabAlign`. It contains `CabAlign.dll`, `CabAlign.json`,
    `CabAlign.ini` and this README. The DLL must sit next to the JSON file. To build the DLL yourself, see
    [Building](#building).
-2. Register the layer. In PowerShell (adjust the path):
+2. Register the layer: start `CabAlignConfig.exe` (see [Config tool](#config-tool)) and click
+   **Register and enable** on the Setup tab. Or in PowerShell (adjust the path):
    ```powershell
    New-Item -Force "HKCU:\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit" | Out-Null
    New-ItemProperty -Force -Path "HKCU:\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit" -Name "G:\VPXTools\CabAlign\CabAlign.json" -PropertyType DWord -Value 0
@@ -162,6 +163,26 @@ table settings ("Table Y/Z Offset") are not needed for this.
 | Need more information | Set `Debug=2` for a permanent info panel in the headset; look at `CabAlign.log`. `ControllerTest=1` logs the controller pose. |
 
 # Reference
+
+## Config tool
+`CabAlignConfig.exe` is a small settings window for CabAlign. Start it from the CabAlign folder (it edits the
+`CabAlign.ini` next to it); it needs nothing installed besides Windows.
+
+- **Setup:** registers, disables or removes the OpenXR layer for VPX, checks that the files are in place,
+  shows whether a calibration is saved and the end of `CabAlign.log`.
+- **Controls:** the F-keys and hold times; the joystick (Pinscape is recognized by name) and its buttons. Click
+  **Detect** and press the cabinet button to fill in its number.
+- **Alignment**, **Display**, **Advanced:** all other settings, each with a short explanation.
+- **Cabinet:** the wireframe dimensions with a live side and front view.
+- **Fine adjustment:** the wireframe offsets that Ctrl + keys set in VR.
+
+**Save** writes only the values you changed; comments and all other lines of the ini stay as they are. If
+CabAlign changed a value meanwhile (e.g. fine adjustment in VR), you are asked before it is overwritten.
+Changes take effect on the next VPX start.
+
+![CabAlign Config, Cabinet tab](docs/config-cabinet.png)
+
+To build it: `config\build_config.bat` (uses the C# compiler that ships with Windows, .NET Framework 4).
 
 ## Keys
 | Key | Effect |
@@ -294,7 +315,8 @@ whether alignment has happened this session, the **next step** to finish the set
 while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 
 ## Files
-- `CabAlign.ini` – settings (mode, keys, cabinet dimensions, fine adjustments)
+- `CabAlign.ini` – settings (keys, cabinet dimensions, fine adjustments); edit it with `CabAlignConfig.exe`
+- `CabAlignConfig.exe` – settings window, built from `config/` with `config\build_config.bat`
 - `CabAlign.dat` – saved reference, wireframe position and per-table offsets (delete = reset everything);
   not under version control
 - `CabAlign.log` – log; not under version control. `ControllerTest=1` additionally logs the controller pose.
@@ -313,7 +335,8 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 ## Building
 `build.bat` expects [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in `..\llvm-mingw` and the
 [OpenXR SDK](https://github.com/KhronosGroup/OpenXR-SDK) headers in `..\openxr-sdk\include`. It produces
-`CabAlign.dll` next to `CabAlign.json`.
+`CabAlign.dll` next to `CabAlign.json`. `config\build_config.bat` builds `CabAlignConfig.exe` with the C#
+compiler that ships with Windows.
 
 ## Enabling and disabling
 The layer is enabled via a registry entry:

@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to CabAlign are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-18
+
+First public release. CabAlign is an OpenXR API layer that lines up Visual Pinball X tables in VR with a real
+cabinet on Meta Quest 3 (via Link), using the left Touch controller mounted on the cabinet as the reference.
+
+### Added
+- Alignment to the fixed left controller: automatic when a table starts, again after the headset was taken off
+  and put back on, or on demand with F8. Two measurements must agree before an automatic alignment is applied.
+- Cabinet wireframe drawn over the real cabinet (lockbar, front panel, side rails, flipper and start buttons,
+  plunger), placed at the controller by holding F7 for 3 seconds. Its dimensions come from `CabAlign.ini`.
+- `AlignToLockbar`: every table is moved so that its VPX lockbar sits on the wireframe. Per-table offsets
+  (Ctrl+Alt + keys) are saved separately.
+- Passthrough check windows on the lockbar and around each button (F7), to compare the real cabinet with the
+  model.
+- Fine adjustment of the wireframe and the loaded table with the keyboard or by grabbing it with the right
+  controller, with undo.
+- Launcher and menu (F12) anchored at a fixed place at the cabinet (F6, or fixed to the wireframe).
+- Info panel in the headset with status, the next setup step and recent messages (`Debug=1/2`).
+- Joystick buttons as alternatives to the keys: `JoystickButton` (F9), `JoystickAlignButton` (F8) and
+  `JoystickCheckButton` (F7), e.g. for Pinscape. All buttons of the joystick are polled once per frame.
+- Sounds for measurement start, success, saved and error; a sleeping controller is buzzed and a notice is shown.
+- README with a step-by-step user guide, illustrations of the wireframe, the dimensions and the keys, and a demo
+  video.
+
+### Changed
+- All headset messages, the info panel and the comments in `CabAlign.ini` are in English.
+- `src/controllertest.h` is now `src/controller.h`.
+
+### Removed
+- QR code / ArUco / AprilTag marker tracking, hand tracking, the hand gesture and the hand outline. The
+  controller is the only reference. The ini keys `Mode`, `GestureSave`, `MaxWidthDiffCm`, `ShowHands` and all
+  `Marker…` keys are no longer read.
+
+### Upgrading from a pre-release build
+- `CabAlign.dat` keeps its format. Saved marker or hand positions are dropped on the first start; the wireframe
+  is kept (converted to an absolute position if it belonged to a dropped reference). Do the first setup from
+  step 3 of the README (F7 3 s, then F8) if CabAlign asks for it.
+
+[1.0.0]: https://github.com/denvis/CabAlign/releases/tag/v1.0.0

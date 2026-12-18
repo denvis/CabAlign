@@ -276,6 +276,7 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 - `CabAlign.json` – OpenXR API layer manifest
 - `build.bat` – rebuild
 - `src/` – source code (`cabalign.cpp` layer, `controller.h` controller input, `cabinet.h` wireframe geometry)
+- `CHANGELOG.md` – changes per version
 - `docs/` – the illustrations in this README; `python docs/make_svgs.py docs` regenerates them
 
 ## Building

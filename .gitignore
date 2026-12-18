@@ -1,0 +1,19 @@
+# Build output
+*.dll
+*.exe
+*.o
+*.obj
+*.pdb
+*.lib
+*.exp
+
+# Runtime data (personal calibration and logs)
+CabAlign.dat
+*.log
+
+# Editor / OS
+.vs/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini

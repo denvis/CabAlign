@@ -1,0 +1,11 @@
+{
+    "file_format_version": "1.0.0",
+    "api_layer": {
+        "name": "XR_APILAYER_VPX_cabalign",
+        "library_path": ".\\CabAlign.dll",
+        "api_version": "1.0",
+        "implementation_version": "1",
+        "description": "Aligns VPX VR tables to the physical cabinet (fixed controller, lockbar wireframe)",
+        "disable_environment": "DISABLE_XR_APILAYER_VPX_CABALIGN"
+    }
+}

@@ -6,34 +6,154 @@ that the virtual table lines up with your real cabinet. VPX's own settings are n
 Tracking uses the **left Quest 3 Touch controller**, mounted fixed on the cabinet. It serves as the anchor for
 a wireframe of your real cabinet; every table is then placed so that its lockbar sits on that wireframe.
 
-## Requirements
-- Quest 3 connected via Quest Link, VPX in OpenXR mode.
-- `Mode=controller` in `CabAlign.ini`.
-- In the headset: **automatic switching** between hands and controllers **off**, **hand tracking off**.
-- The left controller mounted so it always sits in the same spot and the headset can see it while playing.
-- For the passthrough check windows: in the Meta Quest Link app, enable Settings > Beta
-  "Passthrough over Meta Quest Link". Without it only the yellow frames appear.
+## Contents
+- [User guide](#user-guide)
+  1. [What you need](#1-what-you-need)
+  2. [Installing the layer](#2-installing-the-layer)
+  3. [Preparing the headset](#3-preparing-the-headset)
+  4. [Mounting the controller](#4-mounting-the-controller)
+  5. [Measuring the cabinet](#5-measuring-the-cabinet)
+  6. [First setup in VR](#6-first-setup-in-vr)
+  7. [Playing](#7-playing)
+  8. [Tables that don't fit exactly](#8-tables-that-dont-fit-exactly)
+  9. [Player change, controller moved, battery](#9-player-change-controller-moved-battery)
+  10. [Troubleshooting](#10-troubleshooting)
+- [Reference](#reference): keys, wireframe, launcher, info panel, files, building
 
-## Setup (one time)
-1. Start VPX and load any table.
-2. Stand centered in front of the cabinet, look at the controller and **hold F7 for 3 s**. The cabinet wireframe
-   is placed at the controller, oriented along your view direction (from head to controller). How far the
-   controller sits behind and above the front lockbar edge is set by `CabControllerBackCm` and
-   `CabControllerUpCm`.
-3. With the check windows on (F7), fit the wireframe exactly onto the real cabinet using the **Ctrl** keys
-   (see below) or by grabbing it with the right controller.
-4. Press **F8**. The table is moved so that its lockbar sits on the wireframe.
+# User guide
 
-From then on CabAlign aligns automatically on every table start, and manually with **F8**.
+CabAlign is controlled with a keyboard (or a joystick button) connected to the cabinet PC. The messages shown in
+the headset are in German; the English meaning is given below where it matters.
 
-**Automatic lockbar fit (`AlignToLockbar=1`, default):** On every alignment (startup, table change, F8) each
-table is placed so that the lockbar VPX draws for it sits exactly on the wireframe. No moving tables by hand in
-VPX, no saving per table. With `AlignToLockbar=0` the position saved with **F9 (hold 3 s)** is used instead:
-align the table by hand, look at the controller, hold F9.
+## 1. What you need
+- Meta Quest 3 with its **left Touch controller**, connected to the PC via Quest Link (cable or Air Link).
+- Visual Pinball X running in VR via OpenXR.
+- A way to mount the left controller firmly on the cabinet (bracket, holder, strong velcro).
+- A keyboard within reach for the setup. For daily play, F8 alone is enough (or a joystick button).
+- A tape measure.
 
-**If the controller is moved,** reset the wireframe (F7 3 s) or save again. If it sits more than 15 cm above or
-below the saved height, no alignment is performed. A sideways shift is **not** detected.
-If the controller is asleep, tap it briefly; CabAlign waits for it.
+## 2. Installing the layer
+1. Put the folder with `CabAlign.dll`, `CabAlign.json` and `CabAlign.ini` somewhere permanent, e.g.
+   `G:\VPXTools\CabAlign`. The DLL must sit next to the JSON file. To build the DLL yourself, see
+   [Building](#building).
+2. Register the layer. In PowerShell (adjust the path):
+   ```powershell
+   New-Item -Force "HKCU:\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit" | Out-Null
+   New-ItemProperty -Force -Path "HKCU:\SOFTWARE\Khronos\OpenXR\1\ApiLayers\Implicit" -Name "G:\VPXTools\CabAlign\CabAlign.json" -PropertyType DWord -Value 0
+   ```
+   Value `0` = active, `1` = disabled. Deleting the value removes the layer completely.
+3. In `CabAlign.ini` make sure `Mode=controller` is set.
+4. Start VPX once in VR, then quit. `CabAlign.log` must now exist and contain a line like
+   `---- HandAlign loaded into ...VPinballX...`. If not, the layer is not registered correctly.
+
+CabAlign only becomes active in programs whose name starts with `VPinballX` (`Process=` in the ini), other
+OpenXR apps are not affected.
+
+## 3. Preparing the headset
+In the Quest settings:
+- Turn **hand tracking off** and **automatic switching between hands and controllers off**. Otherwise the
+  runtime may stop reporting the mounted controller as soon as it lies still.
+- In the **Meta Quest Link app** on the PC: Settings > Beta > enable **"Passthrough over Meta Quest Link"**.
+  This is only needed for the check windows (see through to the real cabinet), but it makes the setup much easier.
+
+## 4. Mounting the controller
+The left controller is the only reference CabAlign uses. Everything depends on it never moving.
+- Mount it **in the middle of the cabinet, on top, behind the lockbar**, e.g. on the playfield glass or the
+  backbox front. The default offsets assume it sits 10 cm behind and 4 cm above the front top edge of the
+  lockbar (`CabControllerBackCm`, `CabControllerUpCm`).
+- The headset must **see it from your playing position**: its tracking ring facing up/toward you, nothing in front
+  of it.
+- Mount it so it cannot slide, tilt or be knocked. Mark its position (tape) so you can put it back exactly.
+- Keep the battery reasonably fresh. A sleeping controller is woken by a short tap; CabAlign also buzzes it.
+- The right controller stays free in your hand during setup (for grabbing the wireframe).
+
+## 5. Measuring the cabinet
+CabAlign draws a wireframe of your real cabinet. For it to match, enter the dimensions in `CabAlign.ini`
+(centimeters, decimal point). **Reference point is the center of the front top edge of the lockbar.**
+Measure at least:
+- `CabWidthCm` – outer width of the cabinet at the lockbar
+- `CabLockbarDepthCm`, `CabLockbarHeightCm` – lockbar depth and height of its front face
+- `CabControllerBackCm`, `CabControllerUpCm` – where the controller sits relative to the reference point
+- flipper buttons, start button, plunger (`CabFlipper...`, `CabStart...`, `CabPlunger...`)
+
+All entries are listed under [Cabinet dimensions](#cabinet-dimensions). Changes take effect on the next start of
+VPX. The values don't have to be perfect: the final fit is done visually in step 6.
+
+## 6. First setup in VR
+Do this once, and again whenever the controller has been moved.
+
+1. **Start VPX and load any table.**
+2. **Stand centered in front of the cabinet** in your normal playing position.
+3. **Look at the mounted controller and hold F7 for 3 seconds.** The headset shows
+   "Drahtmodell am Controller gesetzt" (wireframe placed at the controller). The colored wireframe and the check
+   windows appear. The wireframe is oriented along your view direction, so look straight ahead at the cabinet.
+4. **Fit the wireframe onto the real cabinet.** Look through the passthrough windows: you see the real lockbar and
+   buttons, the yellow/green lines should lie exactly on their edges.
+   - Coarse: hold the **grip** of the right controller and move the wireframe with your hand. **B** switches
+     between fine (1:5) and coarse (1:1), pressing the **stick** locks the movement to one axis, **A** undoes the
+     last grab.
+   - Fine: **Ctrl + arrow keys / Page Up / Page Down / Home / End** (1 mm or 0.1° per press, with Shift 1 cm or
+     1°). See [Fine adjustment](#cabinet-wireframe) for the full key list.
+   - Check from several angles: the lockbar first (front edge and height), then rotation (both ends), then the
+     buttons for the width.
+   Everything is saved automatically when you release a key or the grip.
+5. **Press F8.** The table jumps so that its lockbar sits on the wireframe. Two tones and
+   "Tisch an der Lockbar ausgerichtet" (table aligned to the lockbar) confirm it.
+6. **Press F7 briefly** to hide the wireframe and windows.
+
+Setup is done. From now on the controller is the reference for every table.
+
+## 7. Playing
+- **Starting a table:** CabAlign aligns it automatically as soon as it sees the controller (two tones). If the
+  controller isn't in view, the headset asks "Bitte zum Controller am Automaten sehen" (please look at the
+  controller on the machine): look at it briefly.
+- **F8** realigns at any time. It never saves anything, so it is safe to give to guests. Map it to a cabinet button
+  via `JoystickId` / `JoystickButton` if you like.
+- **Menu and launcher** (F12) appear at a fixed place above the lockbar instead of wherever you happen to look.
+  Placement: see [Launcher and menu](#launcher-and-menu-always-in-the-same-place).
+- **Don't recenter in VPX** during play. If you did, restart VPX; the room position is compensated on start.
+- **Sounds:** one short beep = measurement starts (hold still), two rising tones = aligned, three rising tones = saved,
+  one long low tone = error (reason in the headset and in `CabAlign.log`).
+
+## 8. Tables that don't fit exactly
+Tables are modelled differently; some sit slightly in front of, behind or above the real lockbar even though they
+are aligned correctly. Fix this per table, without touching the wireframe:
+1. Load the table, press **F7** briefly to show the wireframe.
+2. Either hold **Ctrl+Alt** and use the arrow keys / Page Up / Page Down / Home / End (Shift for 1 cm steps), or
+   hold the **trigger** of the right controller and move the table with your hand.
+3. Move the table until its lockbar lines up with the wireframe, then press F7 to hide it.
+
+The offset is stored for this table only (`toff` in `CabAlign.dat`) and applied on every alignment. The VPX
+table settings ("Table Y/Z Offset") are not needed for this.
+
+## 9. Player change, controller moved, battery
+- **Headset taken off and put back on:** CabAlign looks for the controller again and realigns
+  (`RealignOnResume=1`). Look at the controller for a moment.
+- **Controller asleep:** the headset shows "Controller schläft: kurz antippen" (controller asleep: tap it briefly).
+  Tap it; CabAlign carries on by itself.
+- **Controller moved or remounted:** put it back on its marks if possible. Otherwise repeat
+  [First setup](#6-first-setup-in-vr) from step 2. Your fine adjustments and per-table offsets are kept.
+  If the controller is more than 15 cm higher or lower than before, CabAlign refuses to align. A sideways shift is
+  **not** detected, the table would then be off by the same amount.
+- **Batteries changed:** nothing to do, as long as the controller goes back to the same spot.
+- **Start over completely:** quit VPX, delete `CabAlign.dat`, do the first setup again.
+
+## 10. Troubleshooting
+| Problem | Cause / solution |
+|---|---|
+| Nothing happens, no wireframe on F7 | Layer not registered or disabled: check the registry value (step 2) and that `CabAlign.log` is written. |
+| "Ausrichten nicht möglich. Liegt der linke Controller an seinem Platz?" | Controller not tracked or moved by more than 15 cm in height. Look at it, tap it, check its mount. |
+| "Noch keine Controller-Position …" | No controller reference saved yet. Do the [first setup](#6-first-setup-in-vr). |
+| "Reset nicht möglich: nach vorn zum Automaten schauen." | F7 3 s needs you to look toward the cabinet. Stand in front of it and look at the controller. |
+| "Reset abgebrochen: Controller wurde nicht erkannt." | The controller didn't wake up. Tap it, check the battery, try again. |
+| Only yellow frames, no see-through | Passthrough over Link is off: enable it in the Meta Quest Link app (step 3). |
+| Table is rotated or shifted after a while | The controller has moved. Check it and redo the setup. |
+| Table sits correctly but slightly too high/low/far | Per-table offset, see [step 8](#8-tables-that-dont-fit-exactly). |
+| All tables are off by the same amount | Correct the wireframe with Ctrl + keys (F7 on), then F8. |
+| Menu appears in a strange place | Adjust `UiModelUpCm` / `UiModelTowardPlayerCm` in `CabAlign.ini`, restart VPX. |
+| Need more information | Set `Debug=2` for a permanent info panel in the headset; look at `CabAlign.log`. `ControllerTest=1` logs the controller pose. |
+
+# Reference
 
 ## Keys
 | Key | Effect |
@@ -84,7 +204,8 @@ wireframe, visible immediately; add Shift for 1 cm steps. The offset is saved fo
 - **Press stick:** free / sideways only / height only / forward-back only / rotate only (cabinet axes).
 Saved on release.
 
-**Cabinet dimensions** in `CabAlign.ini` (cm, effective on the next VPX start). Reference point is the
+### Cabinet dimensions
+All in `CabAlign.ini` (cm, effective on the next VPX start). Reference point is the
 **center of the front top edge of the lockbar**.
 
 | Entry | What to measure |

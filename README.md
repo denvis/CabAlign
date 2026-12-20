@@ -260,12 +260,12 @@ All in `CabAlign.ini` (cm, effective on the next VPX start). Reference point is 
 | Entry | What to measure |
 |---|---|
 | `CabWidthCm` | width at the lockbar |
-| `CabLockbarDepthCm` | lockbar from front to back edge |
+| `CabLockbarDepthCm` | lockbar from front to back edge, along its slope |
 | `CabLockbarHeightCm` | height of the lockbar front face |
 | `CabFrontHeightCm` | height of the front panel below the lockbar |
 | `CabFrontSetbackCm` | how far the panel is set back behind the lockbar front edge |
 | `CabRailLengthCm` | length of the side rails from the lockbar back edge |
-| `CabRailAngleDeg` | slope of the side rails toward the back (degrees, default 15.5) |
+| `CabRailAngleDeg` | slope of the lockbar and the side rails toward the back (degrees, default 15.5) |
 | `CabRailWidthCm` | rail width: two parallel lines, the outer one on the cabinet width (default 2) |
 | `CabFlipperBackCm` | flipper button center behind the front edge |
 | `CabFlipperDownCm` | flipper button center below the top edge |

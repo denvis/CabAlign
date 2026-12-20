@@ -2278,9 +2278,12 @@ static int CheckWindowPoses(Pose out[kMaxWindows], float widthCm, bool real)
    // real anchor: origin is the front top edge -> top windows a bit behind it, front windows on the front face
    const float topZ = real ? -g_cfg.topInsetCm / 100.f : 0.f;
    const float frontZ = real ? 0.005f : g_cfg.frontOutCm / 100.f;
+   // the real lockbar is tilted like the side rails (see cabinet.h), VPX's nominal one is level
+   const float tilt = real ? g_cfg.cab.railAngle / RAD2DEG : 0.f, s = std::sin(tilt), c = std::cos(tilt);
+   const Quat top = real ? QuatFromBasis({ 1, 0, 0 }, { 0, s, -c }, { 0, c, s }) : flat;
    int n = 0;
    for (float x : { -hw, 0.f, hw })
-      out[n++] = { flat, { x, 0.f, topZ } };
+      out[n++] = { top, { x, -topZ * s, topZ * c } };
    if (g_cfg.checkFront)
       for (float x : { -hw, 0.f, hw })
          out[n++] = { Quat {}, { x, -g_cfg.frontDropCm / 100.f, frontZ } };
@@ -2749,7 +2752,7 @@ static XrResult XRAPI_CALL Hook_xrLocateSpace(XrSpace space, XrSpace baseSpace, 
                // from UiRailDistanceCm above it, with "up" pointing up the rails, so the panel lies flat on them
                const float a = g_cfg.cab.railAngle / RAD2DEG, s = std::sin(a), c = std::cos(a);
                const Vec3 along { 0, s, -c }, normal { 0, c, s };
-               const Vec3 mid = add({ 0, 0, -g_cfg.cab.lockbarDepth / 100.f }, scale(along, g_cfg.uiRailAlongCm / 100.f));
+               const Vec3 mid = scale(along, (g_cfg.cab.lockbarDepth + g_cfg.uiRailAlongCm) / 100.f); // the lockbar lies in the same plane
                const Pose local { QuatFromBasis({ 1, 0, 0 }, along, normal), add(mid, scale(normal, g_cfg.uiRailDistanceCm / 100.f)) };
                uiHead = compose(bar, local);
             }

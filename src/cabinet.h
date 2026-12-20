@@ -12,12 +12,12 @@ namespace cab
 struct Dim // all in cm
 {
    float width = 60.f;           // lockbar / cabinet width
-   float lockbarDepth = 7.f;     // front edge to back edge
+   float lockbarDepth = 7.f;     // front edge to back edge, along the slope (the lockbar is tilted like the rails)
    float lockbarHeight = 3.f;    // height of the lockbar's front face
    float frontHeight = 25.f;     // front panel below the lockbar, 0 = not drawn
    float frontSetback = 1.f;     // front panel behind the lockbar front edge
    float railLength = 30.f;      // side rails behind the lockbar (along the rail), 0 = not drawn
-   float railAngle = 15.5f;      // rails rise towards the back by this angle (degrees)
+   float railAngle = 15.5f;      // lockbar and rails rise towards the back by this angle (degrees)
    float railWidth = 2.f;        // each rail is drawn as two parallel lines this far apart (outer edge = cabinet width)
    float flipperBack = 12.f;     // flipper button center behind the front edge
    float flipperDown = 8.f;      // ... and below the lockbar top, 0 = not drawn
@@ -87,8 +87,11 @@ inline Model Build(const Dim& d, const bool flip[kFaces])
       m.windows.push_back({ c, f });
    };
 
-   rect(Top, { -hw, 0, 0 }, { hw, 0, 0 }, { hw, 0, -depth }, { -hw, 0, -depth }, Lockbar);
-   line(Top, { 0, 0, 0 }, { 0, 0, -depth }, Lockbar); // middle mark
+   // lockbar and side rails lie in one plane through the front top edge, rising towards the back by railAngle
+   const float ra = d.railAngle / 57.2957795f, rs = std::sin(ra), rc = std::cos(ra);
+   const float backY = depth * rs, backZ = -depth * rc; // the lockbar's back edge
+   rect(Top, { -hw, 0, 0 }, { hw, 0, 0 }, { hw, backY, backZ }, { -hw, backY, backZ }, Lockbar);
+   line(Top, { 0, 0, 0 }, { 0, backY, backZ }, Lockbar); // middle mark
 
    if (d.frontHeight > 0.f)
       rect(Front, { -hw, -lh, -sb }, { hw, -lh, -sb }, { hw, -lh - fh, -sb }, { -hw, -lh - fh, -sb }, Body);
@@ -104,23 +107,22 @@ inline Model Build(const Dim& d, const bool flip[kFaces])
          button(f, { x, -d.flipperDown / 100.f, -d.flipperBack / 100.f });
    }
 
-   // side rails: from the lockbar's back edge, rising by railAngle, two parallel lines each (outer and inner edge)
-   const float ra = d.railAngle / 57.2957795f, rs = std::sin(ra), rc = std::cos(ra);
+   // side rails: from the lockbar's back edge, two parallel lines each (outer and inner edge)
    if (d.railLength > 0.f)
    {
       const float len = d.railLength / 100.f, rw = std::clamp(d.railWidth / 100.f, 0.f, hw);
       for (float side : { -1.f, 1.f })
          for (float x : { side * hw, side * (hw - rw) })
          {
-            line(Rails, { x, 0, -depth }, { x, len * rs, -depth - len * rc }, Rail);
+            line(Rails, { x, backY, backZ }, { x, backY + len * rs, backZ - len * rc }, Rail);
             if (rw <= 0.f)
                break;
          }
    }
 
-   const P3 normals[kFaces] = { { 0, 1, 0 }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 }, { 0, rc, rs } };
+   const P3 normals[kFaces] = { { 0, rc, rs }, { 0, 0, 1 }, { -1, 0, 0 }, { 1, 0, 0 }, { 0, rc, rs } };
    const P3 rights[kFaces] = { { 1, 0, 0 }, { 1, 0, 0 }, { 0, 0, 1 }, { 0, 0, -1 }, { 1, 0, 0 } };
-   const P3 ups[kFaces] = { { 0, 0, -1 }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, rs, -rc } };
+   const P3 ups[kFaces] = { { 0, rs, -rc }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, 1, 0 }, { 0, rs, -rc } };
    for (int i = 0; i < kFaces; i++)
    {
       Face& f = m.face[i];
@@ -159,11 +161,10 @@ inline Model Build(const Dim& d, const bool flip[kFaces])
 // where the viewer is: decides which side of every face has to be shown
 inline void Sides(const Dim& d, P3 head, bool flip[kFaces])
 {
-   flip[Top] = head.y < 0.f;
    flip[Front] = head.z < -d.frontSetback / 100.f;
    flip[Left] = head.x > -d.width / 200.f;  // player between the sides looks at them from inside
    flip[Right] = head.x < d.width / 200.f;
-   const float ra = d.railAngle / 57.2957795f; // below the rails' plane: show it from underneath
-   flip[Rails] = head.y * std::cos(ra) + (head.z + d.lockbarDepth / 100.f) * std::sin(ra) < 0.f;
+   const float ra = d.railAngle / 57.2957795f; // below the plane of lockbar and rails: show them from underneath
+   flip[Top] = flip[Rails] = head.y * std::cos(ra) + head.z * std::sin(ra) < 0.f;
 }
 }

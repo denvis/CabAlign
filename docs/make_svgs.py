@@ -90,6 +90,7 @@ def label(pt, tx, ty, lines, color, anchor="start"):
 hw, depth, lh = D["CabWidthCm"] / 200, D["CabLockbarDepthCm"] / 100, D["CabLockbarHeightCm"] / 100
 fh, sb, r = D["CabFrontHeightCm"] / 100, D["CabFrontSetbackCm"] / 100, D["CabButtonCm"] / 200
 ra = math.radians(D["CabRailAngleDeg"])
+by, bz = depth * math.sin(ra), -depth * math.cos(ra)  # back edge of the lockbar, tilted like the rails
 rl = D["CabRailLengthCm"] / 100
 ctrl = (0.0, D["CabControllerUpCm"] / 100, -D["CabControllerBackCm"] / 100)
 
@@ -121,11 +122,11 @@ def P(p):
 b = header("Cabinet wireframe (F7)", "What CabAlign draws over your real cabinet. Each part is set by entries in CabAlign.ini.")
 # ghost of the real cabinet (dark, like the logo): playfield, right side, front
 L_BACK, BOTTOM = 0.70, -(lh + fh + 0.06)
-top_back = math.tan(ra) * (L_BACK - depth)
-b += poly([P((-hw, 0, -depth)), P((hw, 0, -depth)), P((hw, top_back, -L_BACK)), P((-hw, top_back, -L_BACK))], FAINT, 1.2, "#121b28")
-b += poly([P((hw, 0, 0)), P((hw, 0, -depth)), P((hw, top_back, -L_BACK)), P((hw, BOTTOM, -L_BACK)), P((hw, BOTTOM, 0))], FAINT, 1.2, "url(#body)")
+top_back = math.tan(ra) * L_BACK
+b += poly([P((-hw, by, bz)), P((hw, by, bz)), P((hw, top_back, -L_BACK)), P((-hw, top_back, -L_BACK))], FAINT, 1.2, "#121b28")
+b += poly([P((hw, 0, 0)), P((hw, by, bz)), P((hw, top_back, -L_BACK)), P((hw, BOTTOM, -L_BACK)), P((hw, BOTTOM, 0))], FAINT, 1.2, "url(#body)")
 b += poly([P((-hw, 0, 0)), P((hw, 0, 0)), P((hw, BOTTOM, 0)), P((-hw, BOTTOM, 0))], FAINT, 1.2, "#1d2a3d")
-b += poly([P((-hw, 0, 0)), P((hw, 0, 0)), P((hw, 0, -depth)), P((-hw, 0, -depth))], "none", 0, "#2b3a51")
+b += poly([P((-hw, 0, 0)), P((hw, 0, 0)), P((hw, by, bz)), P((-hw, by, bz))], "none", 0, "#2b3a51")
 b += mesh(P)
 # reference point
 rx, ry = P((0, 0, 0))
@@ -134,9 +135,9 @@ b += line(P((0, 0, -0.04)), P(ctrl), COL["Controller"], 1.5, "3 4", op=0.8)
 
 # labels: left column (anchor end) and right column
 LXL, LXR = 300, 930
-b += label(P((-hw * 0.95, rl * 0.6 * math.sin(ra), -depth - rl * 0.6 * math.cos(ra))), LXL, 150,
+b += label(P((-hw * 0.95, by + rl * 0.6 * math.sin(ra), bz - rl * 0.6 * math.cos(ra))), LXL, 150,
            ["Side rails", "CabRailLengthCm, CabRailAngleDeg,", "CabRailWidthCm"], COL["Rail"], "end")
-b += label(P((-hw * 0.6, 0, -depth / 2)), LXL, 270, ["Lockbar", "CabWidthCm, CabLockbarDepthCm"], COL["Lockbar"], "end")
+b += label(P((-hw * 0.6, by / 2, bz / 2)), LXL, 270, ["Lockbar", "CabWidthCm, CabLockbarDepthCm"], COL["Lockbar"], "end")
 b += label((rx, ry), LXL, 340, ["Reference point", "middle of the lockbar's front top edge"], RED, "end")
 b += label(P((D["CabStartRightCm"] / 100 - r, -D["CabStartDownCm"] / 100, -sb)), LXL, 470,
            ["Start button", "CabStartRightCm, CabStartDownCm"], COL["Button"], "end")
@@ -182,13 +183,19 @@ DEPTH, LH, FH, SB = D["CabLockbarDepthCm"], D["CabLockbarHeightCm"], D["CabFront
 RL = D["CabRailLengthCm"]
 FB, FD, SD = D["CabFlipperBackCm"], D["CabFlipperDownCm"], D["CabStartDownCm"]
 CB, CU = D["CabControllerBackCm"], D["CabControllerUpCm"]
-rail_end = (DEPTH + RL * math.cos(ra), RL * math.sin(ra))
+bar_end = (DEPTH * math.cos(ra), DEPTH * math.sin(ra))  # the lockbar's back edge
+rail_end = (bar_end[0] + RL * math.cos(ra), bar_end[1] + RL * math.sin(ra))
+
+
+def above(p, off):  # off cm above the sloped plane of lockbar and rails
+    return Q(p[0] - off * math.sin(ra), p[1] + off * math.cos(ra))
+
 
 b = header("Side view: what the dimensions mean", "All values in cm, measured from the reference point (red). Numbers refer to the list on the right.")
 # ghost cabinet side and lockbar body
-b += poly([Q(0, 0), Q(DEPTH, 0), Q(*rail_end), Q(rail_end[0], -LH - FH - 4), Q(SB, -LH - FH - 4), Q(SB, -LH), Q(0, -LH)],
+b += poly([Q(0, 0), Q(*rail_end), Q(rail_end[0], -LH - FH - 4), Q(SB, -LH - FH - 4), Q(SB, -LH), Q(0, -LH)],
           FAINT, 1.2, "url(#body)")
-b += poly([Q(0, 0), Q(DEPTH, 0), Q(DEPTH, -LH), Q(0, -LH)], "none", 0, "#3b3410")
+b += poly([Q(0, 0), Q(*bar_end), Q(bar_end[0], bar_end[1] - LH), Q(0, -LH)], "none", 0, "#3b3410")
 b += mesh(QM, 3)
 b += f'<circle cx="{OX}" cy="{OY}" r="7" fill="{RED}" stroke="#ffffff" stroke-width="2"/>\n'
 # player and labels
@@ -196,7 +203,6 @@ b += f'<path d="M 46 170 q 25 -18 50 0 q -25 18 -50 0 z" fill="none" stroke="{IN
 b += text(71, 205, "player", 13, MUTED, "middle")
 b += text(Q(*rail_end)[0] - 6, Q(*rail_end)[1] + 56, "to the backbox", 13, MUTED, "end")
 b += text(Q(SB, -LH - FH)[0] + 12, Q(SB, -LH - FH)[1] - 4, "front panel", 13, MUTED)
-b += text(QM(ctrl)[0], QM(ctrl)[1] - 12, "controller", 13, COL["Controller"], "middle")
 
 AMB, GRY, VIO, BLU, GRN = COL["Lockbar"], COL["Body"], COL["Controller"], COL["Rail"], COL["Button"]
 items = []
@@ -206,8 +212,8 @@ def add(n, color, key, desc):
     items.append((n, color, key, desc))
 
 
-b += dim(Q(0, 1.4), Q(DEPTH, 1.4), AMB) + callout(Q(DEPTH / 2, 2.8), 1, AMB)
-add(1, AMB, "CabLockbarDepthCm", "lockbar, front edge to back edge")
+b += dim(above((0, 0), 1.2), above(bar_end, 1.2), AMB) + callout(above((bar_end[0] / 2, bar_end[1] / 2), 2.5), 1, AMB)
+add(1, AMB, "CabLockbarDepthCm", "lockbar, front edge to back edge along the slope")
 b += dim(Q(-1.5, 0), Q(-1.5, -LH), AMB) + callout(Q(-3.3, -LH / 2), 2, AMB)
 add(2, AMB, "CabLockbarHeightCm", "height of the lockbar's front face")
 b += dim(Q(-1.5, -LH), Q(-1.5, -LH - FH), GRY) + callout(Q(-3.3, -LH - FH / 2), 3, GRY)
@@ -218,24 +224,23 @@ add(4, GRY, "CabFrontSetbackCm", "front panel behind the lockbar's front edge")
 b += dim(Q(0, CU + 3), Q(CB, CU + 3), VIO) + callout(Q(CB / 2, CU + 4.4), 5, VIO)
 b += line(Q(0, 0), Q(0, CU + 3.5), VIO, 1, "3 3", op=0.7) + line(Q(CB, CU), Q(CB, CU + 3.5), VIO, 1, "3 3", op=0.7)
 add(5, VIO, "CabControllerBackCm", "controller behind the lockbar's front edge")
-b += line(Q(CB + 3.5, CU), Q(CB + 4.4, CU), VIO, 1, "3 3", op=0.7) + line(Q(DEPTH, 0), Q(CB + 4.4, 0), VIO, 1, "3 3", op=0.7)
+b += line(Q(CB + 3.5, CU), Q(CB + 4.4, CU), VIO, 1, "3 3", op=0.7) + line(Q(0, 0), Q(CB + 4.4, 0), VIO, 1, "3 3", op=0.7)
 b += dim(Q(CB + 3.8, 0), Q(CB + 3.8, CU), VIO) + callout(Q(CB + 5.5, CU + 1.0), 6, VIO)
 add(6, VIO, "CabControllerUpCm", "controller above the lockbar's top")
-ax, ay = Q(DEPTH, 0)
-b += line((ax, ay), (ax + 230, ay), BLU, 1.3, "4 4", op=0.7)
-R = 200
+ax, ay = Q(0, 0)
+b += line((ax, ay), (ax + 330, ay), BLU, 1.3, "4 4", op=0.7)
+R = 300
 b += f'<path d="M {ax + R:.1f} {ay:.1f} A {R} {R} 0 0 0 {ax + R * math.cos(ra):.1f} {ay - R * math.sin(ra):.1f}" fill="none" stroke="{BLU}" stroke-width="1.4"/>\n'
 b += callout((ax + R + 22, ay - 24), 7, BLU)
-add(7, BLU, "CabRailAngleDeg", "slope of the side rails (degrees)")
+add(7, BLU, "CabRailAngleDeg", "slope of lockbar and side rails (degrees)")
 off = 2.2
-p1 = Q(DEPTH - off * math.sin(ra), off * math.cos(ra))
-p2 = Q(rail_end[0] - off * math.sin(ra), rail_end[1] + off * math.cos(ra))
+p1, p2 = above(bar_end, off), above(rail_end, off)
 b += dim(p1, p2, BLU) + callout(((p1[0] + p2[0]) / 2 + 60, (p1[1] + p2[1]) / 2 - 26), 8, BLU)
 add(8, BLU, "CabRailLengthCm", "side rails, measured along the rail")
 b += dim(Q(0, -FD - 4), Q(FB, -FD - 4), GRN) + callout(Q(FB / 2 + 2, -FD - 5.5), 9, GRN)
 b += line(Q(FB, -FD), Q(FB, -FD - 4.6), GRN, 1, "3 3", op=0.7)
 add(9, GRN, "CabFlipperBackCm", "flipper button center behind the front edge")
-b += line(Q(DEPTH, 0), Q(FB + 4.6, 0), GRN, 1, "3 3", op=0.7) + line(Q(FB, -FD), Q(FB + 4.6, -FD), GRN, 1, "3 3", op=0.7)
+b += line(Q(0, 0), Q(FB + 4.6, 0), GRN, 1, "3 3", op=0.7) + line(Q(FB, -FD), Q(FB + 4.6, -FD), GRN, 1, "3 3", op=0.7)
 b += dim(Q(FB + 4, 0), Q(FB + 4, -FD), GRN) + callout(Q(FB + 5.7, -FD / 2), 10, GRN)
 add(10, GRN, "CabFlipperDownCm", "flipper button center below the lockbar top")
 b += line(Q(0, -SD), Q(-6.6, -SD), GRN, 1, "3 3", op=0.7) + line(Q(-2.1, 0), Q(-6.6, 0), GRN, 1, "3 3", op=0.7)

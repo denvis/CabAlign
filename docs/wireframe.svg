@@ -13,16 +13,16 @@
 <text x="32.0" y="46.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" fill="url(#chrome)" text-anchor="start" font-weight="bold">Cabinet wireframe (F7)</text>
 <rect x="32" y="56" width="64" height="3" rx="1.5" fill="#33d6e8"/>
 <text x="32.0" y="82.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#93a4b8" text-anchor="start" font-weight="normal">What CabAlign draws over your real cabinet. Each part is set by entries in CabAlign.ini.</text>
-<polygon points="392.7,304.3 762.9,377.9 915.1,155.3 601.4,124.7" fill="#121b28" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="740.7,396.8 762.9,377.9 915.1,155.3 887.8,437.3 730.4,632.1" fill="url(#body)" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="390.7,292.9 762.9,364.9 916.2,143.6 601.3,114.3" fill="#121b28" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="740.7,396.8 762.9,364.9 916.2,143.6 887.8,437.3 730.4,632.1" fill="url(#body)" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
 <polygon points="361.6,317.6 740.7,396.8 730.4,632.1 379.3,522.7" fill="#1d2a3d" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="361.6,317.6 740.7,396.8 762.9,377.9 392.7,304.3" fill="#2b3a51" fill-opacity="1" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<polygon points="361.6,317.6 740.7,396.8 762.9,364.9 390.7,292.9" fill="#2b3a51" fill-opacity="1" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <g filter="url(#glow)">
 <line x1="361.6" y1="317.6" x2="740.7" y2="396.8" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="740.7" y1="396.8" x2="762.9" y2="377.9" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="762.9" y1="377.9" x2="392.7" y2="304.3" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="392.7" y1="304.3" x2="361.6" y2="317.6" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="534.3" y1="353.7" x2="562.0" y2="338.0" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="740.7" y1="396.8" x2="762.9" y2="364.9" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="762.9" y1="364.9" x2="390.7" y2="292.9" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="390.7" y1="292.9" x2="361.6" y2="317.6" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="534.3" y1="353.7" x2="560.8" y2="325.8" stroke="#ffe128" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="367.8" y1="334.9" x2="743.0" y2="416.3" stroke="#bebebe" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="743.0" y1="416.3" x2="735.2" y2="589.8" stroke="#bebebe" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="735.2" y1="589.8" x2="380.6" y2="486.0" stroke="#bebebe" stroke-width="2.6" stroke-linecap="round"/>
@@ -131,10 +131,10 @@
 <line x1="768.9" y1="430.2" x2="768.9" y2="426.8" stroke="#5aff6e" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="777.4" y1="418.6" x2="771.7" y2="424.0" stroke="#5aff6e" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="774.2" y1="428.2" x2="775.0" y2="414.4" stroke="#5aff6e" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="392.7" y1="304.3" x2="500.4" y2="211.6" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="403.1" y1="306.4" x2="510.2" y2="213.0" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="762.9" y1="377.9" x2="842.9" y2="261.0" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
-<line x1="748.4" y1="375.0" x2="829.6" y2="259.1" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="390.7" y1="292.9" x2="499.1" y2="201.0" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="401.2" y1="294.9" x2="509.0" y2="202.4" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="762.9" y1="364.9" x2="843.2" y2="248.9" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="748.2" y1="362.0" x2="829.9" y2="247.1" stroke="#5ac8ff" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="594.5" y1="308.6" x2="590.4" y2="310.3" stroke="#a98bff" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="590.4" y1="310.3" x2="585.1" y2="311.6" stroke="#a98bff" stroke-width="2.6" stroke-linecap="round"/>
 <line x1="585.1" y1="311.6" x2="578.9" y2="312.4" stroke="#a98bff" stroke-width="2.6" stroke-linecap="round"/>
@@ -164,13 +164,13 @@
 </g>
 <circle cx="534.3" cy="353.7" r="7" fill="#ff5a5a" stroke="#ffffff" stroke-width="2"/>
 <line x1="550.4" y1="344.5" x2="572.8" y2="304.6" stroke="#a98bff" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 4" stroke-opacity="0.8"/>
-<line x1="467.7" y1="247.5" x2="300.0" y2="145.0" stroke="#5ac8ff" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
-<circle cx="467.7" cy="247.5" r="3" fill="#5ac8ff"/>
+<line x1="466.2" y1="236.5" x2="300.0" y2="145.0" stroke="#5ac8ff" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="466.2" cy="236.5" r="3" fill="#5ac8ff"/>
 <text x="294.0" y="150.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#5ac8ff" text-anchor="end" font-weight="bold">Side rails</text>
 <text x="294.0" y="167.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="end" font-weight="normal">CabRailLengthCm, CabRailAngleDeg,</text>
 <text x="294.0" y="184.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="end" font-weight="normal">CabRailWidthCm</text>
-<line x1="442.4" y1="324.1" x2="300.0" y2="265.0" stroke="#ffe128" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
-<circle cx="442.4" cy="324.1" r="3" fill="#ffe128"/>
+<line x1="441.5" y1="318.2" x2="300.0" y2="265.0" stroke="#ffe128" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+<circle cx="441.5" cy="318.2" r="3" fill="#ffe128"/>
 <text x="294.0" y="270.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14.5" fill="#ffe128" text-anchor="end" font-weight="bold">Lockbar</text>
 <text x="294.0" y="287.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="end" font-weight="normal">CabWidthCm, CabLockbarDepthCm</text>
 <line x1="534.3" y1="353.7" x2="300.0" y2="335.0" stroke="#ff5a5a" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>

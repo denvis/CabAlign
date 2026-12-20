@@ -152,12 +152,12 @@ namespace CabAlignConfig
          Group("Wireframe");
          B("CabinetModel", "Show the cabinet wireframe", true, "Appears together with the check windows (F7).");
          F("CabWidthCm", "Width at the lockbar (cm)", 0, 0, 200, 1, "0 = the width saved with the wireframe (initially 60 cm).");
-         F("CabLockbarDepthCm", "Lockbar depth (cm)", 7, 0, 50, 1, "Front edge to back edge.");
+         F("CabLockbarDepthCm", "Lockbar depth (cm)", 7, 0, 50, 1, "Front edge to back edge, along its slope.");
          F("CabLockbarHeightCm", "Lockbar front height (cm)", 3, 0, 30, 1, "Height of the lockbar's front face.");
          F("CabFrontHeightCm", "Front panel height (cm)", 25, 0, 150, 1, "Below the lockbar, 0 = not drawn.");
          F("CabFrontSetbackCm", "Front panel setback (cm)", 1, -20, 20, 1, "Behind the lockbar's front edge.");
          F("CabRailLengthCm", "Side rail length (cm)", 30, 0, 200, 1, "Along the rail, 0 = not drawn.");
-         F("CabRailAngleDeg", "Side rail slope (deg)", 15.5, -45, 45, 1, "Rising toward the back.");
+         F("CabRailAngleDeg", "Lockbar and side rail slope (deg)", 15.5, -45, 45, 1, "Rising toward the back.");
          F("CabRailWidthCm", "Side rail width (cm)", 2, 0, 20, 1, "Drawn as two parallel lines.");
          Group("Buttons");
          F("CabFlipperBackCm", "Flipper buttons: behind front edge (cm)", 12, -50, 100, 1, "Center of the buttons on the sides.");
@@ -263,13 +263,14 @@ namespace CabAlignConfig
 
          // side view (top half): x = back (to the right), y = up
          {
-            double x0 = -10, x1 = Math.Max(depth + rl * Math.Cos(ra), cb) + 10, y1 = Math.Max(rl * Math.Sin(ra), cu) + 8, y0 = -(lh + fh) - 6;
+            double bx0 = depth * Math.Cos(ra), by0 = depth * Math.Sin(ra); // the lockbar's back edge: tilted like the rails
+            double x0 = -10, x1 = Math.Max(bx0 + rl * Math.Cos(ra), cb) + 10, y1 = Math.Max(by0 + rl * Math.Sin(ra), cu) + 8, y0 = -(lh + fh) - 6;
             float s = (float)Math.Min((ClientSize.Width - 20) / (x1 - x0), (half - 30) / (y1 - y0));
             Func<double, double, PointF> P = (bx, uy) => new PointF((float)(10 + (bx - x0) * s), (float)(22 + (y1 - uy) * s));
             g.DrawString("Side view (player on the left)", font, ink, 6, 4);
-            g.DrawPolygon(lock_, new[] { P(0, 0), P(depth, 0), P(depth, -lh), P(0, -lh) });
+            g.DrawPolygon(lock_, new[] { P(0, 0), P(bx0, by0), P(bx0, by0 - lh), P(0, -lh) });
             if (fh > 0) g.DrawLine(body, P(sb, -lh), P(sb, -lh - fh));
-            if (rl > 0) g.DrawLine(rail, P(depth, 0), P(depth + rl * Math.Cos(ra), rl * Math.Sin(ra)));
+            if (rl > 0) g.DrawLine(rail, P(bx0, by0), P(bx0 + rl * Math.Cos(ra), by0 + rl * Math.Sin(ra)));
             if (fd > 0) Circle(g, but, P(fb, -fd), (float)(btn / 2 * s));
             if (sd > 0) g.DrawLine(but, P(sb, -sd + btn / 2), P(sb, -sd - btn / 2));
             var c = P(cb, cu); g.DrawEllipse(ctrl, c.X - 3 * s, c.Y - 1.2f * s, 6 * s, 2.4f * s);

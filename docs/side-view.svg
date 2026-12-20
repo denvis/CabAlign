@@ -13,14 +13,14 @@
 <text x="32.0" y="46.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" fill="url(#chrome)" text-anchor="start" font-weight="bold">Side view: what the dimensions mean</text>
 <rect x="32" y="56" width="64" height="3" rx="1.5" fill="#33d6e8"/>
 <text x="32.0" y="82.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#93a4b8" text-anchor="start" font-weight="normal">All values in cm, measured from the reference point (red). Numbers refer to the list on the right.</text>
-<polygon points="220.0,270.0 318.0,270.0 722.7,157.8 722.7,718.0 234.0,718.0 234.0,312.0 220.0,312.0" fill="url(#body)" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
-<polygon points="220.0,270.0 318.0,270.0 318.0,312.0 220.0,312.0" fill="#3b3410" fill-opacity="1" stroke="none" stroke-width="0" stroke-linejoin="round"/>
+<polygon points="220.0,270.0 719.2,131.6 719.2,718.0 234.0,718.0 234.0,312.0 220.0,312.0" fill="url(#body)" fill-opacity="1" stroke="#3a4b63" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="220.0,270.0 314.4,243.8 314.4,285.8 220.0,312.0" fill="#3b3410" fill-opacity="1" stroke="none" stroke-width="0" stroke-linejoin="round"/>
 <g filter="url(#glow)">
 <line x1="220.0" y1="270.0" x2="220.0" y2="270.0" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
-<line x1="220.0" y1="270.0" x2="318.0" y2="270.0" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
-<line x1="318.0" y1="270.0" x2="318.0" y2="270.0" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
-<line x1="318.0" y1="270.0" x2="220.0" y2="270.0" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
-<line x1="220.0" y1="270.0" x2="318.0" y2="270.0" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
+<line x1="220.0" y1="270.0" x2="314.4" y2="243.8" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
+<line x1="314.4" y1="243.8" x2="314.4" y2="243.8" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
+<line x1="314.4" y1="243.8" x2="220.0" y2="270.0" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
+<line x1="220.0" y1="270.0" x2="314.4" y2="243.8" stroke="#ffe128" stroke-width="3" stroke-linecap="round"/>
 <line x1="234.0" y1="312.0" x2="234.0" y2="312.0" stroke="#bebebe" stroke-width="3" stroke-linecap="round"/>
 <line x1="234.0" y1="312.0" x2="234.0" y2="662.0" stroke="#bebebe" stroke-width="3" stroke-linecap="round"/>
 <line x1="234.0" y1="662.0" x2="234.0" y2="662.0" stroke="#bebebe" stroke-width="3" stroke-linecap="round"/>
@@ -129,10 +129,10 @@
 <line x1="361.0" y1="389.2" x2="360.0" y2="382.0" stroke="#5aff6e" stroke-width="3" stroke-linecap="round"/>
 <line x1="402.0" y1="382.0" x2="374.0" y2="382.0" stroke="#5aff6e" stroke-width="3" stroke-linecap="round"/>
 <line x1="388.0" y1="396.0" x2="388.0" y2="368.0" stroke="#5aff6e" stroke-width="3" stroke-linecap="round"/>
-<line x1="318.0" y1="270.0" x2="722.7" y2="157.8" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
-<line x1="318.0" y1="270.0" x2="722.7" y2="157.8" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
-<line x1="318.0" y1="270.0" x2="722.7" y2="157.8" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
-<line x1="318.0" y1="270.0" x2="722.7" y2="157.8" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
+<line x1="314.4" y1="243.8" x2="719.2" y2="131.6" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
+<line x1="314.4" y1="243.8" x2="719.2" y2="131.6" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
+<line x1="314.4" y1="243.8" x2="719.2" y2="131.6" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
+<line x1="314.4" y1="243.8" x2="719.2" y2="131.6" stroke="#5ac8ff" stroke-width="3" stroke-linecap="round"/>
 <line x1="360.0" y1="214.0" x2="347.3" y2="214.0" stroke="#a98bff" stroke-width="3" stroke-linecap="round"/>
 <line x1="347.3" y1="214.0" x2="335.5" y2="214.0" stroke="#a98bff" stroke-width="3" stroke-linecap="round"/>
 <line x1="335.5" y1="214.0" x2="325.4" y2="214.0" stroke="#a98bff" stroke-width="3" stroke-linecap="round"/>
@@ -163,14 +163,13 @@
 <circle cx="220" cy="270" r="7" fill="#ff5a5a" stroke="#ffffff" stroke-width="2"/>
 <path d="M 46 170 q 25 -18 50 0 q -25 18 -50 0 z" fill="none" stroke="#e8edf3" stroke-width="2.2"/><circle cx="71" cy="170" r="6" fill="#33d6e8"/>
 <text x="71.0" y="205.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="middle" font-weight="normal">player</text>
-<text x="716.7" y="213.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="end" font-weight="normal">to the backbox</text>
+<text x="713.2" y="187.6" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="end" font-weight="normal">to the backbox</text>
 <text x="246.0" y="658.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="start" font-weight="normal">front panel</text>
-<text x="360.0" y="202.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#a98bff" text-anchor="middle" font-weight="normal">controller</text>
-<line x1="220.0" y1="250.4" x2="318.0" y2="250.4" stroke="#ffe128" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
-<line x1="220.0" y1="244.4" x2="220.0" y2="256.4" stroke="#ffe128" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="318.0" y1="244.4" x2="318.0" y2="256.4" stroke="#ffe128" stroke-width="1.4" stroke-linecap="round"/>
-<circle cx="269.0" cy="230.8" r="12" fill="#0d1420" stroke="#ffe128" stroke-width="2"/>
-<text x="269.0" y="235.8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#ffe128" text-anchor="middle" font-weight="bold">1</text>
+<line x1="215.5" y1="253.8" x2="309.9" y2="227.6" stroke="#ffe128" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
+<line x1="213.9" y1="248.0" x2="217.1" y2="259.6" stroke="#ffe128" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="308.3" y1="221.8" x2="311.5" y2="233.4" stroke="#ffe128" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="257.9" cy="223.2" r="12" fill="#0d1420" stroke="#ffe128" stroke-width="2"/>
+<text x="257.9" y="228.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#ffe128" text-anchor="middle" font-weight="bold">1</text>
 <line x1="199.0" y1="270.0" x2="199.0" y2="312.0" stroke="#ffe128" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
 <line x1="205.0" y1="270.0" x2="193.0" y2="270.0" stroke="#ffe128" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="205.0" y1="312.0" x2="193.0" y2="312.0" stroke="#ffe128" stroke-width="1.4" stroke-linecap="round"/>
@@ -195,28 +194,28 @@
 <line x1="220.0" y1="270.0" x2="220.0" y2="165.0" stroke="#a98bff" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
 <line x1="360.0" y1="214.0" x2="360.0" y2="165.0" stroke="#a98bff" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
 <line x1="409.0" y1="214.0" x2="421.6" y2="214.0" stroke="#a98bff" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
-<line x1="318.0" y1="270.0" x2="421.6" y2="270.0" stroke="#a98bff" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+<line x1="220.0" y1="270.0" x2="421.6" y2="270.0" stroke="#a98bff" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
 <line x1="413.2" y1="270.0" x2="413.2" y2="214.0" stroke="#a98bff" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
 <line x1="407.2" y1="270.0" x2="419.2" y2="270.0" stroke="#a98bff" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="407.2" y1="214.0" x2="419.2" y2="214.0" stroke="#a98bff" stroke-width="1.4" stroke-linecap="round"/>
 <circle cx="437.0" cy="200.0" r="12" fill="#0d1420" stroke="#a98bff" stroke-width="2"/>
 <text x="437.0" y="205.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#a98bff" text-anchor="middle" font-weight="bold">6</text>
-<line x1="318.0" y1="270.0" x2="548.0" y2="270.0" stroke="#5ac8ff" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4" stroke-opacity="0.7"/>
-<path d="M 518.0 270.0 A 200 200 0 0 0 510.7 216.6" fill="none" stroke="#5ac8ff" stroke-width="1.4"/>
-<circle cx="540.0" cy="246.0" r="12" fill="#0d1420" stroke="#5ac8ff" stroke-width="2"/>
-<text x="540.0" y="251.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5ac8ff" text-anchor="middle" font-weight="bold">7</text>
-<line x1="309.8" y1="240.3" x2="714.5" y2="128.1" stroke="#5ac8ff" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
-<line x1="308.2" y1="234.5" x2="311.4" y2="246.1" stroke="#5ac8ff" stroke-width="1.4" stroke-linecap="round"/>
-<line x1="712.9" y1="122.3" x2="716.1" y2="133.9" stroke="#5ac8ff" stroke-width="1.4" stroke-linecap="round"/>
-<circle cx="572.1" cy="158.2" r="12" fill="#0d1420" stroke="#5ac8ff" stroke-width="2"/>
-<text x="572.1" y="163.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5ac8ff" text-anchor="middle" font-weight="bold">8</text>
+<line x1="220.0" y1="270.0" x2="550.0" y2="270.0" stroke="#5ac8ff" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+<path d="M 520.0 270.0 A 300 300 0 0 0 509.1 189.8" fill="none" stroke="#5ac8ff" stroke-width="1.4"/>
+<circle cx="542.0" cy="246.0" r="12" fill="#0d1420" stroke="#5ac8ff" stroke-width="2"/>
+<text x="542.0" y="251.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5ac8ff" text-anchor="middle" font-weight="bold">7</text>
+<line x1="306.2" y1="214.1" x2="710.9" y2="101.9" stroke="#5ac8ff" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
+<line x1="304.6" y1="208.3" x2="307.8" y2="219.9" stroke="#5ac8ff" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="709.3" y1="96.1" x2="712.5" y2="107.7" stroke="#5ac8ff" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="568.6" cy="132.0" r="12" fill="#0d1420" stroke="#5ac8ff" stroke-width="2"/>
+<text x="568.6" y="137.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5ac8ff" text-anchor="middle" font-weight="bold">8</text>
 <line x1="220.0" y1="438.0" x2="388.0" y2="438.0" stroke="#5aff6e" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
 <line x1="220.0" y1="432.0" x2="220.0" y2="444.0" stroke="#5aff6e" stroke-width="1.4" stroke-linecap="round"/>
 <line x1="388.0" y1="432.0" x2="388.0" y2="444.0" stroke="#5aff6e" stroke-width="1.4" stroke-linecap="round"/>
 <circle cx="332.0" cy="459.0" r="12" fill="#0d1420" stroke="#5aff6e" stroke-width="2"/>
 <text x="332.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5aff6e" text-anchor="middle" font-weight="bold">9</text>
 <line x1="388.0" y1="382.0" x2="388.0" y2="446.4" stroke="#5aff6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
-<line x1="318.0" y1="270.0" x2="452.4" y2="270.0" stroke="#5aff6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+<line x1="220.0" y1="270.0" x2="452.4" y2="270.0" stroke="#5aff6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
 <line x1="388.0" y1="382.0" x2="452.4" y2="382.0" stroke="#5aff6e" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3" stroke-opacity="0.7"/>
 <line x1="444.0" y1="270.0" x2="444.0" y2="382.0" stroke="#5aff6e" stroke-width="1.4" stroke-linecap="butt" stroke-opacity="0.9"/>
 <line x1="450.0" y1="270.0" x2="438.0" y2="270.0" stroke="#5aff6e" stroke-width="1.4" stroke-linecap="round"/>
@@ -235,7 +234,7 @@
 <circle cx="792.0" cy="150.0" r="12" fill="#0d1420" stroke="#ffe128" stroke-width="2"/>
 <text x="792.0" y="155.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#ffe128" text-anchor="middle" font-weight="bold">1</text>
 <text x="814.0" y="148.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#ffe128" text-anchor="start" font-weight="bold">CabLockbarDepthCm</text>
-<text x="814.0" y="165.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="start" font-weight="normal">lockbar, front edge to back edge</text>
+<text x="814.0" y="165.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="start" font-weight="normal">lockbar, front edge to back edge along the slope</text>
 <circle cx="792.0" cy="192.0" r="12" fill="#0d1420" stroke="#ffe128" stroke-width="2"/>
 <text x="792.0" y="197.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#ffe128" text-anchor="middle" font-weight="bold">2</text>
 <text x="814.0" y="190.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#ffe128" text-anchor="start" font-weight="bold">CabLockbarHeightCm</text>
@@ -259,7 +258,7 @@
 <circle cx="792.0" cy="402.0" r="12" fill="#0d1420" stroke="#5ac8ff" stroke-width="2"/>
 <text x="792.0" y="407.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5ac8ff" text-anchor="middle" font-weight="bold">7</text>
 <text x="814.0" y="400.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#5ac8ff" text-anchor="start" font-weight="bold">CabRailAngleDeg</text>
-<text x="814.0" y="417.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="start" font-weight="normal">slope of the side rails (degrees)</text>
+<text x="814.0" y="417.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#93a4b8" text-anchor="start" font-weight="normal">slope of lockbar and side rails (degrees)</text>
 <circle cx="792.0" cy="444.0" r="12" fill="#0d1420" stroke="#5ac8ff" stroke-width="2"/>
 <text x="792.0" y="449.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5ac8ff" text-anchor="middle" font-weight="bold">8</text>
 <text x="814.0" y="442.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#5ac8ff" text-anchor="start" font-weight="bold">CabRailLengthCm</text>

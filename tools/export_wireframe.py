@@ -82,8 +82,11 @@ def build(d):
         segs.append((at(0, -r / 2), at(0, r / 2)))
         return segs
 
-    add("Lockbar", "Lockbar", rect((-hw, 0, 0), (hw, 0, 0), (hw, 0, -depth), (-hw, 0, -depth)))
-    add("Lockbar", "Lockbar", [((0, 0, 0), (0, 0, -depth))])  # middle mark
+    # lockbar and rails lie in one plane through the front top edge, rising toward the back
+    ra = math.radians(d["CabRailAngleDeg"])
+    by, bz = depth * math.sin(ra), -depth * math.cos(ra)  # the lockbar's back edge
+    add("Lockbar", "Lockbar", rect((-hw, 0, 0), (hw, 0, 0), (hw, by, bz), (-hw, by, bz)))
+    add("Lockbar", "Lockbar", [((0, 0, 0), (0, by, bz))])  # middle mark
     if d["CabFrontHeightCm"] > 0:
         add("FrontPanel", "Body", rect((-hw, -lh, -sb), (hw, -lh, -sb), (hw, -lh - fh, -sb), (-hw, -lh - fh, -sb)))
     if d["CabStartDownCm"] > 0:
@@ -93,13 +96,12 @@ def build(d):
     if d["CabFlipperDownCm"] > 0:
         for name, x in (("FlipperLeft", -hw), ("FlipperRight", hw)):
             add(name, "Button", button((x, -d["CabFlipperDownCm"] / 100, -d["CabFlipperBackCm"] / 100), True))
-    ra = math.radians(d["CabRailAngleDeg"])
     if d["CabRailLengthCm"] > 0:
         ln = d["CabRailLengthCm"] / 100
         rw = min(max(d["CabRailWidthCm"] / 100, 0), hw)
         for name, side in (("RailLeft", -1), ("RailRight", 1)):
             for x in (side * hw, side * (hw - rw)):
-                add(name, "Rail", [((x, 0, -depth), (x, ln * math.sin(ra), -depth - ln * math.cos(ra)))])
+                add(name, "Rail", [((x, by, bz), (x, by + ln * math.sin(ra), bz - ln * math.cos(ra)))])
                 if rw <= 0:
                     break
     # reference marker where the controller sits (CabControllerBackCm / UpCm): a ring with a cross, lying flat

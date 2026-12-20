@@ -8,7 +8,7 @@ line endings and all other keys are kept) after saving a backup next to it as Ca
 Start from a file written by tools/export_wireframe.py. Move and resize the named parts (Lockbar, FrontPanel,
 StartButton, Plunger, FlipperLeft, FlipperRight, RailLeft, RailRight, Controller); new shapes are not possible,
 because CabAlign builds the wireframe from the ini dimensions. Each part is measured by its bounding box, so:
-- Lockbar: width (x) and depth (z). Its front top edge is the reference point: if you move the whole lockbar,
+- Lockbar: width (x) and depth (along its slope; it is tilted like the rails). Its front top edge is the reference point: if you move the whole lockbar,
   every other part is measured relative to its new place.
 - FrontPanel: height (y), setback behind the lockbar (z); its top edge sets CabLockbarHeightCm.
 - StartButton / Plunger: center -> right of the middle and below the lockbar top; size -> CabButtonCm.
@@ -162,8 +162,13 @@ def measure(parts, old):
 
     if "Lockbar" in B:
         lo, hi, c, s = B["Lockbar"]
-        o = (c[0], c[1], hi[2])  # middle of the front top edge
-        new["CabWidthCm"], new["CabLockbarDepthCm"] = cm(s[0]), cm(s[2])
+        # tilted like the rails: the front edge is the low one, unless the back half lies lower
+        pts = parts["Lockbar"]["points"]
+        front = [p[1] for p in pts if p[2] > c[2]]
+        back = [p[1] for p in pts if p[2] <= c[2]]
+        rises = not front or not back or sum(back) / len(back) >= sum(front) / len(front)
+        o = (c[0], lo[1] if rises else hi[1], hi[2])  # middle of the front top edge
+        new["CabWidthCm"], new["CabLockbarDepthCm"] = cm(s[0]), cm(math.hypot(s[1], s[2]))
         if math.dist(o, (0, 0, 0)) > 0.002:
             notes.append(f"Lockbar was moved by ({cm(o[0])}, {cm(o[1])}, {cm(o[2])}) cm; the other parts are measured "
                          "from its new place. To move the whole wireframe use Ctrl + keys in VR.")

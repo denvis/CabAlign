@@ -36,7 +36,8 @@ CabAlign is controlled with a keyboard (or a joystick button) connected to the c
 ## 1. What you need
 - Meta Quest 3 with its **left Touch controller**, connected to the PC via Quest Link (cable or Air Link).
 - Visual Pinball X running in VR via OpenXR.
-- A way to mount the left controller firmly on the cabinet (bracket, holder, strong velcro).
+- A way to mount the left controller firmly on the cabinet (3D-printed stand, bracket, strong velcro), see
+  [Mounting the controller](#4-mounting-the-controller).
 - A keyboard within reach for the setup. For daily play, F8 alone is enough (or a joystick button).
 - A tape measure.
 
@@ -71,8 +72,9 @@ The left controller is the only reference CabAlign uses. Everything depends on i
 - Mount it **in the middle of the cabinet, on top, behind the lockbar**, e.g. on the playfield glass or the
   backbox front. The default offsets assume it sits 10 cm behind and 4 cm above the front top edge of the
   lockbar (`CabControllerBackCm`, `CabControllerUpCm`).
-- The headset must **see it from your playing position**: its tracking ring facing up/toward you, nothing in front
-  of it.
+- The headset must **see it from your playing position**: nothing covering it or standing in front of it.
+- With a 3D printer, this [Quest 3 controller stand](https://www.printables.com/model/614080-quest3-controller-stand)
+  works well as a mount. Otherwise a bracket or strong velcro will do.
 - Mount it so it cannot slide, tilt or be knocked. Mark its position (tape) so you can put it back exactly.
 - Keep the battery reasonably fresh. A sleeping controller is woken by a short tap; CabAlign also buzzes it.
 - The right controller stays free in your hand during setup (for grabbing the wireframe).

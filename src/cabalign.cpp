@@ -96,6 +96,12 @@ static XrVector3f rotXr(Quat q, const XrVector3f& v)
    return { r.x, r.y, r.z };
 }
 static bool isIdentity(const Pose& p) { return std::fabs(p.q.w) > 0.9999999f && len(p.p) < 1e-6f; }
+// angle between two orientations (degrees)
+static float quatAngleDeg(Quat a, Quat b)
+{
+   const float d = std::fabs(a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w);
+   return 2.f * std::acos(std::min(1.f, d)) * 57.29578f;
+}
 static constexpr float RAD2DEG = 57.29578f;
 static Quat QuatFromBasis(Vec3 x, Vec3 y, Vec3 z)
 {
@@ -196,6 +202,8 @@ struct Config
    int debug = 1;                         // 0 = no panel, 1 = panel after events / while measuring / setup incomplete, 2 = always
    float uiMaxDistance = 1.0f;            // ignore the stored UI viewpoint when the head is farther away than this (m)
    int uiKey = VK_F6;                     // short press = store current head as UI viewpoint, long press = forget it
+   float standTiltDeg = 5.f;              // the controller counts as lying in its stand when its tilt differs less than this
+   float standRingCm = 10.f;              // diameter of the rings drawn around the controller (stand and live), 0 = off
 } g_cfg;
 
 static float IniFloat(const std::string& ini, const char* key, float def)
@@ -271,6 +279,8 @@ static void LoadConfig()
    g_cfg.cabCtrlBackCm = IniFloat(ini, "CabControllerBackCm", 10.f);
    g_cfg.cabCtrlUpCm = IniFloat(ini, "CabControllerUpCm", 4.f);
    g_cfg.cabWindowCm = IniFloat(ini, "CabWindowCm", 6.f);
+   g_cfg.standTiltDeg = IniFloat(ini, "StandTiltDeg", 5.f);
+   g_cfg.standRingCm = IniFloat(ini, "StandRingCm", 10.f);
    {
       cab::Dim& c = g_cfg.cab;
       const std::pair<const char*, float*> dims[] = { { "CabLockbarDepthCm", &c.lockbarDepth }, { "CabLockbarHeightCm", &c.lockbarHeight },
@@ -347,6 +357,14 @@ struct RealLockbar
 };
 static RealLockbar g_rlb;
 static int g_savedSpaceType = -1;
+// how the stand holds the controller: its orientation without the heading (yaw). Gravity fixes it, so unlike the
+// height it stays the same when the runtime recenters or the floor height is set again.
+struct StandTilt
+{
+   bool valid = false;
+   Quat q;
+};
+static StandTilt g_stand;
 
 // UI anchor: VPX places its interactive panel (launcher, in-game menu) relative to the head pose it reads with
 // xrLocateSpace(VIEW space, reference space) when the panel opens. We answer that call with a stored head pose
@@ -545,6 +563,8 @@ static void SaveState()
    for (const auto& [name, o] : g_tableOff)
       if (o.right != 0 || o.up != 0 || o.toward != 0 || o.yaw != 0)
          fprintf(f, "toff %.2f %.2f %.2f %.2f |%s\n", o.right, o.up, o.toward, o.yaw, name.c_str());
+   if (g_stand.valid)
+      fprintf(f, "stand %.6f %.6f %.6f %.6f\n", g_stand.q.x, g_stand.q.y, g_stand.q.z, g_stand.q.w);
    if (g_rlb.valid)
       fprintf(f, "lbreal %d %.6f %.6f %.6f %.6f %.3f\n", g_rlb.src, quatYaw(g_rlb.rel.q), g_rlb.rel.p.x, g_rlb.rel.p.y, g_rlb.rel.p.z, g_rlb.widthCm);
    fclose(f);
@@ -602,6 +622,8 @@ static void LoadState()
          if (!name.empty())
             g_tableOff[name] = { a, b, c, d };
       }
+      else if (sscanf(line, "stand %f %f %f %f", &a, &b, &c, &d) == 4)
+         g_stand = { true, { a, b, c, d } };
       else if (sscanf(line, "uianchor %f %f %f %f", &a, &b, &c, &d) == 4)
          g_uiAnchorRoom = { true, { yawQuat(a), { b, c, d } } };
       else if (sscanf(line, "lbreal %d %f %f %f %f %f", &i, &a, &b, &c, &d, &e) == 6 && i >= -1 && i < 2)
@@ -656,8 +678,8 @@ static void LoadState()
    if (changed)
       SaveState();
    ActivateRefs();
-   Log("Loaded state: spaceType=%d controller position=%d, wireframe=%d, table positions=%zu, table offsets=%zu, UI anchor=%d, correction yaw=%.2f deg pos=(%.3f %.3f %.3f)",
-      g_savedSpaceType, g_ref.valid ? 1 : 0, g_rlb.valid ? 1 : 0, g_tables.size(), g_tableOff.size(), g_uiHeadValid ? 1 : 0, quatYaw(g_D.q) * RAD2DEG, g_D.p.x,
+   Log("Loaded state: spaceType=%d controller position=%d, stand tilt=%d, wireframe=%d, table positions=%zu, table offsets=%zu, UI anchor=%d, correction yaw=%.2f deg pos=(%.3f %.3f %.3f)",
+      g_savedSpaceType, g_ref.valid ? 1 : 0, g_stand.valid ? 1 : 0, g_rlb.valid ? 1 : 0, g_tables.size(), g_tableOff.size(), g_uiHeadValid ? 1 : 0, quatYaw(g_D.q) * RAD2DEG, g_D.p.x,
       g_D.p.y, g_D.p.z);
    if (g_startAnchor.valid && g_store.valid)
    {
@@ -685,7 +707,23 @@ static bool g_phaseIsReference = false;
 static bool g_phaseIsAuto = false;
 static double g_phaseStart = 0;
 
+// Setup (F7 held, lockbar mode): wait for the controller, take it as the new base, let the player fine-tune, save.
+enum class Setup { Off, Detect, Measure, Tune };
+static Setup g_setup = Setup::Off;
+static const wchar_t* SetupName(Setup s)
+{
+   return s == Setup::Detect ? L"1/3 waiting for the controller" : s == Setup::Measure ? L"1/3 measuring" : s == Setup::Tune ? L"3/3 fine tuning" : L"off";
+}
+static double g_setupSince = 0;
+// result of the setup measurement, handed from FinishMeasurement to TickSetup (which may take g_mutex itself)
+static bool g_setupMeasured = false, g_setupOk = false, g_setupHaveTilt = false;
+static Pose g_setupM;
+static Quat g_setupTilt;
+static std::string g_setupWhy;
+static bool g_setupFinishRequest = false;
+
 static std::vector<Vec3> g_samples[2]; // the controller as a left and a right point (see CtSamples)
+static std::vector<Quat> g_tiltSamples; // its orientation without the heading, one per sample (see CtSamples)
 static bool g_btnDown = false;
 static double g_btnDownTime = 0;
 static bool g_longFired = false;
@@ -745,6 +783,7 @@ static void StartMeasurement(bool reference, bool automatic)
    g_phaseStart = Now();
    for (auto& s : g_samples)
       s.clear();
+   g_tiltSamples.clear();
    if (!automatic)
    {
       Log("Measurement started (%s)", reference ? "REFERENCE" : "align");
@@ -898,6 +937,25 @@ static bool EvaluateSamples(Pose& M, std::string& why)
    return true;
 }
 
+// the mean tilt of the samples (quaternions of one side: q and -q are the same orientation)
+static bool AverageTilt(Quat& out)
+{
+   if (g_tiltSamples.size() < 3)
+      return false;
+   const Quat& r = g_tiltSamples.front();
+   Quat sum { 0, 0, 0, 0 };
+   for (const Quat& q : g_tiltSamples)
+   {
+      const float sg = (q.x * r.x + q.y * r.y + q.z * r.z + q.w * r.w) < 0 ? -1.f : 1.f;
+      sum = { sum.x + sg * q.x, sum.y + sg * q.y, sum.z + sg * q.z, sum.w + sg * q.w };
+   }
+   const float n = std::sqrt(sum.x * sum.x + sum.y * sum.y + sum.z * sum.z + sum.w * sum.w);
+   if (n < 1e-6f)
+      return false;
+   out = { sum.x / n, sum.y / n, sum.z / n, sum.w / n };
+   return true;
+}
+
 static bool FitReferenceToLockbar(Pose& A0);
 // lockbar mode needs no stored controller position: the first measurement becomes the reference
 static bool CanAdoptController() { return g_cfg.fitLockbar && g_rlb.valid && !g_ref.valid; }
@@ -909,7 +967,7 @@ static std::wstring SetupHint()
       return L"No position yet: align the table by hand, look at the controller, hold F9 for 3 s.";
    if (g_rlb.valid)
       return L"Look at the controller and press F8.";
-   return L"No position yet: look at the controller and hold F7 for 3 s (place the wireframe), then press F8.";
+   return L"No position yet: look at the controller and hold F7 for 3 s to start the setup.";
 }
 
 static void FinishMeasurement()
@@ -919,6 +977,24 @@ static void FinishMeasurement()
    std::string why;
    bool ok = EvaluateSamples(M, why);
 
+   Quat tilt;
+   const bool haveTilt = AverageTilt(tilt);
+   if (g_setup == Setup::Measure)
+   {
+      // a setup needs a solid measurement: it becomes the base for every table
+      if (ok && (g_samples[0].size() < 15 || g_samples[1].size() < 15))
+      {
+         ok = false;
+         why += " - too few samples";
+      }
+      g_setupOk = ok;
+      g_setupM = M;
+      g_setupHaveTilt = haveTilt;
+      g_setupTilt = tilt;
+      g_setupWhy = why;
+      g_setupMeasured = true;
+      return;
+   }
    std::lock_guard lock(g_mutex);
    ActivateRefs();
    if (ok && !g_phaseIsReference && CanAdoptController())
@@ -930,17 +1006,39 @@ static void FinishMeasurement()
       g_rlb.src = 1;
       g_ref = { true, A0 };
       g_store = { true, A0, g_startAnchor };
+      if (haveTilt)
+         g_stand = { true, tilt };
       g_autoCandValid = false; // the candidate belonged to the old reference
       Log("Controller taken as reference automatically (lockbar mode): pos (%.3f %.3f %.3f) yaw %.2f deg", A0.p.x, A0.p.y, A0.p.z, quatYaw(A0.q) * RAD2DEG);
       SaveState();
    }
    if (ok && !g_phaseIsReference && g_ref.valid)
    {
-      const float expected = compose(inverse(g_D), g_ref.A0).p.y;
-      if (std::fabs(M.p.y - expected) > 0.15f)
+      // is the controller in its stand? With a stored stand tilt that decides: the height in the tracking space changes
+      // whenever the runtime sets the floor again. Without one (older setups) the height has to do.
+      const float expected = compose(inverse(g_D), g_ref.A0).p.y, dh = M.p.y - expected;
+      char hb[200];
+      if (g_stand.valid && haveTilt)
       {
-         ok = false;
-         why += " - controller is not at its stored height, is it in its place?";
+         const float off = quatAngleDeg(tilt, g_stand.q);
+         snprintf(hb, sizeof(hb), ", tilt off %.1f deg (limit %.1f), height %.3f m (stored %.3f m, %+.1f cm%s)", off, g_cfg.standTiltDeg, M.p.y,
+            expected, dh * 100.f, std::fabs(dh) > 0.15f ? ": the tracking space moved" : "");
+         why += hb;
+         if (off > g_cfg.standTiltDeg)
+         {
+            ok = false;
+            why += " - controller is not lying in its stand, is it in its place?";
+         }
+      }
+      else
+      {
+         snprintf(hb, sizeof(hb), ", height %.3f m (stored %.3f m, off %+.1f cm, limit 15 cm, no stand tilt stored yet)", M.p.y, expected, dh * 100.f);
+         why += hb;
+         if (std::fabs(dh) > 0.15f)
+         {
+            ok = false;
+            why += " - controller is not at its stored height: is it in its place? If so, hold F7 for 3 s to set it up again";
+         }
       }
    }
    // a saved position is used again and again: only accept it from a solid measurement
@@ -972,10 +1070,13 @@ static void FinishMeasurement()
          g_rlb.src = 1;
       }
       g_store = { true, g_ref.A0, {} }; // the room placement is bound at the next start (the VPX ini is stale now)
+      if (haveTilt)
+         g_stand = { true, tilt };
       if (!g_table.empty())
          g_tables[g_table] = g_store;
       DbgEvent(kGreen, L"REFERENCE saved (controller)");
-      Log("REFERENCE stored: cabinet yaw %.2f deg pos (%.3f %.3f %.3f)", quatYaw(g_ref.A0.q) * RAD2DEG, g_ref.A0.p.x, g_ref.A0.p.y, g_ref.A0.p.z);
+      Log("REFERENCE stored: cabinet yaw %.2f deg pos (%.3f %.3f %.3f), controller height %.3f m, stand tilt %s", quatYaw(g_ref.A0.q) * RAD2DEG, g_ref.A0.p.x,
+         g_ref.A0.p.y, g_ref.A0.p.z, M.p.y, haveTilt ? "stored" : "unknown");
       g_autoDone = true;
       g_sessionAligned = true;
       Notice(kGreen, 6, L"Position saved. It is applied automatically from now on.");
@@ -1003,7 +1104,7 @@ static void FinishMeasurement()
       Log("  %s", why.c_str());
       DbgEvent(kRed, L"  %ls", Widen(why).c_str());
       DbgEvent(kRed, L"ERROR: alignment not possible");
-      Notice(kRed, 8, g_ref.valid ? L"Alignment not possible. Is the left controller in its place?" : SetupHint());
+      Notice(kRed, 8, g_ref.valid ? L"Alignment not possible. Is the left controller in its stand?\nIf it is, hold F7 for 3 seconds to set it up again." : SetupHint());
       Log("FAILED: alignment not possible");
       PlaySoundAsync(Sound::Error);
       return;
@@ -1046,6 +1147,11 @@ static void FinishMeasurement()
       }
    }
    g_D = compose(g_ref.A0, inverse(M));
+   if (!g_stand.valid && haveTilt && !g_phaseIsAuto)
+   {
+      g_stand = { true, tilt };
+      Log("Stand tilt learned from this alignment: from now on it decides whether the controller is in its stand");
+   }
    // how far the cabinet (as VPX sees it) moved: before = where the old correction put it, after = reference pose
    const Pose before = compose(oldD, M);
    const Pose& after = g_ref.A0;
@@ -1176,7 +1282,7 @@ static void Tick(XrSession session, XrTime displayTime)
    if (g_resumeRequest.exchange(false))
       RestartAutoAlign(now);
    TickTable(now);
-   const bool autoWanted = g_cfg.autoAlign && !g_autoDone && !g_headsetAway && g_ref.valid;
+   const bool autoWanted = g_cfg.autoAlign && !g_autoDone && !g_headsetAway && g_ref.valid && g_setup == Setup::Off;
    // ask the player to look at the controller while the automatic alignment is waiting for it
    {
       static double waitingSince = 0, lastAsk = 0;
@@ -1204,19 +1310,22 @@ static void Tick(XrSession session, XrTime displayTime)
    else if (down && g_btnDown && !g_longFired && now - g_btnDownTime >= g_cfg.longPress)
    {
       g_longFired = true;
-      StartMeasurement(true, false);
+      if (g_setup == Setup::Off)
+         StartMeasurement(true, false);
    }
    else if (!down && g_btnDown)
    {
       g_btnDown = false;
-      if (!g_longFired && (g_phase == Phase::Idle || g_phaseIsAuto))
-         StartMeasurement(false, false);
+      if (!g_longFired)
+         g_alignRequest = true;
    }
 
    if (g_alignRequest)
    {
       g_alignRequest = false;
-      if (g_phase == Phase::Idle || g_phaseIsAuto)
+      if (g_setup == Setup::Tune)
+         g_setupFinishRequest = true; // F8 while setting up: done
+      else if (g_setup == Setup::Off && (g_phase == Phase::Idle || g_phaseIsAuto))
          StartMeasurement(false, false);
    }
 
@@ -1405,9 +1514,14 @@ static void PanelBuild(std::vector<DbgLine>& out)
    if (g_cfg.debug <= 0)
       return;
    wchar_t b[400];
-   swprintf(b, 400, L"Controller position: %ls    Wireframe: %ls    |    aligned this session: %ls", g_ref.valid ? L"yes" : L"NO",
-      g_rlb.valid ? L"yes" : L"NO", g_sessionAligned ? L"yes" : L"no");
+   swprintf(b, 400, L"Controller position: %ls    Stand tilt: %ls    Wireframe: %ls    |    aligned this session: %ls", g_ref.valid ? L"yes" : L"NO",
+      g_stand.valid ? L"yes" : L"no", g_rlb.valid ? L"yes" : L"NO", g_sessionAligned ? L"yes" : L"no");
    out.push_back({ b, SetupIncomplete() ? kYellow : kWhite });
+   if (g_setup != Setup::Off)
+   {
+      swprintf(b, 400, L"SETUP: %ls", SetupName(g_setup));
+      out.push_back({ b, kCyan });
+   }
    const bool seen = now - g_ctSeenAt < 1.0;
    out.push_back({ seen ? L"Left controller: tracked" : L"Left controller: not tracked (look at it or tap it)", seen ? kGreen : kRed });
    if (!g_learnStatus.empty())
@@ -1866,6 +1980,7 @@ static void LockbarFromController(XrTime time)
 }
 
 static void CabDestroy();
+static void RingDestroy();
 static void CheckDestroy()
 {
    for (auto& g : g_ptGeom)
@@ -1890,6 +2005,7 @@ static void CheckDestroy()
    g_crossReady = g_crossFailed = false;
    g_checkOn = false;
    CabDestroy();
+   RingDestroy();
 }
 
 // Fine tuning with the keyboard while the check windows are on: Ctrl + keys move the model in 1 mm steps
@@ -2060,8 +2176,187 @@ static void TickPendingReset(XrTime time, double now)
       LockbarFromController(time);
 }
 
+// ---- Setup (lockbar mode, F7 held): 1. find the controller, 2. take it as the new base, 3. fine-tune, save ----
+static float g_ringOffCm = -1, g_ringOffDeg = 0; // live controller against the stand ring (set by RingTick), -1 = unknown
+
+static void StartSetup(double now)
+{
+   g_setup = Setup::Detect;
+   g_setupSince = now;
+   g_setupMeasured = g_setupFinishRequest = false;
+   g_phase = Phase::Idle; // a running alignment would only compete
+   g_resetUntil = 0;
+   g_checkOn = true;      // wireframe and rings while setting up
+   g_checkLastRead = -100;
+   Log("SETUP started");
+   Notice(kCyan, 4, L"Setup 1/3: looking for the controller in its stand.\nStand in front of the cabinet and look at it. F7: cancel.");
+   PlaySoundAsync(Sound::Start);
+}
+
+static void CancelSetup(const char* why)
+{
+   Log("SETUP cancelled: %s", why);
+   g_setup = Setup::Off;
+   g_phase = Phase::Idle;
+   g_checkOn = false;
+   Notice(kYellow, 6, L"Setup cancelled - nothing was changed.");
+}
+
+// the measurement is the new base: the controller as it lies in its stand now
+static void SetupApply(XrTime time, double now)
+{
+   const Pose& M = g_setupM;
+   bool placeBar = false;
+   {
+      std::lock_guard lock(g_mutex);
+      ActivateRefs();
+      const float before = g_ref.valid ? compose(inverse(g_D), g_ref.A0).p.y : 0.f;
+      // the wireframe stays where it is in the room; from now on it hangs on the new base
+      const bool keepBar = g_rlb.valid && (g_rlb.src < 0 || g_ref.valid);
+      const Pose bar = !keepBar ? Pose {} : g_rlb.src < 0 ? g_rlb.rel : compose(g_ref.A0, g_rlb.rel);
+      const bool hadRef = g_ref.valid;
+      g_ref = { true, compose(g_D, M) };
+      if (keepBar)
+      {
+         g_rlb.rel = compose(inverse(g_ref.A0), bar);
+         g_rlb.src = 1;
+      }
+      else
+         g_rlb.valid = false;
+      placeBar = !g_rlb.valid;
+      g_store = { true, g_ref.A0, {} };
+      const size_t dropped = g_tables.size();
+      g_tables.clear(); // positions of single tables belong to the old base (the table offsets stay: they are relative to the lockbar)
+      if (g_setupHaveTilt)
+         g_stand = { true, g_setupTilt };
+      if (g_uiHeadValid)
+      {
+         g_uiHeadValid = false;
+         Log("UI viewpoint cleared because a new base was stored - store it again with the UI key");
+      }
+      g_autoCandValid = false;
+      g_autoDone = true;
+      g_sessionAligned = true;
+      Log("SETUP base stored: controller height %.3f m (before %s%.3f m), stand tilt %s, %zu single table positions dropped, wireframe %s; %s", M.p.y,
+         hadRef ? "" : "none, ", before, g_setupHaveTilt ? "stored" : "UNKNOWN", dropped, placeBar ? "placed from the view" : "kept in place", g_setupWhy.c_str());
+      SaveState();
+   }
+   if (placeBar)
+      LockbarFromController(time); // relative to the new base
+   RefitNow();
+   {
+      std::lock_guard lock(g_mutex);
+      SaveState();
+   }
+   g_setup = Setup::Tune;
+   g_setupSince = now;
+   PlaySoundAsync(Sound::Reference);
+   Notice(kGreen, 6, L"Setup 2/3: base saved, the table sits on the wireframe.\nNow check the wireframe against the real cabinet.");
+}
+
+static void FinishSetup()
+{
+   SaveAdjust();
+   RefitNow();
+   {
+      std::lock_guard lock(g_mutex);
+      SaveState();
+   }
+   Log("SETUP saved: fine tuning right %.1f up %.1f towards player %.1f cm, yaw %.1f deg, width %.1f cm; live controller %.1f cm / %.1f deg from its stand ring",
+      g_cfg.lbAdjRightCm, g_cfg.lbAdjUpCm, g_cfg.lbAdjTowardCm, g_cfg.lbAdjYawDeg, g_cfg.cabWidthCm, g_ringOffCm, g_ringOffDeg);
+   g_setup = Setup::Off;
+   g_checkOn = false;
+   PlaySoundAsync(Sound::Aligned);
+   Notice(kGreen, 5, L"Setup saved. F8 aligns from now on - also after the Quest sets its floor again.");
+}
+
+static void TickSetup(XrSession session, XrTime time, double now)
+{
+   if (g_setup == Setup::Off)
+      return;
+   if (g_setup == Setup::Detect)
+   {
+      // tracked and lying still for a second
+      static Vec3 first;
+      static double still = 0, lastBuzz = 0, lastAsk = 0;
+      Pose c;
+      if (now - g_setupSince > 60.0)
+      {
+         CancelSetup("the controller was not tracked within 60 s");
+         return;
+      }
+      if (!CtLocate(time, c))
+      {
+         still = 0;
+         if (now - lastBuzz > 1.5)
+         {
+            lastBuzz = now;
+            CtBuzz(session);
+         }
+         if (now - lastAsk > 2.0 && !NoticeActive())
+         {
+            lastAsk = now;
+            Notice(kYellow, 2.5, L"Setup 1/3: controller not tracked. Look at it - tap it if it sleeps. F7: cancel.");
+         }
+         return;
+      }
+      if (still == 0 || len(sub(c.p, first)) > 0.005f)
+      {
+         first = c.p;
+         still = now;
+         return;
+      }
+      if (now - still >= 1.0)
+      {
+         g_setup = Setup::Measure;
+         g_setupMeasured = false;
+         StartMeasurement(true, false);
+         Notice(kCyan, 4, L"Setup 1/3: measuring the controller - hold still.");
+      }
+      return;
+   }
+   if (g_setup == Setup::Measure)
+   {
+      if (!g_setupMeasured)
+         return;
+      g_setupMeasured = false;
+      if (!g_setupOk)
+      {
+         Log("SETUP measurement failed: %s - waiting for the controller again", g_setupWhy.c_str());
+         PlaySoundAsync(Sound::Error);
+         Notice(kRed, 5, L"Setup: measurement failed (controller moved or not seen). Trying again - look at the controller.");
+         g_setup = Setup::Detect;
+         g_setupSince = now;
+         return;
+      }
+      SetupApply(time, now);
+      return;
+   }
+   // Tune
+   if (g_setupFinishRequest)
+   {
+      g_setupFinishRequest = false;
+      FinishSetup();
+      return;
+   }
+   g_checkOn = true;
+   static double lastNote = 0;
+   if (now - lastNote > 1.0 && !NoticeActive())
+   {
+      lastNote = now;
+      wchar_t b[400];
+      wchar_t ring[80] = L"controller not tracked";
+      if (g_ringOffCm >= 0)
+         swprintf(ring, 80, L"controller %.1f cm / %.1f\u00b0 from its stand ring", g_ringOffCm, g_ringOffDeg);
+      swprintf(b, 400, L"Setup 3/3: does the wireframe sit on the real cabinet? (%ls)\nRight grip: move the wireframe, trigger: move the table. F7 %.0f s: place it from your view.\nF7 or F8: save.",
+         ring, g_cfg.learnSeconds);
+      Notice(kCyan, 1.5, b);
+   }
+}
+
 static void TickCheckKey(XrSession session, XrTime time, double now)
 {
+   TickSetup(session, time, now);
    TickPendingReset(time, now);
    TickNudge(now);
    const bool down = KeyDown(g_cfg.checkKey) || JoyDown(g_cfg.joyCheckButton);
@@ -2073,18 +2368,28 @@ static void TickCheckKey(XrSession session, XrTime time, double now)
    if (down && !g_checkLearnDone)
    {
       const double held = now - g_checkDownAt;
-      if (held >= 1.0)
+      const bool setup = g_cfg.fitLockbar && g_setup == Setup::Off;
+      if (held >= 1.0 && (g_setup == Setup::Off || g_setup == Setup::Tune))
       {
          wchar_t b[220];
-         swprintf(b, 220, L"Placing the wireframe at the controller in %.1f s - stand centered in front of the cabinet and look at the controller",
+         swprintf(b, 220, setup ? L"Starting the setup in %.1f s - stand centered in front of the cabinet and look at the controller"
+                                : L"Placing the wireframe at the controller in %.1f s - stand centered in front of the cabinet and look at the controller",
             std::max(0.0, g_cfg.learnSeconds - held));
          g_learnStatus = b;
+         Notice(kCyan, 0.5, b); // also for players without the debug panel
       }
       if (held >= g_cfg.learnSeconds)
       {
          g_checkLearnDone = true;
          g_learnStatus.clear();
-         LockbarFromController(time);
+         if (setup)
+            StartSetup(now);
+         else if (g_setup == Setup::Off || g_setup == Setup::Tune)
+         {
+            LockbarFromController(time);
+            if (g_setup == Setup::Tune)
+               RefitNow(); // the table follows the wireframe while setting up
+         }
          g_checkOn = true;
          g_checkLastRead = -100;
       }
@@ -2095,7 +2400,14 @@ static void TickCheckKey(XrSession session, XrTime time, double now)
          DbgEvent(kGrey, L"Placing the wireframe cancelled");
       g_learnStatus.clear();
    }
-   if (!down && g_checkKeyDown && !g_checkLearnDone && now - g_checkDownAt < 1.0)
+   if (!down && g_checkKeyDown && !g_checkLearnDone && now - g_checkDownAt < 1.0 && g_setup != Setup::Off)
+   {
+      if (g_setup == Setup::Tune)
+         FinishSetup();
+      else
+         CancelSetup("F7 pressed");
+   }
+   else if (!down && g_checkKeyDown && !g_checkLearnDone && now - g_checkDownAt < 1.0)
    {
       g_checkOn = !g_checkOn;
       Log("Check windows %s", g_checkOn ? "ON" : "OFF");
@@ -2333,8 +2645,11 @@ static int CheckTick(XrSession session, XrTime time, XrCompositionLayerPassthrou
          Log("Check windows anchored to the %s lockbar", real ? "learned real" : "VPX nominal");
       }
       wchar_t b[260];
-      if (real)
-         swprintf(b, 260, L"Wireframe at the controller (F7 off, F7 %.0f s = place again). Ctrl + keys: wireframe, Ctrl+Alt + keys: this table only",
+      if (real && g_setup == Setup::Tune)
+         swprintf(b, 260, L"Setup: F7 or F8 = save, F7 %.0f s = place the wireframe from your view. Ctrl + keys: wireframe, Ctrl+Alt + keys: this table only",
+            g_cfg.learnSeconds);
+      else if (real)
+         swprintf(b, 260, L"Wireframe at the controller (F7 off, F7 %.0f s = setup). Ctrl + keys: wireframe, Ctrl+Alt + keys: this table only",
             g_cfg.learnSeconds);
       else if (g_cfg.checkAnchor != 0 && g_rlb.valid)
          swprintf(b, 260, L"Wireframe belongs to a missing controller position - windows at the VPX lockbar. Place again: hold F7 for %.0f s",
@@ -2598,6 +2913,180 @@ static int CabTick(XrSession session, XrTime time, XrCompositionLayerQuad quads[
 // Hooked OpenXR functions
 
 #include "controller.h"
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Controller rings (with the wireframe): where the stand should hold the controller, and where it really is.
+// One texture with four tiles: white = stand, green = controller in its stand, red = it is not, grey = not tracked.
+
+static constexpr int kRingTex = 256, kRingTiles = 4;
+static XrSwapchain g_ringSwapchain = XR_NULL_HANDLE;
+static bool g_ringReady = false, g_ringFailed = false;
+
+static void RingDestroy()
+{
+   if (g_ringSwapchain != XR_NULL_HANDLE && next_xrDestroySwapchain)
+      next_xrDestroySwapchain(g_ringSwapchain);
+   g_ringSwapchain = XR_NULL_HANDLE;
+   g_ringReady = g_ringFailed = false;
+}
+
+static bool RingCreate(XrSession session)
+{
+   if (g_ringReady)
+      return true;
+   if (g_ringFailed || !g_d3dDevice || !next_xrCreateSwapchain || !next_xrEnumerateSwapchainFormats)
+      return false;
+   g_ringFailed = true;
+   uint32_t n = 0;
+   next_xrEnumerateSwapchainFormats(session, 0, &n, nullptr);
+   std::vector<int64_t> formats(n);
+   next_xrEnumerateSwapchainFormats(session, n, &n, formats.data());
+   int64_t fmt = 0;
+   for (int64_t w : { (int64_t)DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, (int64_t)DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, (int64_t)DXGI_FORMAT_R8G8B8A8_UNORM, (int64_t)DXGI_FORMAT_B8G8R8A8_UNORM })
+   {
+      for (int64_t f : formats)
+         if (f == w)
+            fmt = w;
+      if (fmt)
+         break;
+   }
+   if (!fmt)
+      return false;
+   const bool rb = fmt == DXGI_FORMAT_R8G8B8A8_UNORM_SRGB || fmt == DXGI_FORMAT_R8G8B8A8_UNORM;
+   XrSwapchainCreateInfo ci { XR_TYPE_SWAPCHAIN_CREATE_INFO };
+   ci.usageFlags = XR_SWAPCHAIN_USAGE_SAMPLED_BIT | XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT | XR_SWAPCHAIN_USAGE_TRANSFER_DST_BIT;
+   ci.format = fmt;
+   ci.sampleCount = 1;
+   ci.width = kRingTex * kRingTiles;
+   ci.height = kRingTex;
+   ci.faceCount = 1;
+   ci.arraySize = 1;
+   ci.mipCount = 1;
+   if (XR_FAILED(next_xrCreateSwapchain(session, &ci, &g_ringSwapchain)))
+   {
+      Log("Controller rings: xrCreateSwapchain failed");
+      g_ringSwapchain = XR_NULL_HANDLE;
+      return false;
+   }
+   n = 0;
+   next_xrEnumerateSwapchainImages(g_ringSwapchain, 0, &n, nullptr);
+   std::vector<XrSwapchainImageD3D11KHR> imgs(n, XrSwapchainImageD3D11KHR { XR_TYPE_SWAPCHAIN_IMAGE_D3D11_KHR });
+   if (n == 0 || XR_FAILED(next_xrEnumerateSwapchainImages(g_ringSwapchain, n, &n, (XrSwapchainImageBaseHeader*)imgs.data())))
+      return false;
+   // ring with a tick towards the controller's heading (texture top) and a small center dot
+   const int texW = kRingTex * kRingTiles;
+   std::vector<uint32_t> px((size_t)texW * kRingTex, 0);
+   static const uint32_t rgb[kRingTiles][3] = { { 235, 235, 235 }, { 90, 255, 110 }, { 255, 90, 80 }, { 150, 150, 150 } };
+   const float m = kRingTex / 2.f, outer = kRingTex * 0.48f, inner = kRingTex * 0.42f;
+   for (int t = 0; t < kRingTiles; t++)
+   {
+      const uint32_t* c = rgb[t];
+      const uint32_t col = rb ? (c[0] | (c[1] << 8) | (c[2] << 16) | 0xFF000000u) : (c[2] | (c[1] << 8) | (c[0] << 16) | 0xFF000000u);
+      for (int y = 0; y < kRingTex; y++)
+         for (int x = 0; x < kRingTex; x++)
+         {
+            const float dx = x + 0.5f - m, dy = y + 0.5f - m, r = std::sqrt(dx * dx + dy * dy);
+            const bool ring = r <= outer && r >= inner;
+            const bool tick = std::fabs(dx) <= kRingTex * 0.02f && dy < 0 && r >= kRingTex * 0.22f && r <= outer;
+            const bool dot = r <= kRingTex * 0.04f;
+            if (ring || tick || dot)
+               px[(size_t)y * texW + t * kRingTex + x] = col;
+         }
+   }
+   for (uint32_t i = 0; i < n; i++)
+   {
+      uint32_t idx = 0;
+      XrSwapchainImageAcquireInfo ai { XR_TYPE_SWAPCHAIN_IMAGE_ACQUIRE_INFO };
+      if (XR_FAILED(next_xrAcquireSwapchainImage(g_ringSwapchain, &ai, &idx)) || idx >= n)
+         return false;
+      XrSwapchainImageWaitInfo wi { XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO };
+      wi.timeout = XR_INFINITE_DURATION;
+      if (XR_SUCCEEDED(next_xrWaitSwapchainImage(g_ringSwapchain, &wi)))
+      {
+         ID3D11DeviceContext* ctx = nullptr;
+         g_d3dDevice->GetImmediateContext(&ctx);
+         if (ctx)
+         {
+            ID3D11Multithread* mt = nullptr;
+            ctx->QueryInterface(kIID_ID3D11Multithread, (void**)&mt);
+            if (mt)
+               mt->Enter();
+            ctx->UpdateSubresource(imgs[idx].texture, 0, nullptr, px.data(), texW * 4, 0);
+            if (mt)
+            {
+               mt->Leave();
+               mt->Release();
+            }
+            ctx->Release();
+         }
+      }
+      XrSwapchainImageReleaseInfo ri { XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO };
+      next_xrReleaseSwapchainImage(g_ringSwapchain, &ri);
+   }
+   g_ringReady = true;
+   g_ringFailed = false;
+   Log("Controller rings ready");
+   return true;
+}
+
+// the controller's heading, as the measurement takes it (see CtSamples)
+static float CtHeading(const Quat& q)
+{
+   Vec3 a = qrot(q, { 1, 0, 0 });
+   if (a.x * a.x + a.z * a.z < 0.25f)
+      a = qrot(q, { 0, 0, 1 });
+   return std::atan2(-a.z, a.x);
+}
+
+// returns the number of ring quads written (0..2); raw space
+static int RingTick(XrSession session, XrTime time, XrCompositionLayerQuad quads[2])
+{
+   g_ringOffCm = -1;
+   if (!g_checkOn || g_cfg.standRingCm <= 0.f || g_measureSpace == XR_NULL_HANDLE || !RingCreate(session))
+      return 0;
+   const Quat flat { -0.70710678f, 0.f, 0.f, 0.70710678f }; // quad normal +Z -> up, texture top -> -Z (the heading tick)
+   const float size = g_cfg.standRingCm / 100.f;
+   auto quad = [&](XrCompositionLayerQuad& q, int tile, Vec3 p, float yaw)
+   {
+      q = { XR_TYPE_COMPOSITION_LAYER_QUAD };
+      q.layerFlags = XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT;
+      q.space = g_measureSpace;
+      q.eyeVisibility = XR_EYE_VISIBILITY_BOTH;
+      q.subImage.swapchain = g_ringSwapchain;
+      q.subImage.imageRect = { { tile * kRingTex, 0 }, { kRingTex, kRingTex } };
+      q.pose = toXr(Pose { qmul(yawQuat(yaw), flat), p });
+      q.size = { size, size };
+   };
+   int n = 0;
+   bool haveStand = false;
+   Pose stand;
+   {
+      std::lock_guard lock(g_mutex);
+      if (g_ref.valid)
+      {
+         stand = compose(inverse(g_D), g_ref.A0); // where the controller has to be for the current correction
+         haveStand = true;
+      }
+   }
+   if (haveStand)
+      quad(quads[n++], 0, stand.p, quatYaw(stand.q));
+   Pose c;
+   const bool tracked = CtLocate(time, c);
+   if (!tracked && (g_ctLastAt == 0 || g_ctLastAt < g_trackingResetAt))
+      return n;
+   if (!tracked)
+      c = g_ctLast;
+   const float yaw = CtHeading(c.q);
+   int tile = 3;
+   if (tracked && haveStand)
+   {
+      g_ringOffCm = len(sub(c.p, stand.p)) * 100.f;
+      g_ringOffDeg = std::fabs(std::remainder(yaw - quatYaw(stand.q), 6.2831853f)) * RAD2DEG;
+      tile = g_ringOffCm <= 1.f && g_ringOffDeg <= 2.f ? 1 : 2;
+   }
+   quad(quads[n++], tile, c.p, yaw);
+   return n;
+}
 
 static XrResult XRAPI_CALL Hook_xrGetSystem(XrInstance instance, const XrSystemGetInfo* info, XrSystemId* systemId)
 {
@@ -2870,9 +3359,11 @@ static XrResult XRAPI_CALL Hook_xrEndFrame(XrSession session, const XrFrameEndIn
    const int crossCount = CheckTick(session, info->displayTime, ptLayer, crossQuads, ptActive);
    XrCompositionLayerQuad cabQuads[cab::kFaces];
    const int cabCount = CabTick(session, info->displayTime, cabQuads);
+   XrCompositionLayerQuad ringQuads[2];
+   const int ringCount = RingTick(session, info->displayTime, ringQuads);
    const Pose D = Dcopy();
    const bool correct = !isIdentity(D);
-   if (!panel && !ptActive && crossCount == 0 && (info->layerCount == 0 || !correct))
+   if (!panel && !ptActive && crossCount == 0 && cabCount == 0 && ringCount == 0 && (info->layerCount == 0 || !correct))
       return next_xrEndFrame(session, info);
 
    // Submitted poses are expressed in the corrected space: convert them back to raw (inverse(D) * pose)
@@ -2930,7 +3421,9 @@ static XrResult XRAPI_CALL Hook_xrEndFrame(XrSession session, const XrFrameEndIn
       layers.push_back((const XrCompositionLayerBaseHeader*)&cabQuads[i]);
    for (int i = 0; i < crossCount; i++)
       layers.push_back((const XrCompositionLayerBaseHeader*)&crossQuads[i]);
-   if (panel && (ptActive || crossCount > 0 || cabCount > 0))
+   for (int i = 0; i < ringCount; i++)
+      layers.push_back((const XrCompositionLayerBaseHeader*)&ringQuads[i]);
+   if (panel && (ptActive || crossCount > 0 || cabCount > 0 || ringCount > 0))
    {
       // keep the info panel on top
       auto it = std::find(layers.begin(), layers.end(), (const XrCompositionLayerBaseHeader*)&panelLayer);
@@ -2949,6 +3442,8 @@ static XrResult XRAPI_CALL Hook_xrEndFrame(XrSession session, const XrFrameEndIn
    };
    for (int i = 0; i < crossCount; i++)
       drop(&crossQuads[i]);
+   for (int i = 0; i < ringCount; i++)
+      drop(&ringQuads[i]); // the stand ring before the live one
    for (int i = 0; i < cabCount; i++)
       drop(&cabQuads[i]);
    XrFrameEndInfo copy = *info;

@@ -6,6 +6,22 @@ All notable changes to CabAlign are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Guided setup: holding F7 for 3 s finds the controller (wakes it, waits until it lies still), measures it and
+  stores it as the new base, puts the table onto the wireframe and lets you fine-tune it; F7 or F8 saves. Single
+  table positions of the old base are dropped, fine adjustments and per-table offsets are kept.
+- Controller rings with the wireframe: a white ring where the stand should hold the controller and a live ring on
+  the real controller, green when they match (1 cm, 2°), red when not, gray while it is not tracked.
+  `StandRingCm` sets their size.
+- The info panel shows whether a stand tilt is stored and the setup step.
+
+### Changed
+- Whether the controller is in its stand is decided by its tilt (`StandTiltDeg`, default 5°), stored by the setup,
+  F9 or the first successful F8. Its height in the tracking space no longer blocks F8, so a floor or boundary reset
+  of the Quest is simply corrected. Without a stored tilt the 15 cm height rule still applies.
+- Every alignment logs the controller height (measured, stored, difference) and, with a stored stand tilt, how
+  far the tilt differs.
+
 ### Fixed
 - The lockbar of the wireframe is tilted like the side rails (`CabRailAngleDeg`) instead of lying level; its check
   windows follow. `CabLockbarDepthCm` is measured along the slope.

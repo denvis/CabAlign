@@ -247,6 +247,8 @@ static void CtSamples(XrTime time, std::vector<Vec3>& left, std::vector<Vec3>& r
    const Vec3 half = scale({ a.x / n, 0, a.z / n }, kCtWidth / 2);
    left.push_back(sub(c.p, half));
    right.push_back(add(c.p, half));
+   // the same heading as the measured pose (see EvaluateSamples), so what is left is the tilt in the stand
+   g_tiltSamples.push_back(qmul(qconj(yawQuat(std::atan2(-a.z, a.x))), c.q));
 }
 
 // ---- grabbing with the right controller (check windows on) ----

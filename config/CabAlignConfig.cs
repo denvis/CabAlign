@@ -147,6 +147,7 @@ namespace CabAlignConfig
          F("SettleSeconds", "Wait before measuring (s)", 1, 0, 5, 1, "After the key press.");
          F("SampleSeconds", "Measuring time (s)", 1.5, 0.3, 10, 1, "The controller pose is averaged over this time.");
          F("MaxSpreadCm", "Max. jitter (cm)", 1, 0.1, 10, 1, "A measurement is discarded if the controller jitters more.");
+         F("StandTiltDeg", "Stand tilt tolerance (degrees)", 5, 0.5, 45, 1, "F8 only aligns when the controller is tilted as stored by the setup (in its stand).");
 
          Tab("Cabinet");
          Group("Wireframe");
@@ -194,6 +195,7 @@ namespace CabAlignConfig
          F("FrontOutCm", "Front windows in front of VPX lockbar (cm)", 3, 0, 30, 1, "Only when the windows sit on the VPX lockbar.");
          F("CabWindowCm", "Window around each button (cm)", 6, 0, 30, 1, "0 = off.");
          F("CabLineCm", "Wireframe line width (cm)", 0.3, 0.05, 3, 2, "");
+         F("StandRingCm", "Controller rings (cm)", 10, 0, 40, 1, "Diameter of the stand and live rings at the controller. 0 = off.");
          Group("Launcher and menu (F12)");
          B("UiAnchor", "Show at a fixed place at the cabinet", true, "Instead of following your view.");
          B("UiOnModel", "Fixed to the wireframe", true, "Off = at the position saved with F6.");

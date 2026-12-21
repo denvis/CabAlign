@@ -96,28 +96,35 @@ All entries are listed under [Cabinet dimensions](#cabinet-dimensions). Changes 
 VPX. The values don't have to be perfect: the final fit is done visually in step 6.
 
 ## 6. First setup in VR
-Do this once, and again whenever the controller has been moved.
+Do this once, and again whenever the controller or its stand has been moved. **Holding F7 for 3 seconds starts a
+guided setup**; the headset tells you each step.
 
 1. **Start VPX and load any table.**
 2. **Stand centered in front of the cabinet** in your normal playing position.
-3. **Look at the mounted controller and hold F7 for 3 seconds.** The headset shows
-   "Wireframe placed at the controller. Now press F8." The colored wireframe and the check
-   windows appear. The wireframe is oriented along your view direction, so look straight ahead at the cabinet.
-4. **Fit the wireframe onto the real cabinet.** Look through the passthrough windows: you see the real lockbar and
-   buttons, the yellow/green lines should lie exactly on their edges.
+3. **Look at the mounted controller and hold F7 for 3 seconds.** One beep: the setup has started, the wireframe
+   and the controller rings appear (see [Controller rings](#controller-rings)).
+4. **Setup 1/3 – finding the controller.** CabAlign buzzes the controller to wake it and waits until it is
+   tracked and lying still, then measures it (hold still for about 3 s). Tap it if it stays asleep. F7 cancels;
+   nothing is changed until the measurement has succeeded.
+5. **Setup 2/3 – new base.** Three rising tones: the controller as it lies in its stand now is the new base,
+   including its height and how the stand tilts it. The table jumps onto the wireframe. A wireframe placed earlier
+   stays where it is in the room; without one it is placed in front of the controller, oriented along your view
+   direction, so look straight ahead at the cabinet.
+6. **Setup 3/3 – fit the wireframe onto the real cabinet.** Look through the passthrough windows: you see the real
+   lockbar and buttons, the yellow/green lines should lie exactly on their edges.
    - Coarse: hold the **grip** of the right controller and move the wireframe with your hand. **B** switches
      between fine (1:5) and coarse (1:1), pressing the **stick** locks the movement to one axis, **A** undoes the
      last grab.
    - Fine: **Ctrl + arrow keys / Page Up / Page Down / Home / End** (1 mm or 0.1° per press, with Shift 1 cm or
      1°). See [Fine adjustment](#cabinet-wireframe) for the full key list.
+   - Far off? Hold **F7 for 3 s** again: the wireframe is placed anew in front of the controller.
    - Check from several angles: the lockbar first (front edge and height), then rotation (both ends), then the
      buttons for the width.
-   Everything is saved automatically when you release a key or the grip.
-5. **Press F8.** The table jumps so that its lockbar sits on the wireframe. Two tones and
-   "Table aligned to the lockbar." confirm it.
-6. **Press F7 briefly** to hide the wireframe and windows.
+7. **Press F7 briefly (or F8) to save.** Two rising tones, "Setup saved.", the wireframe disappears.
 
-Setup is done. From now on the controller is the reference for every table.
+Setup is done. From now on the controller is the reference for every table. Your fine adjustments and per-table
+offsets are kept by a new setup; positions saved for single tables with F9 are dropped, because they belong to the
+old base.
 
 ## 7. Playing
 - **Starting a table:** CabAlign aligns it automatically as soon as it sees the controller (two tones). If the
@@ -149,8 +156,13 @@ table settings ("Table Y/Z Offset") are not needed for this.
   Tap it; CabAlign carries on by itself.
 - **Controller moved or remounted:** put it back on its marks if possible. Otherwise repeat
   [First setup](#6-first-setup-in-vr) from step 2. Your fine adjustments and per-table offsets are kept.
-  If the controller is more than 15 cm higher or lower than before, CabAlign refuses to align. A sideways shift is
-  **not** detected, the table would then be off by the same amount.
+- **Is the controller in its stand?** The setup stores how the stand tilts the controller. F8 only aligns when the
+  controller is tilted the same way (within `StandTiltDeg`, 5°), so a controller in your hand is not taken for the
+  cabinet. Its height does not matter: the Quest changes the height of its tracking space whenever the floor or the
+  boundary is set again, and F8 simply corrects that. A controller moved within its stand (same tilt) is **not**
+  detected; the [controller rings](#controller-rings) show it.
+- **Older setups** have no stand tilt yet. Until it is stored (by the setup, F9, or the next
+  successful F8), the old rule applies: more than 15 cm higher or lower than stored and CabAlign refuses to align.
 - **Batteries changed:** nothing to do, as long as the controller goes back to the same spot.
 - **Start over completely:** quit VPX, delete `CabAlign.dat`, do the first setup again.
 
@@ -158,9 +170,10 @@ table settings ("Table Y/Z Offset") are not needed for this.
 | Problem | Cause / solution |
 |---|---|
 | Nothing happens, no wireframe on F7 | Layer not registered or disabled: check the registry value (step 2) and that `CabAlign.log` is written. |
-| "Alignment not possible. Is the left controller in its place?" | Controller not tracked or moved by more than 15 cm in height. Look at it, tap it, check its mount. |
+| "Alignment not possible. Is the left controller in its stand?" | It is tilted differently than stored (not in its stand), or, without a stored stand tilt, more than 15 cm higher or lower. `CabAlign.log` shows the tilt and height difference. If it is in its stand: hold F7 for 3 s and run the setup. |
 | "No position yet: …" | No controller position saved yet. Do the [first setup](#6-first-setup-in-vr). |
 | Old setup with QR codes or hands | Their saved positions are dropped automatically on the next start; the wireframe stays where it was. Do the [first setup](#6-first-setup-in-vr) from step 3. |
+| "Setup cancelled - nothing was changed." | The controller was not tracked within 60 s, or F7 was pressed during steps 1/3. Tap it, check the battery, start again. |
 | "Reset not possible: look forward at the cabinet." | F7 3 s needs you to look toward the cabinet. Stand in front of it and look at the controller. |
 | "Reset cancelled: controller was not tracked." | The controller didn't wake up. Tap it, check the battery, try again. |
 | Only yellow frames, no see-through | Passthrough over Link is off: enable it in the Meta Quest Link app (step 3). |
@@ -196,8 +209,8 @@ To build it: `config\build_config.bat` (uses the C# compiler that ships with Win
 | Key | Effect |
 |---|---|
 | F8 | align the table (never saves anything, safe for players) |
-| F7 short | check windows and wireframe on/off |
-| F7 hold 3 s | place the wireframe at the controller |
+| F7 short | check windows and wireframe on/off; during the setup: save (step 3/3) or cancel (step 1/3) |
+| F7 hold 3 s | start the setup (with `AlignToLockbar=0`: place the wireframe at the controller); during step 3/3: place the wireframe anew |
 | F9 hold 3 s | save the current position (only needed with `AlignToLockbar=0`) |
 | F6 short / hold 3 s | save / forget the launcher viewpoint (see below) |
 
@@ -209,7 +222,7 @@ Windows' "Game Controllers" dialog (0 = off):
 | Entry | Acts like |
 |---|---|
 | `JoystickAlignButton` | F8: align |
-| `JoystickCheckButton` | F7: short = check windows on/off, hold 3 s = wireframe to the controller |
+| `JoystickCheckButton` | F7: short = check windows on/off, hold 3 s = setup |
 | `JoystickButton` | F9: short = align, hold 3 s = save the position |
 
 The keyboard keys keep working alongside.
@@ -237,8 +250,8 @@ the lines sit on the real edges. Each press is 1 mm (or 0.1 degrees); with **Shi
 | J / L | roll: left down / right down |
 | Insert / Delete | wider / narrower |
 
-Saved to `CabAlign.ini` on release (`LockbarAdjust...`). Fine adjustments are kept when the wireframe is reset
-with F7 3 s.
+Saved to `CabAlign.ini` on release (`LockbarAdjust...`). Fine adjustments are kept by the setup and when the
+wireframe is placed anew.
 
 **Per-table offset:** Some tables are built differently and sit slightly off the wireframe. With the windows on,
 **Ctrl+Alt** + arrow keys / Page Up/Down / Home/End (or U/O) move only the loaded table relative to the
@@ -252,6 +265,17 @@ wireframe, visible immediately; add Shift for 1 cm steps. The offset is saved fo
 - **B:** fine (1:5, default) / coarse (1:1). **A:** undo last grab.
 - **Press stick:** free / sideways only / height only / forward-back only / rotate only (cabinet axes).
 Saved on release.
+
+### Controller rings
+With the wireframe, two rings lie flat at the measuring point of the left controller (its grip pose, inside the
+handle), each with a tick pointing along the controller's heading:
+- **White:** where the controller has to be for the current alignment – the stand, as the wireframe sees it.
+- **Second ring:** the real controller, live. **Green** when it is within 1 cm and 2° of the white ring,
+  **red** when not, **gray** while it is not tracked (last known position).
+
+Before F8 the gap between the rings shows how far the tracking has shifted; after F8 they lie on each other. If
+they still don't, the controller is not lying in its stand the way it was during the setup. During setup step 3/3
+the headset also shows the distance. `StandRingCm` sets the ring diameter (default 10, 0 = off).
 
 ### Cabinet dimensions
 All in `CabAlign.ini` (cm, effective on the next VPX start). Reference point is the
@@ -318,14 +342,15 @@ Holding F6 for 3 s forgets it. The viewpoint is ignored if you stand more than `
 
 ## Info panel in the headset
 With `Debug=1` a panel appears at the bottom of the field of view. It shows whether a reference is saved,
-whether alignment has happened this session, the **next step** to finish the setup, and the latest messages
+whether a stand tilt is stored, whether alignment has happened this session, the setup step while it runs, the
+**next step** to finish the setup, and the latest messages
 (e.g. "ALIGNED …" or "ERROR …" with the reason). It appears for 12 seconds after each event and stays visible
 while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 
 ## Files
 - `CabAlign.ini` – settings (keys, cabinet dimensions, fine adjustments); edit it with `CabAlignConfig.exe`
 - `CabAlignConfig.exe` – settings window, built from `config/` with `config\build_config.bat`
-- `CabAlign.dat` – saved reference, wireframe position and per-table offsets (delete = reset everything);
+- `CabAlign.dat` – saved reference, stand tilt, wireframe position and per-table offsets (delete = reset everything);
   not under version control
 - `CabAlign.log` – log; not under version control. `ControllerTest=1` additionally logs the controller pose.
 - `CabAlign.json` – OpenXR API layer manifest

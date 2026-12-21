@@ -2,6 +2,10 @@
 
 # CabAlign – Cabinet alignment for VPX (Quest 3)
 
+[![CabAlign explainer video on YouTube](docs/thumbnail.png)](https://www.youtube.com/watch?v=6QhDW-kEnEk)
+
+*Click the picture to watch the explainer video on YouTube (38 s).*
+
 [![CabAlign in action: the wireframe snaps onto the real cabinet, then the table is aligned to it](docs/demo.gif)](docs/demo.mp4)
 
 *Click the animation for the full-quality video (MP4, 17 s).*
@@ -392,3 +396,11 @@ Third-party parts:
 - The C++ runtime of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) is linked into `CabAlign.dll`
   (LLVM's Apache-2.0 with LLVM Exception and mingw-w64's runtime licenses; neither asks for anything when it is
   part of a compiled program).
+- The explainer video (`docs/cabalign.mp4`, `docs/video.blend`) uses
+  ["Oculus Quest 3"](https://sketchfab.com/3d-models/oculus-quest-3-f4b794fc21784cd2a78392af05e0b597) by
+  [AVILOV](https://sketchfab.com/avilov), licensed under
+  [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). Changes: scaled, posed and animated; the
+  controller next to the headset is hidden.
+- The pinball cabinet in the video is built from the
+  [PinCab Template Toolkit](https://vpuniverse.com/files/file/6349-pincab-template-toolkit/) by Sixtoe
+  (VPUniverse, "Permission to Mod"), based on models by 3rdaxis and Flupper.

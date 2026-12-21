@@ -55,7 +55,7 @@ CabAlign is controlled with a keyboard (or a joystick button) connected to the c
    ```
    Value `0` = active, `1` = disabled. Deleting the value removes the layer completely.
 3. Start VPX once in VR, then quit. `CabAlign.log` must now exist and contain a line like
-   `---- CabAlign 1.1.0 loaded into ...VPinballX...`. If not, the layer is not registered correctly.
+   `---- CabAlign 1.2.0 loaded into ...VPinballX...`. If not, the layer is not registered correctly.
 
 CabAlign only becomes active in programs whose name starts with `VPinballX` (`Process=` in the ini), other
 OpenXR apps are not affected.

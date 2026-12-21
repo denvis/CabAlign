@@ -25,7 +25,7 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyDescription("Settings and setup for CabAlign, the VPX cabinet alignment layer")]
 [assembly: System.Reflection.AssemblyCompany("Dennis Panzner (denvis)")]
 [assembly: System.Reflection.AssemblyCopyright("Copyright (c) 2026 Dennis Panzner (denvis), MIT License")]
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
 
 namespace CabAlignConfig
 {

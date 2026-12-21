@@ -6,6 +6,8 @@ All notable changes to CabAlign are listed here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-21
+
 ### Added
 - Guided setup: holding F7 for 3 s finds the controller (wakes it, waits until it lies still), measures it and
   stores it as the new base, puts the table onto the wireframe and lets you fine-tune it; F7 or F8 saves. Single
@@ -25,6 +27,11 @@ All notable changes to CabAlign are listed here. The format follows
 ### Fixed
 - The lockbar of the wireframe is tilted like the side rails (`CabRailAngleDeg`) instead of lying level; its check
   windows follow. `CabLockbarDepthCm` is measured along the slope.
+
+### Upgrading from 1.1.0
+- `CabAlign.dat` keeps its format and gains a `stand` line. Until the stand tilt is stored, F8 still refuses to
+  align when the controller is more than 15 cm higher or lower than stored. Put the controller in its stand and
+  hold F7 for 3 s once to run the setup; afterwards the tilt decides.
 
 ## [1.1.0] - 2026-12-18
 
@@ -83,5 +90,6 @@ cabinet on Meta Quest 3 (via Link), using the left Touch controller mounted on t
   is kept (converted to an absolute position if it belonged to a dropped reference). Do the first setup from
   step 3 of the README (F7 3 s, then F8) if CabAlign asks for it.
 
+[1.2.0]: https://github.com/denvis/CabAlign/releases/tag/v1.2.0
 [1.1.0]: https://github.com/denvis/CabAlign/releases/tag/v1.1.0
 [1.0.0]: https://github.com/denvis/CabAlign/releases/tag/v1.0.0

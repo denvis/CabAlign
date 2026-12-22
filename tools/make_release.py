@@ -17,7 +17,9 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 FILES = ["CabAlign.dll", "CabAlign.json", "CabAlignConfig.exe", "README.md", "CHANGELOG.md", "LICENSE",
-         "docs/logo.png", "docs/config-cabinet.png", "docs/wireframe.svg", "docs/side-view.svg", "docs/keys.svg"]
+         "docs/manual.md",
+         "docs/logo.png", "docs/config-cabinet.png", "docs/wireframe.svg", "docs/side-view.svg", "docs/keys.svg",
+         "docs/controller.png"]
 
 # values that belong to one cabinet; the release ships the layer's defaults instead
 NEUTRAL = {"JoystickId": "-1", "JoystickButton": "0", "JoystickAlignButton": "0", "JoystickCheckButton": "0",

@@ -404,3 +404,6 @@ Third-party parts:
 - The pinball cabinet in the video is built from the
   [PinCab Template Toolkit](https://vpuniverse.com/files/file/6349-pincab-template-toolkit/) by Sixtoe
   (VPUniverse, "Permission to Mod"), based on models by 3rdaxis and Flupper.
+- The controller stand in the video is the
+  [Quest 3 controller stand](https://www.printables.com/model/614080-quest3-controller-stand) by
+  [sugamo](https://www.printables.com/@sugamo_415177) (Printables, public domain).

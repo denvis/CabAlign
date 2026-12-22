@@ -168,6 +168,7 @@ dem Hinweis, dass das Modell verändert wurde. Diesen Text in die Videobeschreib
 > https://sketchfab.com/3d-models/oculus-quest-3-f4b794fc21784cd2a78392af05e0b597 – scaled, posed and animated.
 > Pinball cabinet: PinCab Template Toolkit by Sixtoe (https://vpuniverse.com/files/file/6349-pincab-template-toolkit/),
 > based on models by 3rdaxis and Flupper.
+> Controller stand: Quest 3 controller stand by sugamo (https://www.printables.com/model/614080-quest3-controller-stand), public domain.
 > Voice-over, music and sound effects: ElevenLabs.
 
 ## Ausgabe

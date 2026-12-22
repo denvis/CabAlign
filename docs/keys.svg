@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540" role="img" aria-label="CabAlign keys for fine adjustment">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" width="1060" height="600" role="img" aria-label="CabAlign keys for fine adjustment">
 <title>CabAlign keys for fine adjustment</title>
+<style>
+@font-face{font-family:"Inter Tight";font-weight:400;src:url(data:font/woff2;base64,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)}
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(data:font/woff2;base64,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)}
+</style>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2636"/><stop offset="1" stop-color="#0d1420"/></linearGradient>
 <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c9d2dc"/>
@@ -9,133 +13,133 @@
 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6" result="b"/>
 <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<rect width="1040" height="540" rx="14" fill="url(#bg)"/>
-<text x="32.0" y="46.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" fill="url(#chrome)" text-anchor="start" font-weight="bold">Fine adjustment with the keyboard (F7 on)</text>
-<rect x="32" y="56" width="64" height="3" rx="1.5" fill="#33d6e8"/>
-<text x="32.0" y="82.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#93a4b8" text-anchor="start" font-weight="normal">Ctrl + key moves the wireframe, Ctrl + Alt + key moves only the loaded table. Add Shift for 10× steps.</text>
-<text x="176.0" y="288.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="middle" font-weight="bold">Move sideways / forward-back</text>
-<rect x="144" y="314" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="144" y="310" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="150" y="314" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="176.0" y="343.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">↑</text>
-<text x="176.0" y="386.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">away</text>
-<rect x="70" y="408" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="70" y="404" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="76" y="408" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="102.0" y="437.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">←</text>
-<text x="102.0" y="480.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">left</text>
-<rect x="144" y="408" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="144" y="404" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="150" y="408" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="176.0" y="437.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">↓</text>
-<text x="176.0" y="480.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">toward you</text>
-<rect x="218" y="408" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="218" y="404" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="224" y="408" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="250.0" y="437.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">→</text>
-<text x="250.0" y="480.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">right</text>
-<text x="453.0" y="118.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="middle" font-weight="bold">Height, turn, width</text>
-<rect x="340" y="144" width="70" height="52" rx="9" fill="#0a0f17"/>
-<rect x="340" y="140" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="346" y="144" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="375.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Ins</text>
-<text x="375.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">wider</text>
-<rect x="418" y="144" width="70" height="52" rx="9" fill="#0a0f17"/>
-<rect x="418" y="140" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="424" y="144" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="453.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Home</text>
-<text x="453.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn left</text>
-<rect x="496" y="144" width="70" height="52" rx="9" fill="#0a0f17"/>
-<rect x="496" y="140" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="502" y="144" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="531.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">PgUp</text>
-<text x="531.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">up</text>
-<rect x="340" y="238" width="70" height="52" rx="9" fill="#0a0f17"/>
-<rect x="340" y="234" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="346" y="238" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="375.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Del</text>
-<text x="375.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">narrower</text>
-<rect x="418" y="238" width="70" height="52" rx="9" fill="#0a0f17"/>
-<rect x="418" y="234" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="424" y="238" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="453.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">End</text>
-<text x="453.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn right</text>
-<rect x="496" y="238" width="70" height="52" rx="9" fill="#0a0f17"/>
-<rect x="496" y="234" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="502" y="238" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="531.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">PgDn</text>
-<text x="531.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">down</text>
-<text x="758.0" y="118.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="middle" font-weight="bold">Turn and tilt (letters)</text>
-<rect x="640" y="144" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="640" y="140" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="646" y="144" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="672.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">U</text>
-<text x="672.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn left</text>
-<rect x="716" y="144" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="716" y="140" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="722" y="144" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="748.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">I</text>
-<text x="748.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">back down</text>
-<rect x="792" y="144" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="792" y="140" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="798" y="144" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="824.0" y="173.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">O</text>
-<text x="824.0" y="216.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn right</text>
-<rect x="660" y="238" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="660" y="234" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="666" y="238" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="692.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">J</text>
-<text x="692.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">left down</text>
-<rect x="736" y="238" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="736" y="234" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="742" y="238" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="768.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">K</text>
-<text x="768.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">back up</text>
-<rect x="812" y="238" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="812" y="234" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="818" y="238" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="844.0" y="267.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">L</text>
-<text x="844.0" y="310.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">right down</text>
-<text x="340.0" y="358.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="start" font-weight="bold">Modifiers</text>
-<rect x="340" y="376" width="90" height="52" rx="9" fill="#0a0f17"/>
-<rect x="340" y="372" width="90" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
-<rect x="346" y="376" width="78" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="385.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#33d6e8" text-anchor="middle" font-weight="bold">Ctrl</text>
-<text x="385.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">wireframe</text>
-<rect x="440" y="376" width="90" height="52" rx="9" fill="#0a0f17"/>
-<rect x="440" y="372" width="90" height="52" rx="9" fill="url(#key)" stroke="#ffb454" stroke-width="1.6"/>
-<rect x="446" y="376" width="78" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="485.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#ffb454" text-anchor="middle" font-weight="bold">Alt</text>
-<text x="485.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">+ Ctrl: table only</text>
-<rect x="540" y="376" width="100" height="52" rx="9" fill="#0a0f17"/>
-<rect x="540" y="372" width="100" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="546" y="376" width="88" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="590.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">Shift</text>
-<text x="590.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">10× steps</text>
-<text x="340.0" y="488.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="start" font-weight="normal">1 step = 1 mm or 0.1°, with Shift 1 cm or 1°. Saved when you let go.</text>
-<text x="340.0" y="508.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#93a4b8" text-anchor="start" font-weight="normal">Table only (Ctrl+Alt): arrows, PgUp/PgDn, Home/End and U/O; saved per table.</text>
-<text x="700.0" y="358.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#e8edf3" text-anchor="start" font-weight="bold">Function keys</text>
-<rect x="700" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="700" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="706" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="732.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">F6</text>
-<text x="732.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">menu</text>
-<text x="732.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">position</text>
-<rect x="780" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="780" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
-<rect x="786" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="812.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#33d6e8" text-anchor="middle" font-weight="bold">F7</text>
-<text x="812.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">windows</text>
-<text x="812.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">hold: place</text>
-<rect x="860" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="860" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
-<rect x="866" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="892.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#33d6e8" text-anchor="middle" font-weight="bold">F8</text>
-<text x="892.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">align</text>
-<rect x="940" y="376" width="64" height="52" rx="9" fill="#0a0f17"/>
-<rect x="940" y="372" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
-<rect x="946" y="376" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
-<text x="972.0" y="405.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#e8edf3" text-anchor="middle" font-weight="bold">F9</text>
-<text x="972.0" y="448.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">hold:</text>
-<text x="972.0" y="464.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#93a4b8" text-anchor="middle" font-weight="normal">save</text>
+<rect width="1060" height="600" rx="14" fill="url(#bg)"/>
+<text x="32.0" y="50.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="32" fill="url(#chrome)" text-anchor="start" font-weight="bold">Fine adjustment with the keyboard (F7 on)</text>
+<rect x="32" y="64" width="72" height="4" rx="2" fill="#33d6e8"/>
+<text x="32.0" y="96.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#93a4b8" text-anchor="start" font-weight="normal">Ctrl + key moves the wireframe, Ctrl + Alt + key moves only the loaded table. Add Shift for 10× steps.</text>
+<text x="166.0" y="308.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e8edf3" text-anchor="middle" font-weight="bold">Move sideways / forward-back</text>
+<rect x="134" y="334" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="134" y="330" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="140" y="334" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="166.0" y="364.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">↑</text>
+<text x="166.0" y="408.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">away</text>
+<rect x="60" y="428" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="60" y="424" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="66" y="428" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="92.0" y="458.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">←</text>
+<text x="92.0" y="502.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">left</text>
+<rect x="134" y="428" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="134" y="424" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="140" y="428" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="166.0" y="458.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">↓</text>
+<text x="166.0" y="502.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">toward you</text>
+<rect x="208" y="428" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="208" y="424" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="214" y="428" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="240.0" y="458.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">→</text>
+<text x="240.0" y="502.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">right</text>
+<text x="443.0" y="138.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e8edf3" text-anchor="middle" font-weight="bold">Height, turn, width</text>
+<rect x="330" y="164" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="330" y="160" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="336" y="164" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="365.0" y="194.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">Ins</text>
+<text x="365.0" y="238.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">wider</text>
+<rect x="408" y="164" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="408" y="160" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="414" y="164" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="443.0" y="194.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">Home</text>
+<text x="443.0" y="238.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn left</text>
+<rect x="486" y="164" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="486" y="160" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="492" y="164" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="521.0" y="194.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">PgUp</text>
+<text x="521.0" y="238.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">up</text>
+<rect x="330" y="258" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="330" y="254" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="336" y="258" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="365.0" y="288.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">Del</text>
+<text x="365.0" y="332.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">narrower</text>
+<rect x="408" y="258" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="408" y="254" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="414" y="258" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="443.0" y="288.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">End</text>
+<text x="443.0" y="332.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn right</text>
+<rect x="486" y="258" width="70" height="52" rx="9" fill="#0a0f17"/>
+<rect x="486" y="254" width="70" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="492" y="258" width="58" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="521.0" y="288.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">PgDn</text>
+<text x="521.0" y="332.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">down</text>
+<text x="776.0" y="138.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e8edf3" text-anchor="middle" font-weight="bold">Turn and tilt (letters)</text>
+<rect x="650" y="164" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="650" y="160" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="656" y="164" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="682.0" y="194.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">U</text>
+<text x="682.0" y="238.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn left</text>
+<rect x="734" y="164" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="734" y="160" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="740" y="164" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="766.0" y="194.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">I</text>
+<text x="766.0" y="238.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">back down</text>
+<rect x="818" y="164" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="818" y="160" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="824" y="164" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="850.0" y="194.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">O</text>
+<text x="850.0" y="238.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">turn right</text>
+<rect x="670" y="258" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="670" y="254" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="676" y="258" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="702.0" y="288.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">J</text>
+<text x="702.0" y="332.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">left down</text>
+<rect x="754" y="258" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="754" y="254" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="760" y="258" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="786.0" y="288.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">K</text>
+<text x="786.0" y="332.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">back up</text>
+<rect x="838" y="258" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="838" y="254" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="844" y="258" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="870.0" y="288.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">L</text>
+<text x="870.0" y="332.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">right down</text>
+<text x="330.0" y="378.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e8edf3" text-anchor="start" font-weight="bold">Modifiers</text>
+<rect x="330" y="396" width="90" height="52" rx="9" fill="#0a0f17"/>
+<rect x="330" y="392" width="90" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
+<rect x="336" y="396" width="78" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="375.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#33d6e8" text-anchor="middle" font-weight="bold">Ctrl</text>
+<text x="375.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">wireframe</text>
+<rect x="440" y="396" width="90" height="52" rx="9" fill="#0a0f17"/>
+<rect x="440" y="392" width="90" height="52" rx="9" fill="url(#key)" stroke="#ffb454" stroke-width="1.6"/>
+<rect x="446" y="396" width="78" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="485.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#ffb454" text-anchor="middle" font-weight="bold">Alt</text>
+<text x="485.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">+ Ctrl: table only</text>
+<rect x="550" y="396" width="100" height="52" rx="9" fill="#0a0f17"/>
+<rect x="550" y="392" width="100" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="556" y="396" width="88" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="600.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">Shift</text>
+<text x="600.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">10× steps</text>
+<text x="32.0" y="544.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#93a4b8" text-anchor="start" font-weight="normal">1 step = 1 mm or 0.1°, with Shift 1 cm or 1°. Saved when you let go.</text>
+<text x="32.0" y="568.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#93a4b8" text-anchor="start" font-weight="normal">Table only (Ctrl+Alt): arrows, PgUp/PgDn, Home/End and U/O; saved per table.</text>
+<text x="700.0" y="378.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#e8edf3" text-anchor="start" font-weight="bold">Function keys</text>
+<rect x="700" y="396" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="700" y="392" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="706" y="396" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="732.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">F6</text>
+<text x="732.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">menu</text>
+<text x="732.0" y="488.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">position</text>
+<rect x="786" y="396" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="786" y="392" width="64" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
+<rect x="792" y="396" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="818.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#33d6e8" text-anchor="middle" font-weight="bold">F7</text>
+<text x="818.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">windows</text>
+<text x="818.0" y="488.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">hold: place</text>
+<rect x="872" y="396" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="872" y="392" width="64" height="52" rx="9" fill="url(#key)" stroke="#33d6e8" stroke-width="1.6"/>
+<rect x="878" y="396" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="904.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#33d6e8" text-anchor="middle" font-weight="bold">F8</text>
+<text x="904.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">align</text>
+<rect x="958" y="396" width="64" height="52" rx="9" fill="#0a0f17"/>
+<rect x="958" y="392" width="64" height="52" rx="9" fill="url(#key)" stroke="#41526b" stroke-width="1.6"/>
+<rect x="964" y="396" width="52" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>
+<text x="990.0" y="426.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#e8edf3" text-anchor="middle" font-weight="bold">F9</text>
+<text x="990.0" y="470.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">hold:</text>
+<text x="990.0" y="488.0" font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#93a4b8" text-anchor="middle" font-weight="normal">save</text>
 </svg>

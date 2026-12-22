@@ -7,8 +7,11 @@ The wireframe and the side view are drawn from the real wireframe mesh: the same
 
 Copyright (c) 2026 Dennis Panzner (denvis). MIT License, see LICENSE.
 """
+import base64
+import io
 import math
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +31,41 @@ CYAN = "#33d6e8"
 # part colors exactly as the headset draws them (CabUpload in src/cabalign.cpp), controller marker purple
 COL = {"Lockbar": "#ffe128", "Rail": "#5ac8ff", "Body": "#bebebe", "Button": "#5aff6e", "Controller": "#a98bff"}
 RED = "#ff5a5a"
-FONT = 'font-family="Segoe UI, Helvetica, Arial, sans-serif"'
+FONT = 'font-family="Inter Tight, Segoe UI, Helvetica, Arial, sans-serif"'
+FONT_FILE = os.path.join(HERE, "fonts", "InterTight[wght].ttf")  # SIL Open Font License, see docs/fonts/OFL.txt
+
+
+def font_css(chars):
+    """Inter Tight 400 and 700, cut down to the characters used, embedded so the SVG looks the same everywhere
+    (GitHub shows SVGs as images, which cannot load fonts from outside). Needs fontTools; without it the SVG
+    falls back to the system fonts."""
+    try:
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib import instancer
+        from fontTools import subset
+    except ImportError:
+        print("fontTools missing (pip install fonttools brotli): SVGs use system fonts")
+        return ""
+    try:
+        import brotli  # noqa: F401
+        flavor, mime = "woff2", "font/woff2"
+    except ImportError:
+        flavor, mime = "woff", "font/woff"
+    css = ""
+    for weight in (400, 700):
+        f = instancer.instantiateVariableFont(TTFont(FONT_FILE), {"wght": weight})
+        opt = subset.Options()
+        opt.flavor, opt.name_IDs, opt.layout_features = flavor, ["*"], ["kern", "liga", "calt"]
+        sub = subset.Subsetter(opt)
+        sub.populate(text="".join(sorted(set(chars))))
+        sub.subset(f)
+        buf = io.BytesIO()
+        f.flavor = flavor
+        f.save(buf)
+        data = base64.b64encode(buf.getvalue()).decode()
+        css += f'@font-face{{font-family:"Inter Tight";font-weight:{weight};src:url(data:{mime};base64,{data})}}\n'
+    return f"<style>\n{css}</style>\n"
+
 DEFS = f"""<defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG1}"/><stop offset="1" stop-color="{BG0}"/></linearGradient>
 <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c9d2dc"/>
@@ -42,8 +79,9 @@ DEFS = f"""<defs>
 
 
 def svg(w, h, body, title):
+    style = font_css("".join(re.findall(r">([^<]*)</text>", body)) + " ")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{title}">\n'
-            f'<title>{title}</title>\n{DEFS}<rect width="{w}" height="{h}" rx="14" fill="url(#bg)"/>\n{body}</svg>\n')
+            f'<title>{title}</title>\n{style}{DEFS}<rect width="{w}" height="{h}" rx="14" fill="url(#bg)"/>\n{body}</svg>\n')
 
 
 def text(x, y, s, size=14, color=MUTED, anchor="start", weight="normal"):
@@ -51,9 +89,9 @@ def text(x, y, s, size=14, color=MUTED, anchor="start", weight="normal"):
 
 
 def header(title, sub):
-    return (text(32, 46, title, 25, "url(#chrome)", weight="bold")
-            + f'<rect x="32" y="56" width="64" height="3" rx="1.5" fill="{CYAN}"/>\n'
-            + text(32, 82, sub, 14, MUTED))
+    return (text(32, 50, title, 32, "url(#chrome)", weight="bold")
+            + f'<rect x="32" y="64" width="72" height="4" rx="2" fill="{CYAN}"/>\n'
+            + text(32, 96, sub, 18, MUTED))
 
 
 def line(a, b, color, w=3, dash=None, cap="round", op=1):
@@ -82,7 +120,7 @@ def label(pt, tx, ty, lines, color, anchor="start"):
     o = line(pt, (tx, ty - 5), color, 1.2, op=0.7)
     o += f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="3" fill="{color}"/>\n'
     for i, s in enumerate(lines):
-        o += text(tx + (6 if anchor == "start" else -6), ty + i * 17, s, 14.5 if i == 0 else 12.5,
+        o += text(tx + (6 if anchor == "start" else -6), ty + i * 22, s, 19 if i == 0 else 16,
                   color if i == 0 else MUTED, anchor, "bold" if i == 0 else "normal")
     return o
 
@@ -136,19 +174,19 @@ b += line(P((0, 0, -0.04)), P(ctrl), COL["Controller"], 1.5, "3 4", op=0.8)
 # labels: left column (anchor end) and right column
 LXL, LXR = 300, 930
 b += label(P((-hw * 0.95, by + rl * 0.6 * math.sin(ra), bz - rl * 0.6 * math.cos(ra))), LXL, 150,
-           ["Side rails", "CabRailLengthCm, CabRailAngleDeg,", "CabRailWidthCm"], COL["Rail"], "end")
-b += label(P((-hw * 0.6, by / 2, bz / 2)), LXL, 270, ["Lockbar", "CabWidthCm, CabLockbarDepthCm"], COL["Lockbar"], "end")
-b += label((rx, ry), LXL, 340, ["Reference point", "middle of the lockbar's front top edge"], RED, "end")
-b += label(P((D["CabStartRightCm"] / 100 - r, -D["CabStartDownCm"] / 100, -sb)), LXL, 470,
+           ["Side rails", "CabRailLengthCm,", "CabRailAngleDeg,", "CabRailWidthCm"], COL["Rail"], "end")
+b += label(P((-hw * 0.6, by / 2, bz / 2)), LXL, 290, ["Lockbar", "CabWidthCm,", "CabLockbarDepthCm"], COL["Lockbar"], "end")
+b += label((rx, ry), LXL, 380, ["Reference point", "middle of the lockbar's", "front top edge"], RED, "end")
+b += label(P((D["CabStartRightCm"] / 100 - r, -D["CabStartDownCm"] / 100, -sb)), LXL, 500,
            ["Start button", "CabStartRightCm, CabStartDownCm"], COL["Button"], "end")
-b += label(P((ctrl[0] + 0.035, ctrl[1], ctrl[2])), LXR, 150, ["Left controller (fixed)", "CabControllerBackCm,", "CabControllerUpCm"], COL["Controller"])
+b += label(P((ctrl[0] + 0.035, ctrl[1], ctrl[2])), LXR, 160, ["Left controller (fixed)", "CabControllerBackCm,", "CabControllerUpCm"], COL["Controller"])
 b += label(P((hw, -D["CabFlipperDownCm"] / 100 + r, -D["CabFlipperBackCm"] / 100)), LXR, 290,
            ["Flipper buttons (sides)", "CabFlipperBackCm,", "CabFlipperDownCm"], COL["Button"])
 b += label(P((D["CabPlungerRightCm"] / 100 + r, -D["CabPlungerDownCm"] / 100, -sb)), LXR, 410,
            ["Plunger", "CabPlungerRightCm,", "CabPlungerDownCm"], COL["Button"])
 b += label(P((hw, -lh - fh * 0.75, -sb)), LXR, 530, ["Front panel", "CabFrontHeightCm,", "CabFrontSetbackCm"], COL["Body"])
-b += text(32, 660, "Passthrough windows (CabWindowCm) sit around each button and on the lockbar, so the real parts show through.", 13, MUTED)
-open(os.path.join(OUT, "wireframe.svg"), "w", encoding="utf-8").write(svg(1200, 690, b, "CabAlign cabinet wireframe"))
+b += text(32, 668, "Passthrough windows (CabWindowCm) sit around each button and on the lockbar, so the real parts show through.", 17, MUTED)
+open(os.path.join(OUT, "wireframe.svg"), "w", encoding="utf-8").write(svg(1200, 700, b, "CabAlign cabinet wireframe"))
 
 # =====================================================================================================================
 # 2. Side view with all dimensions: the mesh seen from the right, numbered callouts + legend
@@ -165,8 +203,8 @@ def QM(p):  # mesh point (meters, z toward the player) -> side view
 
 
 def callout(pt, n, color):
-    return (f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="12" fill="{BG0}" stroke="{color}" stroke-width="2"/>\n'
-            + text(pt[0], pt[1] + 5, str(n), 13, color, "middle", "bold"))
+    return (f'<circle cx="{pt[0]:.1f}" cy="{pt[1]:.1f}" r="14" fill="{BG0}" stroke="{color}" stroke-width="2"/>\n'
+            + text(pt[0], pt[1] + 5.5, str(n), 15, color, "middle", "bold"))
 
 
 def dim(p1, p2, color):
@@ -200,9 +238,9 @@ b += mesh(QM, 3)
 b += f'<circle cx="{OX}" cy="{OY}" r="7" fill="{RED}" stroke="#ffffff" stroke-width="2"/>\n'
 # player and labels
 b += f'<path d="M 46 170 q 25 -18 50 0 q -25 18 -50 0 z" fill="none" stroke="{INK}" stroke-width="2.2"/><circle cx="71" cy="170" r="6" fill="{CYAN}"/>\n'
-b += text(71, 205, "player", 13, MUTED, "middle")
-b += text(Q(*rail_end)[0] - 6, Q(*rail_end)[1] + 56, "to the backbox", 13, MUTED, "end")
-b += text(Q(SB, -LH - FH)[0] + 12, Q(SB, -LH - FH)[1] - 4, "front panel", 13, MUTED)
+b += text(71, 208, "player", 16, MUTED, "middle")
+b += text(Q(*rail_end)[0] - 6, Q(*rail_end)[1] + 56, "to the backbox", 16, MUTED, "end")
+b += text(Q(SB, -LH - FH)[0] + 12, Q(SB, -LH - FH)[1] - 4, "front panel", 16, MUTED)
 
 AMB, GRY, VIO, BLU, GRN = COL["Lockbar"], COL["Body"], COL["Controller"], COL["Rail"], COL["Button"]
 items = []
@@ -247,16 +285,17 @@ b += line(Q(0, -SD), Q(-6.6, -SD), GRN, 1, "3 3", op=0.7) + line(Q(-2.1, 0), Q(-
 b += dim(Q(-6, 0), Q(-6, -SD), GRN) + callout(Q(-7.8, -SD / 2), 11, GRN)
 add(11, GRN, "CabStartDownCm, CabPlungerDownCm", "start button / plunger below the lockbar top")
 
-LX, LY = 780, 150
-b += f'<rect x="{LX - 20}" y="{LY - 52}" width="420" height="{len(items) * 42 + 58}" rx="12" fill="#0b111b" fill-opacity="0.55" stroke="{FAINT}"/>\n'
-b += text(LX, LY - 24, "Dimensions", 15, INK, "start", "bold")
+LX, LY = 770, 172
+b += f'<rect x="{LX - 20}" y="{LY - 56}" width="440" height="{len(items) * 50 + 62}" rx="12" fill="#0b111b" fill-opacity="0.55" stroke="{FAINT}"/>\n'
+b += text(LX, LY - 26, "Dimensions", 19, INK, "start", "bold")
 for k, (n, color, key, desc) in enumerate(items):
-    y = LY + k * 42
-    b += callout((LX + 12, y), n, color)
-    b += text(LX + 34, y - 2, key, 13.5, color, "start", "bold")
-    b += text(LX + 34, y + 15, desc, 12.5, MUTED)
-b += text(32, 735, "Seen from the side. Sideways positions: CabStartRightCm / CabPlungerRightCm from the middle (left = negative), CabWidthCm for the width.", 13, MUTED)
-open(os.path.join(OUT, "side-view.svg"), "w", encoding="utf-8").write(svg(1220, 760, b, "CabAlign side view with dimensions"))
+    y = LY + k * 50
+    b += callout((LX + 14, y), n, color)
+    b += text(LX + 38, y - 2, key, 17, color, "start", "bold")
+    b += text(LX + 38, y + 18, desc, 15.5, MUTED)
+b += text(32, 760, "Seen from the side. Sideways positions: CabStartRightCm / CabPlungerRightCm from the middle (left = negative),", 17, MUTED)
+b += text(32, 784, "CabWidthCm for the width.", 17, MUTED)
+open(os.path.join(OUT, "side-view.svg"), "w", encoding="utf-8").write(svg(1230, 810, b, "CabAlign side view with dimensions"))
 
 # =====================================================================================================================
 # 3. Keys for the fine adjustment (check windows on)
@@ -268,25 +307,25 @@ def key(x, y, cap, desc, w=64, color=INK, stroke="#41526b", desc2=""):
     o = f'<rect x="{x}" y="{y + 4}" width="{w}" height="52" rx="9" fill="#0a0f17"/>\n'
     o += f'<rect x="{x}" y="{y}" width="{w}" height="52" rx="9" fill="url(#key)" stroke="{stroke}" stroke-width="1.6"/>\n'
     o += f'<rect x="{x + 6}" y="{y + 4}" width="{w - 12}" height="2" rx="1" fill="#ffffff" fill-opacity="0.12"/>\n'
-    o += text(x + w / 2, y + 33, cap, 17, color, "middle", "bold")
+    o += text(x + w / 2, y + 34, cap, 20, color, "middle", "bold")
     if desc:
-        o += text(x + w / 2, y + 76, desc, 12, MUTED, "middle")
+        o += text(x + w / 2, y + 78, desc, 15, MUTED, "middle")
     if desc2:
-        o += text(x + w / 2, y + 92, desc2, 12, MUTED, "middle")
+        o += text(x + w / 2, y + 96, desc2, 15, MUTED, "middle")
     return o
 
 
 def group(x, y, s):
-    return text(x, y, s, 14, INK, "middle", "bold")
+    return text(x, y, s, 18, INK, "middle", "bold")
 
 
-ax0, ay0 = 70, 310
+ax0, ay0 = 60, 330
 b += group(ax0 + 106, ay0 - 22, "Move sideways / forward-back")
 b += key(ax0 + 74, ay0, "↑", "away")
 b += key(ax0, ay0 + 94, "←", "left")
 b += key(ax0 + 74, ay0 + 94, "↓", "toward you")
 b += key(ax0 + 148, ay0 + 94, "→", "right")
-nx, ny = 340, 140
+nx, ny = 330, 160
 b += group(nx + 113, ny - 22, "Height, turn, width")
 b += key(nx, ny, "Ins", "wider", 70)
 b += key(nx + 78, ny, "Home", "turn left", 70)
@@ -294,26 +333,26 @@ b += key(nx + 156, ny, "PgUp", "up", 70)
 b += key(nx, ny + 94, "Del", "narrower", 70)
 b += key(nx + 78, ny + 94, "End", "turn right", 70)
 b += key(nx + 156, ny + 94, "PgDn", "down", 70)
-lx, ly = 640, 140
-b += group(lx + 118, ly - 22, "Turn and tilt (letters)")
+lx, ly = 650, 160
+b += group(lx + 126, ly - 22, "Turn and tilt (letters)")
 b += key(lx, ly, "U", "turn left")
-b += key(lx + 76, ly, "I", "back down")
-b += key(lx + 152, ly, "O", "turn right")
+b += key(lx + 84, ly, "I", "back down")
+b += key(lx + 168, ly, "O", "turn right")
 b += key(lx + 20, ly + 94, "J", "left down")
-b += key(lx + 96, ly + 94, "K", "back up")
-b += key(lx + 172, ly + 94, "L", "right down")
-mx, my = 340, 372
-b += text(mx, my - 14, "Modifiers", 14, INK, "start", "bold")
+b += key(lx + 104, ly + 94, "K", "back up")
+b += key(lx + 188, ly + 94, "L", "right down")
+mx, my = 330, 392
+b += text(mx, my - 14, "Modifiers", 18, INK, "start", "bold")
 b += key(mx, my, "Ctrl", "wireframe", 90, CYAN, CYAN)
-b += key(mx + 100, my, "Alt", "+ Ctrl: table only", 90, "#ffb454", "#ffb454")
-b += key(mx + 200, my, "Shift", "10× steps", 100)
-b += text(mx, my + 116, "1 step = 1 mm or 0.1°, with Shift 1 cm or 1°. Saved when you let go.", 13, MUTED)
-b += text(mx, my + 136, "Table only (Ctrl+Alt): arrows, PgUp/PgDn, Home/End and U/O; saved per table.", 13, MUTED)
-fx0, fy0 = 700, 372
-b += text(fx0, fy0 - 14, "Function keys", 14, INK, "start", "bold")
+b += key(mx + 110, my, "Alt", "+ Ctrl: table only", 90, "#ffb454", "#ffb454")
+b += key(mx + 220, my, "Shift", "10× steps", 100)
+b += text(32, my + 152, "1 step = 1 mm or 0.1°, with Shift 1 cm or 1°. Saved when you let go.", 17, MUTED)
+b += text(32, my + 176, "Table only (Ctrl+Alt): arrows, PgUp/PgDn, Home/End and U/O; saved per table.", 17, MUTED)
+fx0, fy0 = 700, 392
+b += text(fx0, fy0 - 14, "Function keys", 18, INK, "start", "bold")
 b += key(fx0, fy0, "F6", "menu", 64, desc2="position")
-b += key(fx0 + 80, fy0, "F7", "windows", 64, CYAN, CYAN, desc2="hold: place")
-b += key(fx0 + 160, fy0, "F8", "align", 64, CYAN, CYAN)
-b += key(fx0 + 240, fy0, "F9", "hold:", 64, desc2="save")
-open(os.path.join(OUT, "keys.svg"), "w", encoding="utf-8").write(svg(1040, 540, b, "CabAlign keys for fine adjustment"))
+b += key(fx0 + 86, fy0, "F7", "windows", 64, CYAN, CYAN, desc2="hold: place")
+b += key(fx0 + 172, fy0, "F8", "align", 64, CYAN, CYAN)
+b += key(fx0 + 258, fy0, "F9", "hold:", 64, desc2="save")
+open(os.path.join(OUT, "keys.svg"), "w", encoding="utf-8").write(svg(1060, 600, b, "CabAlign keys for fine adjustment"))
 print("wrote", OUT)

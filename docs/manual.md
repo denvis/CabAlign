@@ -349,7 +349,7 @@ while no reference exists. `Debug=2` shows it always, `Debug=0` turns it off.
 - `src/` – source code (`cabalign.cpp` layer, `controller.h` controller input, `cabinet.h` wireframe geometry)
 - `CHANGELOG.md` – changes per version
 - `LICENSE` – MIT License
-- `docs/` – the illustrations in the README and this manual; `python docs/make_svgs.py` regenerates them from the wireframe mesh
+- `docs/` – the illustrations in the README and this manual; `python docs/make_svgs.py` regenerates them from the wireframe mesh (needs `pip install fonttools brotli` to embed the font from `docs/fonts/`)
 - `tools/` – `export_wireframe.py` / `import_wireframe.py`, see [Editing the wireframe in 3D](#editing-the-wireframe-in-3d)
 - `docs/3d/` – the cabinet wireframe as 3D files (GLB and OBJ, one named object per part), for illustrations or
   your own modeling. `-lines` files hold plain edges, `-tubes` files are renderable tubes `CabLineCm` thick.

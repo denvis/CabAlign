@@ -72,6 +72,8 @@ Third-party parts:
 - The C++ runtime of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) is linked into `CabAlign.dll`
   (LLVM's Apache-2.0 with LLVM Exception and mingw-w64's runtime licenses; neither asks for anything when it is
   part of a compiled program).
+- The illustrations use the font [Inter Tight](https://fonts.google.com/specimen/Inter+Tight), © The Inter
+  Project Authors, [SIL Open Font License 1.1](docs/fonts/OFL.txt). The SVGs embed a subset of it.
 - The explainer video (`docs/cabalign.mp4`, `docs/video.blend`) uses
   ["Oculus Quest 3"](https://sketchfab.com/3d-models/oculus-quest-3-f4b794fc21784cd2a78392af05e0b597) by
   [AVILOV](https://sketchfab.com/avilov), licensed under
